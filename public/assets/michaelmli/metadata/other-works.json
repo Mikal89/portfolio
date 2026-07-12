@@ -1,0 +1,11 @@
+{
+  "url": "https://www.michaelmli.com/other-works",
+  "slug": "other-works",
+  "title": "Other Works",
+  "description": "Other Works",
+  "ogTitle": "Other Works",
+  "textFile": "text/other-works.txt",
+  "htmlFile": "pages/other-works.html",
+  "metadataFile": "metadata/other-works.json",
+  "textLength": 304
+}

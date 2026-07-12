@@ -1,0 +1,378 @@
+<!DOCTYPE html><!-- This site was created in Webflow. https://webflow.com --><!-- Last Published: Mon Jul 07 2025 15:08:29 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="www.michaelmli.com" data-wf-page="66a739a3b9831f913754e5da" data-wf-site="65ef85d57119bc615e83c4b4"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>MotionMend Design Case Study | Michael Li</title><meta content="Case study on a mixed reality medical product designed to catered to physical therapy patients to improve their at-home physical therapy experience through multi-sensory interactions such as visual and tactile." name="description"/><meta content="MotionMend Design Case Study | Michael Li" property="og:title"/><meta content="Case study on a mixed reality medical product designed to catered to physical therapy patients to improve their at-home physical therapy experience through multi-sensory interactions such as visual and tactile." property="og:description"/><meta content="MotionMend Design Case Study | Michael Li" name="twitter:title"/><meta content="Case study on a mixed reality medical product designed to catered to physical therapy patients to improve their at-home physical therapy experience through multi-sensory interactions such as visual and tactile." name="twitter:description"/><meta property="og:type" content="website"/><meta content="summary_large_image" name="twitter:card"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Webflow" name="generator"/><link href="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/css/michaelli.webflow.shared.a8a41b273.min.css" rel="stylesheet" type="text/css"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/><script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script><script type="text/javascript">WebFont.load({  google: {    families: ["Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic","Open Sans:300,300italic,400,400italic,600,600italic,700,700italic,800,800italic","Changa One:400,400italic"]  }});</script><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/6847a1d2235aa459ccb73e29_Group%204.png" rel="shortcut icon" type="image/x-icon"/><link href="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/6847a1d508e422dca6b82e4b_Group%203.png" rel="apple-touch-icon"/><style>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .nav_link_2:hover {
+ 	background:black;
+   	color:white;
+  }
+  
+   .nav_link_2.emphasis:hover {
+  	background:white;
+    color:black;
+   }
+  
+  /* hide the native cursor */
+  body, a, button {
+    cursor: none !important;
+  }
+
+  /* custom cursor */
+  #custom-cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 32px; height: 32px;
+    background: rgba(173,216,230,0.3);
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    font-size: 14px;
+    color: #000;
+    transform: translate(-50%, -50%);
+    transition:
+      width 0.2s ease-out,
+      height 0.2s ease-out,
+      background 0.2s ease-out,
+      border-radius 0.2s ease-out,
+      color 0.2s ease-out,
+      backdrop-filter 0.2s ease-out;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  #custom-cursor span {
+    opacity: 0;
+    color: #000;
+    font-family: Montserrat;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: normal;
+  }
+  
+  /* Only on devices with a fine pointer (mouse) and hover support */
+  @media (hover: hover) and (pointer: fine) {
+    /* hide the native cursor */
+    body, a, button {
+      cursor: none !important;
+    }
+    /* make sure your custom cursor is visible */
+    #custom-cursor {
+      display: flex; /* or block, however you want it shown */
+    }
+  }
+
+  /* On touch devices (coarse pointer), restore defaults */
+  @media (hover: none) and (pointer: coarse) {
+    body, a, button {
+      cursor: auto !important;
+    }
+    #custom-cursor {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cursor = document.createElement('div');
+    cursor.id = 'custom-cursor';
+    const label = document.createElement('span');
+    label.textContent = 'Read Case';
+    cursor.appendChild(label);
+    document.body.appendChild(cursor);
+
+    document.addEventListener('mousemove', e => {
+      cursor.style.top  = e.clientY + 'px';
+      cursor.style.left = e.clientX + 'px';
+    });
+
+   
+    
+    // now listen for hover on .card-container
+    document.querySelectorAll('.card-container').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width         = '160px';
+        cursor.style.height        = '48px';
+        cursor.style.borderRadius  = '24px';
+        cursor.style.background    = 'rgba(173,216,230,0.5)';
+        cursor.style.backdropFilter= 'blur(4px)';
+        label.style.opacity        = '1';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width         = '32px';
+        cursor.style.height        = '32px';
+        cursor.style.borderRadius  = '50%';
+        cursor.style.background    = 'rgba(173,216,230,0.3)';
+        cursor.style.backdropFilter= 'blur(8px)';
+        label.style.opacity        = '0';
+      });
+    });
+
+  });
+</script>
+<script src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F652d31f3dc22d7b4ee708e44%2F66f8ee7e86a40d13ed66d403%2Fclarity_script-4.7.0.js" type="text/javascript"></script></head><body class="body-4"><div class="progress-bar"></div><div z-index="-1" data-w-id="01c96809-b02b-259f-bef4-711a213d85c5" class="navbar-logo-left-2"><div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar-logo-left-container-2 shadow-three w-nav"><div class="navbar-wrapper-2"><a href="/" class="navbar-brand-2 link-hover-ix w-nav-brand"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/6847a0a7f1b8c50f5e6560a4_Group%201.svg" loading="lazy" alt="" class="image-48"/></a><nav role="navigation" class="nav-menu-wrapper-2 w-nav-menu"><ul role="list" class="nav-menu-two-2 w-list-unstyled"><li class="list-item-15"><a href="https://www.michaelmli.com/#works" class="nav_link_2 link-hover-ix">View Works</a><a href="/other-works" class="nav_link_2 link-hover-ix">Playground</a><a href="/about-me" class="nav_link_2 link-hover-ix">About</a><a href="/about-me" class="nav_link_2 link-hover-ix">View Resume</a></li><li class="mobile-margin-top-11"></li></ul></nav><div class="menu-button-2 w-nav-button"><div class="w-icon-nav-menu"></div></div></div></div></div><section class="case-hero"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68049c88eed6c111d8a1dd75_Start%20Session-2.png" loading="lazy" sizes="(max-width: 2396px) 100vw, 2396px" height="Auto" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68049c88eed6c111d8a1dd75_Start%20Session-2-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68049c88eed6c111d8a1dd75_Start%20Session-2-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68049c88eed6c111d8a1dd75_Start%20Session-2-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68049c88eed6c111d8a1dd75_Start%20Session-2-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68049c88eed6c111d8a1dd75_Start%20Session-2-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68049c88eed6c111d8a1dd75_Start%20Session-2.png 2396w" class="header-image"/></section><section class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><div class="flex-left"><a href="/" class="w-inline-block"><div class="w-embed"><!-- Webflow Embed -->
+<style>
+  /* Wrapper to position it if needed */
+  .back-btn-wrapper {
+    position: relative; /* change to absolute/fixed if you want it floating */
+    padding: 1rem;
+  }
+
+  /* The round button */
+  .round-back-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #f5f5f5;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.25s ease, transform 0.1s ease;
+  }
+
+  /* Hover state */
+  .round-back-button:hover {
+    background-color: #e0e0e0;
+  }
+
+  /* Active (clicked) state */
+  .round-back-button:active {
+    background-color: #ccc;
+    transform: scale(0.9);
+  }
+
+  /* Optional: style the SVG arrow */
+  .round-back-button svg {
+    width: 24px;
+    height: 24px;
+    fill: #333;
+    transition: fill 0.25s ease;
+  }
+
+  .round-back-button:hover svg {
+    fill: #000;
+  }
+</style>
+
+<div class="back-btn-wrapper">
+  <button id="backButton" class="round-back-button" aria-label="Go back">
+    <!-- Simple left-arrow SVG -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+    </svg>
+  </button>
+</div></div></a><link rel="prefetch" href="/"/><h1 class="product-title">MotionMend</h1></div><h1 class="value-title">Improve At-Home Physical Therapy With Real-Time Feedback</h1><p>MotionMend is a mixed reality medical product catered to physical therapy patients to improve their <strong>at-home </strong>physical therapy experience through multi-sensory interactions such as visual and tactile.</p></div></section><section class="section-6"><div class="w-layout-blockcontainer w-container"><div class="w-layout-hflex flex-block-4"><div class="w-layout-blockcontainer container-default w-container"><h3>Team</h3><p>3 Designers</p></div><div class="w-layout-blockcontainer container-default w-container"><h3>Time Frame</h3><p>6 Weeks</p></div></div><div class="w-layout-hflex flex-block-4"><div class="w-layout-blockcontainer container-default w-container"><h3>My Role</h3><p>Designer, Research</p></div><div class="w-layout-blockcontainer container-default w-container"><h3>Tools</h3><p>Figma, Adobe After Effects, </p></div></div></div></section><div class="case-menu"><div class="w-embed w-script"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TOC Above Toggle</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: sans-serif; padding: 2rem; }
+
+    /* 1. Container for both toggle + menu */
+    #tocWrapper {
+      top: 1rem;
+      left: 1rem;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* 2. Menu now absolutely positioned above the toggle */
+    #tocMenu {
+      position: absolute;
+      bottom: 100%;
+      margin-bottom: 0.5rem;
+      display: none;
+      flex-direction: column;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 0.75rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+    }
+    #tocMenu.show {
+      display: flex;
+    }
+    #tocMenu a {
+      text-decoration: none;
+      color: #333;
+      font-size: 0.93rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    #tocMenu a:hover {
+      background: #eaeaea;
+    }
+
+    /* 3. Toggle button (unchanged) */
+    #tocToggle {
+      display: none;
+      align-items: center;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid #ccc;
+      border-radius: 40px;
+      padding: 1.5rem 3rem;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+    #tocToggle:hover { background: rgba(255,255,255,1); }
+    .toc-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px; height: 24px;
+      border: 1px solid #ccc; border-radius: 50%;
+      font-size: 0.9rem; margin-right: 0.6rem;
+    }
+    .toc-title { font-size: 0.95rem; margin-right: 0.6rem; color: #333; }
+    .toc-arrow {
+      width: 6px; height: 6px;
+      border: solid #333; border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      transition: transform 0.2s;
+    }
+    #tocToggle.expanded .toc-arrow { transform: rotate(-135deg); }
+  </style>
+</head>
+<body>
+
+  <div id="tocWrapper">
+    <!-- Collapsible TOC Menu (now above) -->
+    <nav id="tocMenu">
+      <a href="#background" onclick="closeMenu(this)" number="1">Background</a>
+      <a href="#problem" onclick="closeMenu(this)"  number="2">The Problem</a>
+      <a href="#outcome" onclick="closeMenu(this)" number="3">The Outcome</a>
+      <a href="#research" onclick="closeMenu(this)"  number="4">Research</a>
+      <a href="#synthesis" onclick="closeMenu(this)" number="5">Synthesis and Ideate</a>
+			<a href="#design-walkthrough" onclick="closeMenu(this)" number="5">Design Walkthrough</a>
+			<a href="#reflection" onclick="closeMenu(this)" number="6">Reflection</a>
+
+      <!-- future links go here -->
+    </nav>
+
+    <!-- TOC Toggle Button -->
+    <button id="tocToggle">
+      <span class="toc-number">1</span>
+      <span class="toc-title">Overview</span>
+      <span class="toc-arrow"></span>
+    </button>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('tocToggle');
+    const menu   = document.getElementById('tocMenu');
+    const sections = Array.from(menu.querySelectorAll('a')).map(link => ({
+      id:    link.getAttribute('href').slice(1),
+      num:   link.getAttribute('number'),
+      title: link.innerText
+    }));
+
+    // 1) Show/hide toggle + update number/title on scroll:
+    window.addEventListener('scroll', () => {
+      // show toggle when scrolled down
+      if (window.scrollY > 100) toggle.style.display = 'flex';
+      else                       toggle.style.display = 'none';
+
+      // find the "current" section by midpoint of viewport:
+      const scrollMid = window.scrollY + window.innerHeight / 2;
+      let current     = sections[0];
+      sections.forEach(s => {
+        const el = document.getElementById(s.id);
+        if (el && el.offsetTop <= scrollMid) {
+          current = s;
+        }
+      });
+
+      // update pill display
+      toggle.querySelector('.toc-number').textContent = current.num;
+      toggle.querySelector('.toc-title').textContent  = current.title;
+    });
+
+    window.addEventListener("scroll", () => {
+      tocToggle.style.display = window.scrollY > 100 ? "flex" : "none";
+    });
+
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('show');
+      toggle.classList.toggle('expanded', open);
+    });
+    
+    function changeMenuName(elem){
+    	const name = elem.innerText;
+      const num = elem.getAttribute('number');
+    	toggle.querySelector('.toc-number').innerText = num;
+    	toggle.querySelector('.toc-title').innerText = name;
+    }
+
+    function closeMenu(elem) {
+      menu.classList.toggle('show');
+      toggle.classList.remove('expanded');
+      changeMenuName(elem)
+    }
+
+  </script>
+</body>
+</html></div></div><section id="background" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">Background</h1></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><p class="paragraph-6">The project aims to design a product using spatial computing and IoT technology to solve an existing problem in any business domain, envisioning how the technology would evolve in the near future (2-5 years). <br/><br/>We started out selecting “HomeLife” and “HealthCare” as two major business domains we wanted to focus on, and with more in-depth research into the technological capabilities and the business domain themselves, we focused ourselves on designing for physical therapy patients.</p></div></section><section><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Why Physical Therapy?</h3><div class="flex-block"><div class="w-layout-blockcontainer card w-container"><p>There are:</p><h1>50 Million</h1><p>Americans seek physical therapy every year</p></div><div class="w-layout-blockcontainer card w-container"><p>There is an expected:</p><h1>18% Increase</h1><p>In the physical therapy market over the next decase</p></div><div class="w-layout-blockcontainer card w-container"><p>Physical therapy market will reach</p><h1>~$40 Billion</h1><p>in 2025</p></div></div></div></section><section class="section-body"><section id="problem" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">The Problem</h1></div></section><div class="w-layout-blockcontainer w-container"><h3 class="section-heading centered-heading">Lack of <strong class="purple-text">at-home guidance</strong> results in <strong class="blue-text">lower engagement </strong>and a <strong class="blue-text">20% drop rate</strong> in physical therapy</h3><div class="w-layout-hflex flex-block-12"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d362ea785d53b3a8c0ea_Slide%2016_9%20-%2013.png" loading="lazy" width="800" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 800px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d362ea785d53b3a8c0ea_Slide%2016_9%20-%2013-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d362ea785d53b3a8c0ea_Slide%2016_9%20-%2013-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d362ea785d53b3a8c0ea_Slide%2016_9%20-%2013-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d362ea785d53b3a8c0ea_Slide%2016_9%20-%2013-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d362ea785d53b3a8c0ea_Slide%2016_9%20-%2013-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d362ea785d53b3a8c0ea_Slide%2016_9%20-%2013-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d362ea785d53b3a8c0ea_Slide%2016_9%20-%2013-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d362ea785d53b3a8c0ea_Slide%2016_9%20-%2013.png 6038w" class="image-14"/></div><h3 class="section-heading">Patients might:</h3><div class="flex-block"><div class="w-layout-blockcontainer card blue w-container"><h3>Hurt Themselves</h3></div><div class="w-layout-blockcontainer card blue w-container"><h3>Not Perform the Exercise Correctly</h3></div><div class="w-layout-blockcontainer card blue w-container"><h3>Lose Motivation From Repetition</h3></div></div></div></section><section id="outcome" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">The Outcome</h1></div></section><section id="MM-concept-vid" class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Product Concept Movie</h3><a href="#" class="link-block-2 w-inline-block"><div class="div-block-12"><div class="w-layout-hflex mm-direct"><h3 class="heading-19">Check Final Design Walkthrough</h3><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="svg-4"><path d="M11.29,15.71a1,1,0,0,0,.33.21,1,1,0,0,0,.76,0,1,1,0,0,0,.33-.21l3-3a1,1,0,0,0-1.42-1.42L13,12.59V9a1,1,0,0,0-2,0v3.59l-1.29-1.3a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.42ZM12,22A10,10,0,1,0,2,12,10,10,0,0,0,12,22ZM12,4a8,8,0,1,1-8,8A8,8,0,0,1,12,4Z" fill="currentColor" class="path"></path></svg></div></div></a><div style="padding-top:56.17021276595745%" class="w-embed-youtubevideo"><iframe src="https://www.youtube.com/embed/yeskBQTMTEc?rel=0&amp;controls=1&amp;autoplay=0&amp;mute=0&amp;start=0" frameBorder="0" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:auto" allow="autoplay; encrypted-media" allowfullscreen="" title="Motionmend Concept Movie 1"></iframe></div></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading centered-heading">Extends the <strong class="purple-text">real-time guidance</strong> patients receive at the office to patient&#x27;s homes through <strong class="blue-text">visuals</strong> and <strong class="blue-text">vibrations</strong></h3><div class="w-layout-hflex flex-block-12"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d4bf63dc6e8af256d220_Slide%2016_9%20-%2012.png" loading="lazy" width="800" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 800px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d4bf63dc6e8af256d220_Slide%2016_9%20-%2012-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d4bf63dc6e8af256d220_Slide%2016_9%20-%2012-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d4bf63dc6e8af256d220_Slide%2016_9%20-%2012-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d4bf63dc6e8af256d220_Slide%2016_9%20-%2012-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d4bf63dc6e8af256d220_Slide%2016_9%20-%2012-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d4bf63dc6e8af256d220_Slide%2016_9%20-%2012-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d4bf63dc6e8af256d220_Slide%2016_9%20-%2012-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d3d4bf63dc6e8af256d220_Slide%2016_9%20-%2012.png 6038w" class="image-14"/></div><div class="w-layout-hflex flex-block-13"><div class="div-block-16"><h3 class="section-heading">MotionMend Keeps the patient accountable for completing their <br/>at-home exercises</h3></div><div class="w-layout-vflex flex-block-14"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video w-background-video w-background-video-atom"><video id="71f446d6-8218-3635-cb29-225ff35e7b9d-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-transcode.webm" data-wf-ignore="true"/></video></div><p class="paragraph-6">Patients are kept accountable for completing their routine by having to check-in, ensuring the patient is completing their required sessions.</p></div></div><div class="w-layout-hflex flex-block-13"><div class="div-block-16"><h3 class="section-heading">MotionMend provides immersive guidance similar to a Physical Therapist&#x27;s Office</h3></div><div class="w-layout-vflex flex-block-14"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e3e763dc6e8af26421c1_value2-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e3e763dc6e8af26421c1_value2-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e3e763dc6e8af26421c1_value2-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video w-background-video w-background-video-atom"><video id="b96e9568-4bae-8d78-dcab-0944fa44d6bd-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e3e763dc6e8af26421c1_value2-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e3e763dc6e8af26421c1_value2-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e3e763dc6e8af26421c1_value2-transcode.webm" data-wf-ignore="true"/></video></div><p class="paragraph-6">Mixed-reality allows patients to view the session&#x27;s exercise in a rendered 3D model, allowing the user to better understand requirements</p><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video w-background-video w-background-video-atom"><video id="a5caae40-f692-d520-8561-bc618c7afcac-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-transcode.webm" data-wf-ignore="true"/></video></div><p class="paragraph-6">Through wearable sensors on the patient&#x27;s dedicated areas, the device would quickly detect when the patient is doing the exercise incorrectly, and provide timely intervention through visuals and sensor accuators on the wearables.</p></div></div><div class="w-layout-hflex flex-block-13"><div class="div-block-16"><h3 class="section-heading">MotionMend takes in patient feedback and immediately adjusts the routine to tailor to the patient&#x27;s needs</h3></div><div class="w-layout-vflex flex-block-14"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e4286f585368667f309a_value4-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e4286f585368667f309a_value4-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e4286f585368667f309a_value4-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video w-background-video w-background-video-atom"><video id="30b7b62c-1aaa-b809-502d-7a4cdfb28f11-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e4286f585368667f309a_value4-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e4286f585368667f309a_value4-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e4286f585368667f309a_value4-transcode.webm" data-wf-ignore="true"/></video></div><p class="paragraph-6">Combining quantitative data from wearable sensors and a short survey after each routine, MotionMend would quickly adjust the current routine to ensure the patient is doing the correct exercises to recover (not too hard that could cause further injury and not too easy that it&#x27;s ineffective).</p></div></div></div></section><section id="research" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">Research</h1></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">What is PT like now?</h3><p class="paragraph-6">We conducted secondary research into the processes of physical therapy. From our research we identified 4 distinct stages for at-home physical therapy:</p><div class="w-layout-vflex flex-block-15"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d53bf61f36b3d8649d9ad0_4.5.24%20New%20Board.png" loading="lazy" width="1000" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d53bf61f36b3d8649d9ad0_4.5.24%20New%20Board-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d53bf61f36b3d8649d9ad0_4.5.24%20New%20Board-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d53bf61f36b3d8649d9ad0_4.5.24%20New%20Board-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d53bf61f36b3d8649d9ad0_4.5.24%20New%20Board-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d53bf61f36b3d8649d9ad0_4.5.24%20New%20Board-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d53bf61f36b3d8649d9ad0_4.5.24%20New%20Board-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d53bf61f36b3d8649d9ad0_4.5.24%20New%20Board-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d53bf61f36b3d8649d9ad0_4.5.24%20New%20Board.png 3640w"/></div><p>During the middle two phases, patient usually meet with the PT on a weekly/bi-weekly routine. </p></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Findings from Academic Literature</h3><p>The academic paper we consulted interviewed 12 individuals currently participating in physical therapy. The paper identified three main issues with at-home physical therapy.</p><div class="w-layout-vflex flex-block-15"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d54306d1107144b4cedab3_research-problems.png" loading="lazy" width="1000" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d54306d1107144b4cedab3_research-problems-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d54306d1107144b4cedab3_research-problems-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d54306d1107144b4cedab3_research-problems-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d54306d1107144b4cedab3_research-problems-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d54306d1107144b4cedab3_research-problems-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d54306d1107144b4cedab3_research-problems-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d54306d1107144b4cedab3_research-problems-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d54306d1107144b4cedab3_research-problems.png 4114w"/></div><div class="flex-block"><div class="w-layout-blockcontainer card blue w-container"><h1>Physiological Barriers</h1><p class="paragraph-41">Difficult to track and adapt the exercises to suit the person’s needs and symptoms</p></div><div class="w-layout-blockcontainer card blue w-container"><h1>Safety Barriers</h1><p class="paragraph-40">Hard to get feedback on whether participants were doing the PT exercises safely and correctly to prevent injury</p></div><div class="w-layout-blockcontainer card blue w-container"><h1>Engagement Barriers</h1><p class="paragraph-39">Lack of variety in exercises over time exacerbated the disinterest in completing at-home PT exercises</p></div></div></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">What are patients saying?</h3><p class="paragraph-6">We’ve also conducted non-formal interviews with patients that are going through physical therapy regarding their current experience with physical therapy.</p><div class="w-layout-hflex flex-block-17"><div class="w-layout-vflex flex-block-18"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d547bb7fa9454ef28e88bd_Ellipse%2076.png" loading="lazy" width="100" alt=""/></div><div class="w-layout-vflex"><p class="paragraph-25"><strong>“ </strong>My PT can make a decision in a moment about what exercise to do next simply through observation <strong>”</strong></p><p class="paragraph-25"><strong>“ </strong>The main experience about going into the PT’s office is having them able to correct me physically hands-on <strong>”</strong></p><p class="paragraph-25"><strong>“ </strong>I just want [The PT] to be there with me when I’m at home <strong>”</strong></p></div></div></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Who am I designing for?</h3><div class="w-layout-hflex flex-block-5"><div class="w-layout-vflex persona-mm"><div class="w-layout-hflex flex-block-8"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d547bb359226d85f042fdc_Ellipse%2078.png" loading="lazy" width="100" height="100" alt=""/><div><h3 class="section-heading">Marge Johnson</h3><p>55 / female</p></div></div><p class="paragraph-14">Marge has been through some serious physical injuries, and needs to perform physical therapy to recover his mobility skills. However, Marge finds it quite difficult to continue her at-home exercises required by her PT, which has really hindered her recovery process</p><div><h3 class="section-heading">Goals &amp; Needs</h3><ul role="list" class="list-9"><li class="list-item-3">wants quality physical therapy that will be able to recover faster</li><li class="list-item-2">wants to be able to correctly perform physical therapy while doing it at home</li></ul></div></div><div class="w-layout-vflex flex-block-7"><div class="persona-mm2"><h3 class="section-heading">Pain Points</h3><ul role="list" class="list-10"><li class="list-item-mmp">Lack of Guidance throughout at-home therapy sessions, could hurt themselves</li><li class="list-item-mmp">Multiple therapists giving multiple different sets of routines that it&#x27;s hard to combine into a single routine</li><li class="list-item-mmp">Hard to adapt the exercises to her most recent symptoms and need to contact their PT when ever something happens</li></ul></div></div></div></div></section><section id="synthesis" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">Synthesis &amp; ideate</h1></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Concept Development</h3><p class="paragraph-6">From all the research, we understood our design direction:</p><div class="persona-mm2"><h3 class="concept-line centered-heading">How Can We:<br/>‍<br/>Design a VR product where Physical Therapy Patients would receive real-time guidance for at home PT, incomparison to the current model of receiving guidance once a week</h3></div></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Exploring Scenarios</h3><p class="paragraph-6">We explored different scenarios and sketches of how the user would interact with the product. We initially explored our main experience: using visual arrows to help guide patients through PT exercises correctly.  </p><div class="div-block-22"><div style="padding-top:56.17021276595745%" class="video-2 w-video w-embed"><iframe class="embedly-embed" src="//cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2F-C2VJZkn5no%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D-C2VJZkn5no&key=96f1f04c5f4143bcb0f2e68c87d65feb&type=text%2Fhtml&schema=youtube" width="940" height="528" scrolling="no" allowfullscreen title="Concept Video"></iframe></div><h3 class="section-heading-copy">Design Opportunities</h3><p class="paragraph-6">From the scenario movie, we identified the following opportunities:</p><div class="w-layout-hflex flex-block-46"><div class="w-layout-vflex flex-child-1"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d6987b1541fd3f8a04dd58_IMG_0600%203%201.png" loading="lazy" width="600" sizes="(max-width: 767px) 100vw, 600px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d6987b1541fd3f8a04dd58_IMG_0600%203%201-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d6987b1541fd3f8a04dd58_IMG_0600%203%201.png 733w" class="oppo-img"/><div class="w-layout-blockcontainer card w-container"><p class="paragraph-41">Quick survey to understand patient&#x27;s current symptoms</p></div></div><div class="w-layout-hflex flex-child-1"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d6987cd25970ab5c9d7b0c_Untitled_Artwork%2066%201.png" loading="lazy" width="600" sizes="(max-width: 767px) 100vw, 600px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d6987cd25970ab5c9d7b0c_Untitled_Artwork%2066%201-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d6987cd25970ab5c9d7b0c_Untitled_Artwork%2066%201.png 688w" class="oppo-img"/><div class="w-layout-blockcontainer card w-container"><p class="paragraph-40">Interventions during the guided exercises</p></div></div><div class="w-layout-vflex flex-child-1"><div class="w-layout-hflex flex-block-24"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d6987cefd537e1fd4be33a_IMG_0607%201.png" loading="lazy" width="600" sizes="(max-width: 767px) 100vw, 600px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d6987cefd537e1fd4be33a_IMG_0607%201-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d6987cefd537e1fd4be33a_IMG_0607%201.png 676w" class="oppo-img"/></div><div class="w-layout-blockcontainer card w-container"><p class="paragraph-39">Adapt the exercise routine based on the patient&#x27;s current symotoms</p></div></div></div></div></div></section><section class="extra-section"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">How to implement this?</h3><p class="paragraph-6">Wearable sensors are implemented with gyroscope and accelerometer collecting data about the limb&#x27;s velocity and general orientation. MotionMend would compare the data with a standard set of data to ensure the patient is properly performing the exercises. </p></div></section><section class="section-10"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Full User Journey for Patients using the Product</h3><p class="paragraph-6">From the design concept, we also gave throught into how a patient would retrieve the VR equipment from their physical therapists, and how the patient would interact with the product. </p><div class="w-layout-hflex journey-div"><div class="div-block-23"><h3 class="section-heading">Retrieve the device from the PT&#x27;s Office</h3></div><div class="div-block-23"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68c1600ddbed7e1abf8f0_journey-1-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68c1600ddbed7e1abf8f0_journey-1-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68c1600ddbed7e1abf8f0_journey-1-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="a3796ffc-188d-ec72-e16d-b3b5772d0fa3-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68c1600ddbed7e1abf8f0_journey-1-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68c1600ddbed7e1abf8f0_journey-1-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68c1600ddbed7e1abf8f0_journey-1-transcode.webm" data-wf-ignore="true"/></video></div><p class="paragraph-6">Patient receives goggles and sensors as a DME (Durable Medical Equipment) covered by insurance</p></div><div class="div-block-24"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68daceac8ccb62c65770b_journey-3-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68daceac8ccb62c65770b_journey-3-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68daceac8ccb62c65770b_journey-3-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="1b9c434d-e67d-4a1e-5846-7c7f8c8c333d-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68daceac8ccb62c65770b_journey-3-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68daceac8ccb62c65770b_journey-3-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68daceac8ccb62c65770b_journey-3-transcode.webm" data-wf-ignore="true"/></video></div><p class="paragraph-6">PT inputs patient diagnosis and general plan</p></div></div><div class="w-layout-hflex journey-div-2"><div class="div-block-23"><h3 class="section-heading">At-home therapy sessions</h3></div><div class="div-block-23"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="72ca9d2c-a02d-abc9-d797-5ef90dc15edf-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e0dca457cbb2fdb91b0e_value1-transcode.webm" data-wf-ignore="true"/></video></div><p class="paragraph-6">Patient receives notification reminders for at-home sessions and check-in in system</p></div><div class="div-block-24"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="1e64bf8c-881c-e2d5-26a7-dbba291248f8-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d3e40d9169b29e85e8f59c_value3-transcode.webm" data-wf-ignore="true"/></video></div><p class="paragraph-6">Patient receives real-time feedback during at-home sessions</p></div></div><div class="w-layout-hflex journey-div-2"><div class="div-block-23"><h3 class="section-heading">Routine checkin-in at the therapist&#x27;s office</h3></div><div class="div-block-23"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68d4bdc3e6c9c4dbb3f6b_journey-2-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68d4bdc3e6c9c4dbb3f6b_journey-2-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68d4bdc3e6c9c4dbb3f6b_journey-2-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="0eb8f164-0232-9701-5a55-715b30d2cfc3-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68d4bdc3e6c9c4dbb3f6b_journey-2-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68d4bdc3e6c9c4dbb3f6b_journey-2-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d68d4bdc3e6c9c4dbb3f6b_journey-2-transcode.webm" data-wf-ignore="true"/></video></div><p class="paragraph-6">Patients go back into the office for routine checkup</p></div><div class="div-block-24"><h1> </h1></div></div></div></section><section id="design-walkthrough" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">Design Walkthrough</h1></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Final User Flow</h3><div class="w-layout-vflex flex-block-19 link-block"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d68eda70e310bd27b61203_user-flow-MM.png" loading="lazy" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d68eda70e310bd27b61203_user-flow-MM-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d68eda70e310bd27b61203_user-flow-MM-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d68eda70e310bd27b61203_user-flow-MM-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d68eda70e310bd27b61203_user-flow-MM-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d68eda70e310bd27b61203_user-flow-MM-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d68eda70e310bd27b61203_user-flow-MM.png 2552w" alt="" class="image-32"/></div></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Design Walkthrough: Intervention</h3><p class="paragraph-6">MotionMend uses actuators in the wearable bands to simulate sense of touch through vibration actuators on the sensors wrapped around the designated area. The bands are embedded with gyroscopes, accelerometer, and micro-location sensors to tract patient form and acutuate in specific patterns under specific situations.<br/><br/>MotionMend intervenes with the exercise when they detect an anomaly in the sensor data. <br/></p><ul role="list"><li class="list-item-13"><strong>Speed &amp; Acceleration Data: </strong>Pace of the exercise, the patient might be lingering or moving too fast that might injure themselves during the exercise.</li><li class="list-item-14"><strong>Orientation &amp; Position Data: </strong>Form incorrect, the patient might be incorrectly going through an exercise. This could deter their recovery process or cause permanent injuries.</li></ul><div class="w-layout-hflex flex-block-29"><div><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d93e745964c5934e6e1a9b_Group%2077.png" loading="lazy" width="500" height="350" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d93e745964c5934e6e1a9b_Group%2077-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d93e745964c5934e6e1a9b_Group%2077.png 643w" sizes="(max-width: 767px) 100vw, 500px" class="image-17"/></div><div><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d93f70fd0706dbee188d71_IMG_4471-min.png" loading="lazy" width="500" height="350" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d93f70fd0706dbee188d71_IMG_4471-min-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d93f70fd0706dbee188d71_IMG_4471-min-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d93f70fd0706dbee188d71_IMG_4471-min-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d93f70fd0706dbee188d71_IMG_4471-min-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d93f70fd0706dbee188d71_IMG_4471-min.png 2016w" sizes="(max-width: 767px) 100vw, 500px" class="image-18"/></div></div><p class="sub-heading left-align">Vibration Warnings<br/></p><p class="paragraph-6">The initial warning to users to indicate that something is wrong with their current exercise form. This type of haptic tell the patient which sensor/which designated area is wrong, making them look towards that specific sensor.<br/></p><div class="w-layout-hflex flex-block-28"><div class="div-block-26"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d940650996182ebc4abd46_warning-beep.png" loading="lazy" width="Auto" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 909px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d940650996182ebc4abd46_warning-beep-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d940650996182ebc4abd46_warning-beep-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d940650996182ebc4abd46_warning-beep.png 909w" class="image-33"/></div><div class="div-block-27"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d940a234130b98099181fd_warning-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d940a234130b98099181fd_warning-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d940a234130b98099181fd_warning-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="7a485d42-b493-81e4-16f8-19fae2894d7c-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d940a234130b98099181fd_warning-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d940a234130b98099181fd_warning-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d940a234130b98099181fd_warning-transcode.webm" data-wf-ignore="true"/></video></div></div></div><p class="sub-heading left-align">Directional Guidance<br/></p><p class="paragraph-6">The haptic that happens after the initial warning vibration, after the patient knows which sensor/part of the body is going wrong. This type of haptic is supposed to simulate tactile touches similar to how a physical therapist uses hand-on guidance to guidance the patient back to the correct form during an exercise.<br/></p><div class="w-layout-hflex flex-block-28"><div class="div-block-26"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d941e957d0a263c5f055b9_direction.png" loading="lazy" width="Auto" sizes="(max-width: 605px) 100vw, 605px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d941e957d0a263c5f055b9_direction-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66d941e957d0a263c5f055b9_direction.png 605w" class="image-34"/></div><div class="div-block-27"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d942f64ef777a536f32152_guidance-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d942f64ef777a536f32152_guidance-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d942f64ef777a536f32152_guidance-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="fde7fe30-d9c3-0f0f-6971-6d604e5207af-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d942f64ef777a536f32152_guidance-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d942f64ef777a536f32152_guidance-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66d942f64ef777a536f32152_guidance-transcode.webm" data-wf-ignore="true"/></video></div></div></div></div></section><section id="designwalkthrough" class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Design Walkthrough: Questionaire</h3><p class="paragraph-6">The two questionaires helps the system better understand the user&#x27;s current symptoms. These questions are designed to be similar to questions that a therapist would ask when going into a PT&#x27;s office. <br/></p><div class="w-layout-hflex flex-block-29"><div class="div-block-29"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6d44e29ba842782569c9_question-1-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6d44e29ba842782569c9_question-1-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6d44e29ba842782569c9_question-1-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="5e8541e4-bd87-3395-3413-2a28e10d9bf3-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6d44e29ba842782569c9_question-1-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6d44e29ba842782569c9_question-1-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6d44e29ba842782569c9_question-1-transcode.webm" data-wf-ignore="true"/></video></div></div><div class="div-block-30"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6dcab3042c8d1cbc9864_end-survey-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6dcab3042c8d1cbc9864_end-survey-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6dcab3042c8d1cbc9864_end-survey-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="76fce6fa-941e-5f15-e3f4-f58e7624cdb1-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6dcab3042c8d1cbc9864_end-survey-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6dcab3042c8d1cbc9864_end-survey-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6dcab3042c8d1cbc9864_end-survey-transcode.webm" data-wf-ignore="true"/></video></div></div></div></div></section><section class="section-body"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Design Walkthrough: Routine Modification</h3><p class="paragraph-6">By combing the data from the questionaires and from the wearable sensors during the exercise, MotionMend would modify their next exercise to refrain the patient from injuries while being also effective for the patient&#x27;s current injuries. <br/></p><div class="w-layout-hflex flex-block-29"><div class="div-block-29"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f1448b4fb8132533e80_calibrate-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f1448b4fb8132533e80_calibrate-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f1448b4fb8132533e80_calibrate-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="bd3a4358-7f17-be6b-bcb2-7cd439c1be36-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f1448b4fb8132533e80_calibrate-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f1448b4fb8132533e80_calibrate-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f1448b4fb8132533e80_calibrate-transcode.webm" data-wf-ignore="true"/></video></div></div><div class="div-block-30"><div data-poster-url="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f02f5818146925c869b_modified-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f02f5818146925c869b_modified-transcode.mp4,https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f02f5818146925c869b_modified-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="journey-vid w-background-video w-background-video-atom"><video id="121f2d48-13af-e203-bc63-bee612bcef0d-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f02f5818146925c869b_modified-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f02f5818146925c869b_modified-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F66da6f02f5818146925c869b_modified-transcode.webm" data-wf-ignore="true"/></video></div></div></div></div></section><section id="reflection" class="section-title"><div class="to-top-btn"><div class="w-embed w-script"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Back to Top Example</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #backToTopBtn {
+      top: 1rem;
+      right: 1rem;
+      width: 75px;
+      height: 75px;
+      background: rgba(0, 0, 0, 0.4); /* translucent */
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 999;
+      backdrop-filter: blur(4px);
+      display: none; /* hidden by default */
+      transition: opacity 0.3s ease, transform 0.2s ease;
+    }
+
+    #backToTopBtn:hover {
+      opacity: 0.9;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Back to Top Button -->
+  <button id="backToTopBtn" onclick="scrollToTop()">↑</button>
+
+  <script>
+    const btn = document.getElementById("backToTopBtn");
+
+    window.addEventListener("scroll", () => {
+      btn.style.display = window.scrollY > 100 ? "block" : "none";
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html></div></div><section class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">Reflection</h1></div></section><div class="w-layout-blockcontainer w-container"><p class="paragraph-6"><strong>Designing for the Future</strong><br/>This project pushed me to envision the integration of advanced technology into existing business domains. Inspired by Bill Buxton’s &quot;long nose&quot; concept and Nick Foster’s &quot;Future Mundane,&quot; I learned to design for incremental improvements rather than purely futuristic ideas. Our team researched IoT technology for physical therapy, focusing on how it would augment current practices rather than replace them.<br/><br/><strong>Aesthetic Interaction</strong><br/>Initially, I struggled with the concept of aesthetic interaction, but through discussions, I understood how to design interactions that are practical yet pleasing. Our design aimed to simulate the physical guidance of therapists for patients, which made the interaction both functional and beautiful.<br/><br/><strong>First Time Prototyping with Movies</strong><br/>Using movie prototypes was a new experience, helping our team iterate on the product&#x27;s functionality and user experience. While it broadened our view, it also scattered our focus. In the future, I’d allocate more time to refining the core experience within the design.<br/></p></div></section><section class="footer-light"><div class="w-layout-blockcontainer w-container"><div class="connect-2"><div class="div-block-49"><h3 class="card-title">Did you enjoy my selection of projects?</h3><a href="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67d08565eddf891b153efaa7_resume-michaelli-202503.pdf" target="_blank" class="button-primary-3 link-hover-ix emphasis w-button">Let&#x27;s connect!</a></div><div class="div-block-50"><h3 class="card-title">Pages</h3><div class="div-block-48"><a href="/" class="link-3">Home</a></div><div class="div-block-48"><a href="/other-works" class="link-3">Other Works</a></div><div class="div-block-48"><a href="/about-me" class="link-5">About</a></div></div><div class="div-block-51"><h3 class="card-title">Projects</h3><div class="div-block-48"><a href="/project/nio-internship-project" class="link-3">In-Vehicle AI Agent @ NIO</a></div><div class="div-block-48"><a href="/project/motionmend" aria-current="page" class="link-5 w--current">MotionMend</a></div><div class="div-block-48"><a href="/project/bumble-spots" class="link-4">Bumble SPOTs</a></div><div class="div-block-48"><a href="/project/noteful-design-case-study" class="link-4">Noteful</a></div></div></div></div><div class="container-22"><div class="footer-divider-two"></div><div class="footer-bottom"><p><strong>©</strong> 2025 Designed by Michael with love and lots and lots of coffee</p></div></div></section><script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=65ef85d57119bc615e83c4b4" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/js/webflow.schunk.36b8fb49256177c8.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/js/webflow.schunk.cd2b7ece26258192.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/js/webflow.351f4183.2b1b5725881a1572.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/Flip.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/TextPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollToPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollSmoother.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrambleTextPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/PhysicsPropsPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/Physics2DPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/Observer.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/MotionPathPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/MotionPathHelper.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/MorphSVGPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/InertiaPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/DrawSVGPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/Draggable.min.js" type="text/javascript"></script><script type="text/javascript">gsap.registerPlugin(Flip,SplitText,ScrollTrigger,TextPlugin,ScrollToPlugin,ScrollSmoother,ScrambleTextPlugin,PhysicsPropsPlugin,Physics2DPlugin,Observer,MotionPathPlugin,MotionPathHelper,MorphSVGPlugin,InertiaPlugin,DrawSVGPlugin,Draggable);</script></body></html>

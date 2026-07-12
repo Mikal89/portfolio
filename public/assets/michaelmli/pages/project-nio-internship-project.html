@@ -1,0 +1,490 @@
+<!DOCTYPE html><!-- This site was created in Webflow. https://webflow.com --><!-- Last Published: Mon Jul 07 2025 15:08:29 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="www.michaelmli.com" data-wf-page="66d00d1562fd99e999486b6c" data-wf-site="65ef85d57119bc615e83c4b4"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>NIO Internship Project</title><meta content="NIO Internship Project" property="og:title"/><meta content="NIO Internship Project" name="twitter:title"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Webflow" name="generator"/><link href="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/css/michaelli.webflow.shared.a8a41b273.min.css" rel="stylesheet" type="text/css"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/><script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script><script type="text/javascript">WebFont.load({  google: {    families: ["Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic","Open Sans:300,300italic,400,400italic,600,600italic,700,700italic,800,800italic","Changa One:400,400italic"]  }});</script><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/6847a1d2235aa459ccb73e29_Group%204.png" rel="shortcut icon" type="image/x-icon"/><link href="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/6847a1d508e422dca6b82e4b_Group%203.png" rel="apple-touch-icon"/><style>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .nav_link_2:hover {
+ 	background:black;
+   	color:white;
+  }
+  
+   .nav_link_2.emphasis:hover {
+  	background:white;
+    color:black;
+   }
+  
+  /* hide the native cursor */
+  body, a, button {
+    cursor: none !important;
+  }
+
+  /* custom cursor */
+  #custom-cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 32px; height: 32px;
+    background: rgba(173,216,230,0.3);
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    font-size: 14px;
+    color: #000;
+    transform: translate(-50%, -50%);
+    transition:
+      width 0.2s ease-out,
+      height 0.2s ease-out,
+      background 0.2s ease-out,
+      border-radius 0.2s ease-out,
+      color 0.2s ease-out,
+      backdrop-filter 0.2s ease-out;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  #custom-cursor span {
+    opacity: 0;
+    color: #000;
+    font-family: Montserrat;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: normal;
+  }
+  
+  /* Only on devices with a fine pointer (mouse) and hover support */
+  @media (hover: hover) and (pointer: fine) {
+    /* hide the native cursor */
+    body, a, button {
+      cursor: none !important;
+    }
+    /* make sure your custom cursor is visible */
+    #custom-cursor {
+      display: flex; /* or block, however you want it shown */
+    }
+  }
+
+  /* On touch devices (coarse pointer), restore defaults */
+  @media (hover: none) and (pointer: coarse) {
+    body, a, button {
+      cursor: auto !important;
+    }
+    #custom-cursor {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cursor = document.createElement('div');
+    cursor.id = 'custom-cursor';
+    const label = document.createElement('span');
+    label.textContent = 'Read Case';
+    cursor.appendChild(label);
+    document.body.appendChild(cursor);
+
+    document.addEventListener('mousemove', e => {
+      cursor.style.top  = e.clientY + 'px';
+      cursor.style.left = e.clientX + 'px';
+    });
+
+   
+    
+    // now listen for hover on .card-container
+    document.querySelectorAll('.card-container').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width         = '160px';
+        cursor.style.height        = '48px';
+        cursor.style.borderRadius  = '24px';
+        cursor.style.background    = 'rgba(173,216,230,0.5)';
+        cursor.style.backdropFilter= 'blur(4px)';
+        label.style.opacity        = '1';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width         = '32px';
+        cursor.style.height        = '32px';
+        cursor.style.borderRadius  = '50%';
+        cursor.style.background    = 'rgba(173,216,230,0.3)';
+        cursor.style.backdropFilter= 'blur(8px)';
+        label.style.opacity        = '0';
+      });
+    });
+
+  });
+</script>
+<script src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4%2F652d31f3dc22d7b4ee708e44%2F66f8ee7e86a40d13ed66d403%2Fclarity_script-4.7.0.js" type="text/javascript"></script></head><body class="body-3"><div z-index="-1" data-w-id="01c96809-b02b-259f-bef4-711a213d85c5" class="navbar-logo-left-2"><div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar-logo-left-container-2 shadow-three w-nav"><div class="navbar-wrapper-2"><a href="/" class="navbar-brand-2 link-hover-ix w-nav-brand"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/6847a0a7f1b8c50f5e6560a4_Group%201.svg" loading="lazy" alt="" class="image-48"/></a><nav role="navigation" class="nav-menu-wrapper-2 w-nav-menu"><ul role="list" class="nav-menu-two-2 w-list-unstyled"><li class="list-item-15"><a href="https://www.michaelmli.com/#works" class="nav_link_2 link-hover-ix">View Works</a><a href="/other-works" class="nav_link_2 link-hover-ix">Playground</a><a href="/about-me" class="nav_link_2 link-hover-ix">About</a><a href="/about-me" class="nav_link_2 link-hover-ix">View Resume</a></li><li class="mobile-margin-top-11"></li></ul></nav><div class="menu-button-2 w-nav-button"><div class="w-icon-nav-menu"></div></div></div></div></div><section class="case-hero"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66dfd48593e153ce8575cfd1_NIO%20title.png" loading="lazy" sizes="(max-width: 2388px) 100vw, 2388px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66dfd48593e153ce8575cfd1_NIO%20title-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66dfd48593e153ce8575cfd1_NIO%20title-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66dfd48593e153ce8575cfd1_NIO%20title-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66dfd48593e153ce8575cfd1_NIO%20title-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66dfd48593e153ce8575cfd1_NIO%20title-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66dfd48593e153ce8575cfd1_NIO%20title.png 2388w" alt="" class="header-image"/></section><div class="to-top-btn"><div class="w-embed w-script"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Back to Top Example</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #backToTopBtn {
+      top: 1rem;
+      right: 1rem;
+      width: 75px;
+      height: 75px;
+      background: rgba(0, 0, 0, 0.4); /* translucent */
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 999;
+      backdrop-filter: blur(4px);
+      display: none; /* hidden by default */
+      transition: opacity 0.3s ease, transform 0.2s ease;
+    }
+
+    #backToTopBtn:hover {
+      opacity: 0.9;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Back to Top Button -->
+  <button id="backToTopBtn" onclick="scrollToTop()">↑</button>
+
+  <script>
+    const btn = document.getElementById("backToTopBtn");
+
+    window.addEventListener("scroll", () => {
+      btn.style.display = window.scrollY > 100 ? "block" : "none";
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html></div></div><div class="case-menu"><div class="w-embed w-script"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TOC Above Toggle</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: sans-serif; padding: 2rem; }
+
+    /* 1. Container for both toggle + menu */
+    #tocWrapper {
+      top: 1rem;
+      left: 1rem;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* 2. Menu now absolutely positioned above the toggle */
+    #tocMenu {
+      position: absolute;
+      bottom: 100%;
+      margin-bottom: 0.5rem;
+      display: none;
+      flex-direction: column;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 0.75rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+    }
+    #tocMenu.show {
+      display: flex;
+    }
+    #tocMenu a {
+      text-decoration: none;
+      color: #333;
+      font-size: 0.93rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    #tocMenu a:hover {
+      background: #eaeaea;
+    }
+
+    /* 3. Toggle button (unchanged) */
+    #tocToggle {
+      display: none;
+      align-items: center;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid #ccc;
+      border-radius: 40px;
+      padding: 1.5rem 3rem;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+    #tocToggle:hover { background: rgba(255,255,255,1); }
+    .toc-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px; height: 24px;
+      border: 1px solid #ccc; border-radius: 50%;
+      font-size: 0.9rem; margin-right: 0.6rem;
+    }
+    .toc-title { font-size: 0.95rem; margin-right: 0.6rem; color: #333; }
+    .toc-arrow {
+      width: 6px; height: 6px;
+      border: solid #333; border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      transition: transform 0.2s;
+    }
+    #tocToggle.expanded .toc-arrow { transform: rotate(-135deg); }
+  </style>
+</head>
+<body>
+
+  <div id="tocWrapper">
+    <!-- Collapsible TOC Menu (now above) -->
+    <nav id="tocMenu">
+      <a href="#context" onclick="closeMenu(this)" number="1">Context</a>
+      <a href="#problem" onclick="closeMenu(this)"  number="2">The Problem</a>
+      <a href="#design" onclick="closeMenu(this)" number="3">Design</a>
+      <a href="#research" onclick="closeMenu(this)"  number="4">Research</a>
+      <a href="#ideation" onclick="closeMenu(this)" number="5">Ideation</a>
+			<a href="#breakdown" onclick="closeMenu(this)" number="6">Design Breakdown</a>
+			<a href="#reflection" onclick="closeMenu(this)" number="7">Reflection</a>
+
+      <!-- future links go here -->
+    </nav>
+
+    <!-- TOC Toggle Button -->
+    <button id="tocToggle">
+      <span class="toc-number">1</span>
+      <span class="toc-title">Overview</span>
+      <span class="toc-arrow"></span>
+    </button>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('tocToggle');
+    const menu   = document.getElementById('tocMenu');
+    const sections = Array.from(menu.querySelectorAll('a')).map(link => ({
+      id:    link.getAttribute('href').slice(1),
+      num:   link.getAttribute('number'),
+      title: link.innerText
+    }));
+
+    // 1) Show/hide toggle + update number/title on scroll:
+    window.addEventListener('scroll', () => {
+      // show toggle when scrolled down
+      if (window.scrollY > 100) toggle.style.display = 'flex';
+      else                       toggle.style.display = 'none';
+
+      // find the "current" section by midpoint of viewport:
+      const scrollMid = window.scrollY + window.innerHeight / 2;
+      let current     = sections[0];
+      sections.forEach(s => {
+        const el = document.getElementById(s.id);
+        if (el && el.offsetTop <= scrollMid) {
+          current = s;
+        }
+      });
+
+      // update pill display
+      toggle.querySelector('.toc-number').textContent = current.num;
+      toggle.querySelector('.toc-title').textContent  = current.title;
+    });
+
+    window.addEventListener("scroll", () => {
+      tocToggle.style.display = window.scrollY > 100 ? "flex" : "none";
+    });
+
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('show');
+      toggle.classList.toggle('expanded', open);
+    });
+    
+    function changeMenuName(elem){
+    	const name = elem.innerText;
+      const num = elem.getAttribute('number');
+    	toggle.querySelector('.toc-number').innerText = num;
+    	toggle.querySelector('.toc-title').innerText = name;
+    }
+
+    function closeMenu(elem) {
+      menu.classList.toggle('show');
+      toggle.classList.remove('expanded');
+      changeMenuName(elem)
+    }
+
+  </script>
+</body>
+</html></div></div><section class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><div class="flex-left"><a href="/" class="w-inline-block"><div class="w-embed"><!-- Webflow Embed -->
+<style>
+  /* Wrapper to position it if needed */
+  .back-btn-wrapper {
+    position: relative; /* change to absolute/fixed if you want it floating */
+    padding: 1rem;
+  }
+
+  /* The round button */
+  .round-back-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #f5f5f5;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.25s ease, transform 0.1s ease;
+  }
+
+  /* Hover state */
+  .round-back-button:hover {
+    background-color: #e0e0e0;
+  }
+
+  /* Active (clicked) state */
+  .round-back-button:active {
+    background-color: #ccc;
+    transform: scale(0.9);
+  }
+
+  /* Optional: style the SVG arrow */
+  .round-back-button svg {
+    width: 24px;
+    height: 24px;
+    fill: #333;
+    transition: fill 0.25s ease;
+  }
+
+  .round-back-button:hover svg {
+    fill: #000;
+  }
+</style>
+
+<div class="back-btn-wrapper">
+  <button id="backButton" class="round-back-button" aria-label="Go back">
+    <!-- Simple left-arrow SVG -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+    </svg>
+  </button>
+</div></div></a><link rel="prefetch" href="/"/><h1 class="product-title">NIO In-Vehicle AI Agent</h1></div><h1 class="value-title">Improving the Driver Experience With In-Route Recommendations</h1><p>Product design for NIO drivers to better plan their days, where the in-car AI assistant would be able to memorize and recommend possible short detours the driver can make to do something else while commuting.</p></div></section><section><div class="w-layout-blockcontainer w-container"><div class="w-layout-hflex flex-block-4"><div class="w-layout-blockcontainer container-default w-container"><h3>Team</h3><p class="paragraph-9">Michael Li, 2 Designer Mentors</p></div><div class="w-layout-blockcontainer container-default w-container"><h3>Time Frame</h3><p class="paragraph-10">7 Weeks</p></div></div><div class="w-layout-hflex flex-block-4"><div class="w-layout-blockcontainer container-default w-container"><h3>My Role</h3><p class="paragraph-11">Designer, Researcher</p></div><div class="w-layout-blockcontainer container-default w-container"><h3>Tools</h3><p class="paragraph-12">Figma</p></div></div></div></section><section id="context" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">01 CONTEXT</h1></div></section><section class="section-body"><div class="w-layout-blockcontainer container-25 w-container"><p class="paragraph-8">I worked on this project for my internship at NIO. During this internship, one of the main focuses of the team was with the development of assistive driving, drivers will have more attention span to preform more complicated interactions while driving. Thus begins the trend of integrating in-vehicle service into the car that will work better than simply using a phone.</p><p class="paragraph-23"><strong class="bold-text-2">There were two main focused areas of the project</strong></p><div class="flex-block"><div class="w-layout-blockcontainer card cyan w-container"><h1>Research &amp; Concept Exploration</h1><p>Define general strategies for in-vehicle services and explore specific scenarios of what type of serviced users would need in vehicles</p></div><div class="w-layout-blockcontainer card cyan w-container"><h1>Design and Prototyping</h1><p>Create the design for a specific scenario with detailed flows and interactions</p></div></div><ul role="list" class="list"></ul></div></section><section id="problem" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">02 PROBLEM &amp; SOLUTION</h1></div></section><section class="section-body"><div class="w-layout-blockcontainer container-25 w-container"><p class="section-heading">NIO drivers often <strong class="dark-cyan-text">struggle to balance leisure against work</strong>, are tired about their <strong class="dark-cyan-text">repetitive routines</strong> , and <strong class="dark-cyan-text">crave more opportunities for leisure</strong> and relaxation outside of work.</p><h3 class="section-heading">The Solution</h3><div class="flex-block"><div class="w-layout-blockcontainer card dark-cyan w-container"><p class="white-text">Users would first</p><h1 class="white-text">Record Interesting Places</h1><p class="white-text">and keep a record of favorite places</p></div><div class="w-layout-blockcontainer card cyan w-container"><p>Cars will</p><h1>Recommend Simple Tasks</h1><p>based on the driver&#x27;s current location &amp; their favorite places</p></div><div class="w-layout-blockcontainer card cyan w-container"><p>Users Can then</p><h1>Schedule Reminder to Visit</h1><p>their locations of interests</p></div></div></div></section><section id="design" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">03 FINAL DESIGN</h1></div></section><section class="section-body margin-bottom-24px"><div class="w-layout-blockcontainer container-25 w-container"><h3 class="section-heading">Exploration &amp; Scheduling</h3><p class="paragraph-13">Drivers are able to quickly ask for information about a place through the voice agent, and schedule future visits while driving, so the vehicle would be able to plan something for the future</p><div class="w-layout-hflex conversation"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a5133ffbc390a4c31dca_%E7%BC%96%E7%BB%84%2023.png" loading="lazy" alt="" class="image-22"/><div class="user-conversation"><p class="quote-nio">That bakery with the red door looks so cute! What do they sell inside?</p></div></div><div class="w-layout-hflex conversation"><div class="div-block-36"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a5112d0cdb17b89dc461_Group%201676.png" loading="lazy" alt="" class="image-22"/></div><div class="w-layout-vflex"><div class="system-responce"><p class="quote-nio">Are you talking about MATCH bakery &amp; Co? They mainly sell various matcha products, including cakes, bread, and drinks!</p></div><div class="system-responce"><p class="quote-nio">Other user highly recommends their succulent matcha mille crepe.</p></div></div></div><a href="#" class="w-inline-block w-lightbox"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a82a12b80c68769ef640_Group%202090051287.png" loading="lazy" width="2513.5" sizes="(max-width: 991px) 100vw, 2513.5px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a82a12b80c68769ef640_Group%202090051287-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a82a12b80c68769ef640_Group%202090051287-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a82a12b80c68769ef640_Group%202090051287-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a82a12b80c68769ef640_Group%202090051287-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a82a12b80c68769ef640_Group%202090051287-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a82a12b80c68769ef640_Group%202090051287-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a82a12b80c68769ef640_Group%202090051287-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a82a12b80c68769ef640_Group%202090051287.png 5027w" class="nio-design-showcase"/><script type="application/json" class="w-json">{
+  "items": [
+    {
+      "_id": "66e3a82a12b80c68769ef640",
+      "origFileName": "Group 2090051287.png",
+      "fileName": "Group 2090051287.png",
+      "fileSize": 2618452,
+      "height": 1800,
+      "url": "https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a82a12b80c68769ef640_Group%202090051287.png",
+      "width": 5027,
+      "type": "image"
+    }
+  ],
+  "group": ""
+}</script></a><h3 class="section-heading">Reminders</h3><p class="paragraph-13">After planning a future trip, the vehicle would remind the user at appropriate scenarios</p><div class="w-layout-hflex conversation"><div class="div-block-36"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a5112d0cdb17b89dc461_Group%201676.png" loading="lazy" alt="" class="image-22"/></div><div class="w-layout-vflex"><div class="system-responce"><p class="quote-nio">You previously mentioned wanting to check out Matcha &amp; Co to buy breakfast for tomorrow morning. Do you still want to go?</p></div></div></div><a href="#" class="w-inline-block w-lightbox"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3c687105267588df37bbc_nio-2-min.png" loading="lazy" width="2518.5" sizes="(max-width: 991px) 100vw, 2518.5px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3c687105267588df37bbc_nio-2-min-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3c687105267588df37bbc_nio-2-min-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3c687105267588df37bbc_nio-2-min-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3c687105267588df37bbc_nio-2-min-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3c687105267588df37bbc_nio-2-min-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3c687105267588df37bbc_nio-2-min-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3c687105267588df37bbc_nio-2-min-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3c687105267588df37bbc_nio-2-min.png 5037w" class="nio-design-showcase"/><script type="application/json" class="w-json">{
+  "items": [
+    {
+      "_id": "66e3c687105267588df37bbc",
+      "origFileName": "nio-2-min.png",
+      "fileName": "nio-2-min.png",
+      "fileSize": 1666181,
+      "height": 4218,
+      "url": "https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3c687105267588df37bbc_nio-2-min.png",
+      "width": 5037,
+      "type": "image"
+    }
+  ],
+  "group": ""
+}</script></a><h3 class="section-heading">Recommendations</h3><p class="paragraph-13">Using the driver’s collection of favorite and most frequently visited spots to create recommendations for interim stops that allow the user to quickly finish tasks like buying tomorrow’s breakfast, coffee, and other small tasks.</p><div class="w-layout-hflex conversation"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a5133ffbc390a4c31dca_%E7%BC%96%E7%BB%84%2023.png" loading="lazy" alt="" class="image-22"/><div class="user-conversation"><p class="quote-nio">Is there anything I can do right now?</p></div></div><div class="w-layout-hflex conversation"><div class="div-block-36"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a5112d0cdb17b89dc461_Group%201676.png" loading="lazy" alt="" class="image-22"/></div><div class="w-layout-vflex"><div class="system-responce"><p class="quote-nio">Let me see. On your way home, you could <strong>buy breakfast</strong> for tomorrow, <strong>get dog food</strong> for your dog, go to the gym for a<strong> workout</strong>, or <strong>relax</strong> at the park.</p></div></div></div><a href="#" class="w-inline-block w-lightbox"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3d0814ea898f3a4ab0fae_nio-3.png" loading="lazy" width="2513.5" sizes="(max-width: 991px) 100vw, 2513.5px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3d0814ea898f3a4ab0fae_nio-3-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3d0814ea898f3a4ab0fae_nio-3-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3d0814ea898f3a4ab0fae_nio-3-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3d0814ea898f3a4ab0fae_nio-3-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3d0814ea898f3a4ab0fae_nio-3-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3d0814ea898f3a4ab0fae_nio-3-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3d0814ea898f3a4ab0fae_nio-3-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3d0814ea898f3a4ab0fae_nio-3.png 5027w" class="nio-design-showcase"/><script type="application/json" class="w-json">{
+  "items": [
+    {
+      "_id": "66e3d0814ea898f3a4ab0fae",
+      "origFileName": "nio-3.png",
+      "fileName": "nio-3.png",
+      "fileSize": 2194006,
+      "height": 1800,
+      "url": "https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3d0814ea898f3a4ab0fae_nio-3.png",
+      "width": 5027,
+      "type": "image"
+    }
+  ],
+  "group": ""
+}</script></a><div class="w-layout-hflex conversation"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a5133ffbc390a4c31dca_%E7%BC%96%E7%BB%84%2023.png" loading="lazy" alt="" class="image-22"/><div class="user-conversation"><p class="quote-nio">Buy breakfast</p></div></div><div class="w-layout-hflex conversation"><div class="div-block-36"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a5112d0cdb17b89dc461_Group%201676.png" loading="lazy" alt="" class="image-22"/></div><div class="w-layout-vflex"><div class="system-responce"><p class="quote-nio">Got it! Do you want to buy breakfast at the MATCHA bakery you saw this morning, or the Yuan Ji Bun Shop near your house?</p></div></div></div><a href="#" class="w-inline-block w-lightbox"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a5206c691f9f39bba8598c_Frame%202090051327.png" loading="lazy" width="2490.5" sizes="(max-width: 991px) 100vw, 2490.5px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a5206c691f9f39bba8598c_Frame%202090051327-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a5206c691f9f39bba8598c_Frame%202090051327-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a5206c691f9f39bba8598c_Frame%202090051327-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a5206c691f9f39bba8598c_Frame%202090051327-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a5206c691f9f39bba8598c_Frame%202090051327-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a5206c691f9f39bba8598c_Frame%202090051327-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a5206c691f9f39bba8598c_Frame%202090051327-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a5206c691f9f39bba8598c_Frame%202090051327.png 5273w" class="nio-design-showcase"/><script type="application/json" class="w-json">{
+  "items": [
+    {
+      "_id": "67a5206c691f9f39bba8598c",
+      "origFileName": "Frame 2090051327.png",
+      "fileName": "Frame 2090051327.png",
+      "fileSize": 2143037,
+      "height": 1974,
+      "url": "https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a5206c691f9f39bba8598c_Frame%202090051327.png",
+      "width": 5273,
+      "type": "image"
+    }
+  ],
+  "group": ""
+}</script></a><div class="w-layout-hflex conversation"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a5133ffbc390a4c31dca_%E7%BC%96%E7%BB%84%2023.png" loading="lazy" alt="" class="image-22"/><div class="user-conversation"><p class="quote-nio">The one next to my place</p></div></div><div class="w-layout-hflex conversation"><div class="div-block-36"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e3a5112d0cdb17b89dc461_Group%201676.png" loading="lazy" alt="" class="image-22"/></div><div class="w-layout-vflex"><div class="system-responce"><p class="quote-nio">Got it! Heading to &lt;YuanJi Bun Shop&gt; about 2 minutes from your destination. The drive would take approximately 10 minutes.</p></div></div></div></div></section><section id="research" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">04 RESEARCH</h1></div></section><section class="section-title"><div class="w-layout-blockcontainer w-container"><p>Starting out with such a broad statement, I would need to understand what I am designing and who I’m designing for. I looked into 3 main areas, competitiors, the market in general, and specific users.</p><h3 class="section-heading">Existing Market Trends in EV</h3><div class="w-layout-hflex flex-block-32"><div class="w-layout-vflex flex-child"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5f0771167498ba955dcc2_ChatGPT.png" loading="lazy" width="100" alt="" class="image"/><h5 class="section-heading centered-heading"><strong>GPT Integration</strong></h5><div class="text-block-3">Natural interactions between driver and AI-Agent</div></div><div class="w-layout-vflex flex-child"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5f077adf8275599009500_Winner.png" loading="lazy" width="100" alt="" class="image"/><div class="section-heading centered-heading"><strong>Personalization</strong></div><div class="text-block-3">Drivers expect Vehicles to be catering to specific needs</div></div><div class="w-layout-vflex flex-child"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5f07736084642bffc60cb_Steering%20Wheel.png" loading="lazy" width="100" alt="" class="image"/><div class="section-heading centered-heading margin-top-10px"><strong>Assistive Driving</strong></div><div class="text-block-3">Improved assistive driving abilities, giving drivers more freedom to do other things while driving</div></div></div></div></section><section class="section-title"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Who am I Designing for?</h3><div class="nio-design-showcase"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85b716e1d5b3158984_UX%20Persona.png" loading="lazy" sizes="(max-width: 1787px) 100vw, 1787px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85b716e1d5b3158984_UX%20Persona-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85b716e1d5b3158984_UX%20Persona-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85b716e1d5b3158984_UX%20Persona-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85b716e1d5b3158984_UX%20Persona-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85b716e1d5b3158984_UX%20Persona.png 1787w" alt=""/></div><div class="nio-design-showcase"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85f04fad8bb522c1a1_UX%20Persona-1.png" loading="lazy" sizes="(max-width: 1787px) 100vw, 1787px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85f04fad8bb522c1a1_UX%20Persona-1-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85f04fad8bb522c1a1_UX%20Persona-1-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85f04fad8bb522c1a1_UX%20Persona-1-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85f04fad8bb522c1a1_UX%20Persona-1-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5ba85f04fad8bb522c1a1_UX%20Persona-1.png 1787w" alt=""/></div></div></section><section class="section-title margin-bottom-24px"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Main User Insights</h3><div class="flex-block"><div class="w-layout-blockcontainer card cyan w-container"><p>Users find it</p><h3>Hard to Balance Professional Demands &amp; Leisure</h3></div><div class="w-layout-blockcontainer card cyan w-container"><p>Users want</p><h3>To Visit and Explore in The City</h3><p>but don&#x27;t have the time to schedule visits</p></div><div class="w-layout-blockcontainer card cyan w-container"><p>Users hopes that the vehicle can</p><h3>Better Their Time Management</h3></div></div></div></section><section id="ideation" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">05 IDEATION</h1></div></section><section class="section-title"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">What abilities do current NIO vehicles have?</h3><p>As aforementioned, one of the main goals of the project is to create a product that would create a better experience than simply using a phone, which means the design would have to integrate these features that currently exists in NIO’s vehicles.</p><div class="w-layout-hflex _2-column"><div class="w-layout-hflex flex-block-38"><div class="w-layout-hflex div-block-39"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5f1a1c46f38180fd1acb8_ChatGPT.png" loading="lazy" width="80" alt=""/></div><div class="div-block-38"><h3 class="other-heading">AI GPT Integration</h3><p class="paragraph-13">Able to perform complex calculations<br/>Remember driver data and personalize experience</p></div></div><div class="w-layout-hflex flex-block-38"><div class="w-layout-hflex div-block-39"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e60e60b2aa17f2707375f6_Map%20Marker.png" loading="lazy" width="80" alt=""/></div><div class="div-block-38"><h3 class="other-heading">Map &amp; Navigation</h3><p class="paragraph-13">Understand driver’s basic schedule through location<br/>Allow location context aware abilities<br/>Guiding drivers to important locations</p></div></div></div><div class="w-layout-hflex _2-column"><div class="w-layout-hflex flex-block-38"><div class="w-layout-hflex div-block-39"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e5f1a2f89862c7e1107e1b_Steering%20Wheel.png" loading="lazy" width="80" alt=""/></div><div class="div-block-38"><h3 class="other-heading">Assistive Driving</h3><p class="paragraph-13">Allow drivers to divert some of their attention to other tasks</p></div></div><div class="w-layout-hflex flex-block-38"><div class="w-layout-hflex div-block-39"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e60e60f8d47eb2515a5a04_Online.png" loading="lazy" width="80" alt=""/></div><div class="div-block-38"><h3 class="other-heading">Interior &amp; Exterior Sensors</h3><p class="paragraph-13">Understand the context within and outside the vehicle<br/>Computer vision, sound sensors</p></div></div></div></div></section><section class="section-title"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">In What Scenarios will the car be better than the phone?</h3><p class="paragraph-13">With these insights from our research, we brainstormed a range of potential product ideas that could genuinely improve users&#x27; day-to-day experiences. <br/><br/>A big goal of this project is to <strong>create something that feels like an upgrade from just using a phone while driving</strong>, something more immersive and intuitive. <br/><br/>To achieve this, we focused on building a design that seamlessly integrates the unique features already available in NIO vehicles.<br/><br/>There I ideated multiple possible scenarios that a driver would demand some sort of service to improve their driving experience, these include:<br/></p><ul role="list" class="list-7"><li>Recommend trending places</li><li>in-car HMI meetings</li><li>Restaurant/Establishment ratings and community engagement</li><li>Daily Journel through Vehicle</li><li>In-car Productivity, working on docs</li></ul><div class="w-layout-hflex flex-block-39 files"><div class="div-block-40"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0ba5b87f5b70358032_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy.jpg" loading="lazy" sizes="(max-width: 2479px) 100vw, 2479px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0ba5b87f5b70358032_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy-p-500.jpg 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0ba5b87f5b70358032_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy-p-800.jpg 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0ba5b87f5b70358032_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy-p-1080.jpg 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0ba5b87f5b70358032_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy-p-1600.jpg 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0ba5b87f5b70358032_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy-p-2000.jpg 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0ba5b87f5b70358032_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy.jpg 2479w" alt=""/></div><div class="div-block-40"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0a7cfb2ef43a2ac975_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy%204.jpg" loading="lazy" sizes="(max-width: 2479px) 100vw, 2479px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0a7cfb2ef43a2ac975_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy%204-p-500.jpg 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0a7cfb2ef43a2ac975_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy%204-p-800.jpg 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0a7cfb2ef43a2ac975_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy%204-p-1080.jpg 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0a7cfb2ef43a2ac975_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy%204-p-1600.jpg 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0a7cfb2ef43a2ac975_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy%204-p-2000.jpg 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0a7cfb2ef43a2ac975_%E5%BA%A7%E8%88%B1%E6%9C%8D%E5%8A%A1%E4%BD%93%E9%AA%8C%E8%B0%83%E7%A0%94%20copy%204.jpg 2479w" alt=""/></div><div class="div-block-40"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0bf04fad8bb5c142b3_%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%9C%8D%E5%8A%A1%E4%B8%8A%E8%BD%A6%E4%BD%93%E9%AA%8C%E6%96%B9%E6%A1%88%E5%85%B1%E5%88%9B%20copy2.jpg" loading="lazy" sizes="(max-width: 3179px) 100vw, 3179px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0bf04fad8bb5c142b3_%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%9C%8D%E5%8A%A1%E4%B8%8A%E8%BD%A6%E4%BD%93%E9%AA%8C%E6%96%B9%E6%A1%88%E5%85%B1%E5%88%9B%20copy2-p-500.jpg 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0bf04fad8bb5c142b3_%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%9C%8D%E5%8A%A1%E4%B8%8A%E8%BD%A6%E4%BD%93%E9%AA%8C%E6%96%B9%E6%A1%88%E5%85%B1%E5%88%9B%20copy2-p-800.jpg 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0bf04fad8bb5c142b3_%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%9C%8D%E5%8A%A1%E4%B8%8A%E8%BD%A6%E4%BD%93%E9%AA%8C%E6%96%B9%E6%A1%88%E5%85%B1%E5%88%9B%20copy2-p-1080.jpg 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0bf04fad8bb5c142b3_%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%9C%8D%E5%8A%A1%E4%B8%8A%E8%BD%A6%E4%BD%93%E9%AA%8C%E6%96%B9%E6%A1%88%E5%85%B1%E5%88%9B%20copy2-p-1600.jpg 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0bf04fad8bb5c142b3_%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%9C%8D%E5%8A%A1%E4%B8%8A%E8%BD%A6%E4%BD%93%E9%AA%8C%E6%96%B9%E6%A1%88%E5%85%B1%E5%88%9B%20copy2-p-2000.jpg 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0bf04fad8bb5c142b3_%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%9C%8D%E5%8A%A1%E4%B8%8A%E8%BD%A6%E4%BD%93%E9%AA%8C%E6%96%B9%E6%A1%88%E5%85%B1%E5%88%9B%20copy2-p-2600.jpg 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e65b0bf04fad8bb5c142b3_%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%9C%8D%E5%8A%A1%E4%B8%8A%E8%BD%A6%E4%BD%93%E9%AA%8C%E6%96%B9%E6%A1%88%E5%85%B1%E5%88%9B%20copy2.jpg 3179w" alt=""/></div></div><p class="img-sub-title">screen shots of ideated scenarios in the document</p></div></section><section class="section-title margin-bottom-24px"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Defining Service at NIO</h3><p class="paragraph-13">After the general exploration, the scnearios are classified into 7 general user needs. </p><div class="nio-design-showcase"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e614eb7cfb2ef43ae119a5_Frame%202090051198.png" loading="lazy" sizes="(max-width: 911px) 100vw, 911px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e614eb7cfb2ef43ae119a5_Frame%202090051198-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e614eb7cfb2ef43ae119a5_Frame%202090051198-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e614eb7cfb2ef43ae119a5_Frame%202090051198.png 911w" alt=""/><p class="img-sub-title">These categories are not just used for this project aline, but would be a guide/inspiration for future service related projects</p></div><p class="paragraph-13">Further, we created 3 main strategies that we want to follow both based on the researched insights and the general guidelines of NIO’s brand guidelines. </p><div class="w-layout-hflex flex-block-39 files"><div class="div-block-40"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263b8e6ab0d678b9b6af_IMG_6360.jpg" loading="lazy" width="Auto" sizes="(max-width: 4032px) 100vw, 4032px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263b8e6ab0d678b9b6af_IMG_6360-p-500.jpg 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263b8e6ab0d678b9b6af_IMG_6360-p-800.jpg 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263b8e6ab0d678b9b6af_IMG_6360-p-1080.jpg 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263b8e6ab0d678b9b6af_IMG_6360-p-1600.jpg 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263b8e6ab0d678b9b6af_IMG_6360-p-2000.jpg 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263b8e6ab0d678b9b6af_IMG_6360-p-2600.jpg 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263b8e6ab0d678b9b6af_IMG_6360-p-3200.jpg 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263b8e6ab0d678b9b6af_IMG_6360.jpg 4032w" class="image-23"/></div><div class="div-block-40"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263bf04fad8bb59932c8_IMG_6366.jpg" loading="lazy" sizes="(max-width: 2268px) 100vw, 2268px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263bf04fad8bb59932c8_IMG_6366-p-500.jpg 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263bf04fad8bb59932c8_IMG_6366-p-800.jpg 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263bf04fad8bb59932c8_IMG_6366-p-1080.jpg 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263bf04fad8bb59932c8_IMG_6366-p-1600.jpg 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263bf04fad8bb59932c8_IMG_6366-p-2000.jpg 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263bf04fad8bb59932c8_IMG_6366.jpg 2268w" alt="" class="image-23"/></div><div class="div-block-40"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263a7cfb2ef43a039521_IMG_6365.jpg" loading="lazy" sizes="(max-width: 2268px) 100vw, 2268px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263a7cfb2ef43a039521_IMG_6365-p-500.jpg 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263a7cfb2ef43a039521_IMG_6365-p-800.jpg 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263a7cfb2ef43a039521_IMG_6365-p-1080.jpg 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263a7cfb2ef43a039521_IMG_6365-p-1600.jpg 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263a7cfb2ef43a039521_IMG_6365-p-2000.jpg 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6263a7cfb2ef43a039521_IMG_6365.jpg 2268w" alt="" class="image-23"/></div></div><p class="img-sub-title">images from meeting white board discussions</p><div class="nio-design-showcase"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6515e8b3395549894bc26_Group%202090051213.png" loading="lazy" width="945" sizes="(max-width: 767px) 100vw, 945px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6515e8b3395549894bc26_Group%202090051213-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6515e8b3395549894bc26_Group%202090051213-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6515e8b3395549894bc26_Group%202090051213-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e6515e8b3395549894bc26_Group%202090051213.png 1596w" class="image-24"/><p class="img-sub-title">These strategic guidelines would also be informing other service related projects at NIO</p></div></div></section><section class="section-title"><div class="w-layout-blockcontainer container-34 w-container"><h3 class="section-heading">Scenarios Explored</h3><p class="paragraph-13">From the insights from the user and the general user needs we explored, I’ve mainly wanted to explore the concept of accomplishing task during daily commutes. </p></div></section><section class="section-title"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Scenario 1:<br/>&quot;Missed Opportunity: Forgetting a Great Restaurant&quot;</h3><div class="w-layout-hflex flex-block-40"><div class="stroryboard-child"><p class="sub-text"><strong>The Missed Chance</strong></p><p class="sub-text">Two people drive past a vibrant restaurant. User A says, &quot;That place looks great! Let’s come back later.&quot;</p><p class="sub-text"><strong>Problem</strong>: They notice the restaurant but don’t save it for later.</p></div><div class="stroryboard-child"><p class="sub-text"><strong>Forgotten on the Way Home</strong></p><p class="sub-text">On their way back, they’re distracted and forget about the restaurant.</p><p class="sub-text"><strong>Problem</strong>: Without a reminder, the opportunity slips away.</p></div><div class="stroryboard-child"><p class="sub-text"><strong>Regret Days Later</strong></p><p class="sub-text">User A tries to remember the restaurant but can’t recall its name or location.</p><p class="sub-text"><strong>Problem</strong>: Frustration sets in as they realize they can’t find it again.</p></div></div></div></section><section class="section-title"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Scenario 2:<br/>&quot;After-work Fatigue: End of Workday Decisions&quot;</h3><div class="w-layout-hflex flex-block-40"><div class="stroryboard-child"><p class="sub-text"><strong>The Missed Chance</strong></p><p class="sub-text">A person at their desk, staring at the clock, drained from the day.</p><p class="sub-text"><strong>Problem</strong>: Too tired to plan their evening, they want to relax but can’t decide what to do.</p></div><div class="stroryboard-child"><p class="sub-text"><strong>Getting in Car - Indecision</strong></p><p class="sub-text">They sit in the car, staring at their phone, unsure of what to do next</p><p class="sub-text"><strong>Problem</strong>: They can’t decide on plans and feel stuck in indecision.</p></div><div class="stroryboard-child"><p class="sub-text"><strong>Missing Out on Relaxation</strong></p><p class="sub-text">They drive past coffee shops and parks but keep going, too tired to stop.</p><p class="sub-text"><strong>Problem</strong>: They miss chances to unwind and feel frustrated for not acting.</p></div></div></div></section><section class="section-title"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">User Journey</h3><a href="#" class="w-inline-block w-lightbox"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b708138470291710125c_Frame%202090051271.png" loading="lazy" width="1185.5" sizes="(max-width: 991px) 100vw, 1185.5px" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b708138470291710125c_Frame%202090051271-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b708138470291710125c_Frame%202090051271-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b708138470291710125c_Frame%202090051271-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b708138470291710125c_Frame%202090051271-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b708138470291710125c_Frame%202090051271-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b708138470291710125c_Frame%202090051271-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b708138470291710125c_Frame%202090051271-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b708138470291710125c_Frame%202090051271.png 9884w" class="image-26"/><script type="application/json" class="w-json">{
+  "items": [
+    {
+      "_id": "67a1b708138470291710125c",
+      "origFileName": "Frame 2090051271.png",
+      "fileName": "Frame 2090051271.png",
+      "fileSize": 1435105,
+      "height": 6392,
+      "url": "https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b708138470291710125c_Frame%202090051271.png",
+      "width": 9884,
+      "type": "image"
+    }
+  ],
+  "group": ""
+}</script></a><p class="img-sub-title">User Journey trying to outline the design opportunites in each stage of the user going through the experience</p><p class="paragraph-13">From creating the user journey, the insights from research are transformed into solid design festures that the product should include</p><h3 class="section-heading">User Needs</h3><div class="flex-block"><div class="w-layout-blockcontainer card cyan w-container"><p>Users find it</p><h3>Hard to Balance Professional Demands &amp; Leisure</h3></div><div class="w-layout-blockcontainer card cyan w-container"><p>Users want</p><h3>To Visit and Explore in The City</h3><p>but don&#x27;t have the time to schedule visits</p></div><div class="w-layout-blockcontainer card cyan w-container"><p>Users hopes that the vehicle can</p><h3>Better Their Time Management</h3></div></div><div class="w-layout-blockcontainer container-41 w-container"><div class="frame-198"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/680737b74153fa1bd513869f_Group-63.svg" loading="lazy" width="134.4169921875" height="87.6672134399414" alt="" class="group-64"/></div></div><h3 class="section-heading">Features</h3><div class="flex-block"><div class="w-layout-blockcontainer card dark-cyan white-text w-container"><p>Allow drivers to</p><h1>Explore</h1><p>Locations of Interests</p></div><div class="w-layout-blockcontainer card dark-cyan white-text w-container"><p>Schedule</p><h1>Reminders</h1><p>For Visiting Locations of Interests</p></div><div class="w-layout-blockcontainer card dark-cyan white-text w-container"><p>Allow the vehicle to</p><h1>Recommend</h1><p>Possible tasjs drivers can do during commutes based on the context</p></div></div><div class="frame-197"></div></div></section><section class="section-title"><div class="w-layout-blockcontainer container-33 w-container"><h3 class="section-heading">User Flows</h3><a href="#" class="w-inline-block w-lightbox"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ac97d50efd5f2d7761_Frame%202090051301.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ac97d50efd5f2d7761_Frame%202090051301-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ac97d50efd5f2d7761_Frame%202090051301-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ac97d50efd5f2d7761_Frame%202090051301-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ac97d50efd5f2d7761_Frame%202090051301-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ac97d50efd5f2d7761_Frame%202090051301-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ac97d50efd5f2d7761_Frame%202090051301-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ac97d50efd5f2d7761_Frame%202090051301-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ac97d50efd5f2d7761_Frame%202090051301.png 23488w" alt="" class="image-39"/><script type="application/json" class="w-json">{
+  "items": [
+    {
+      "_id": "67a1b5ac97d50efd5f2d7761",
+      "origFileName": "Frame 2090051301.png",
+      "fileName": "Frame 2090051301.png",
+      "fileSize": 1938961,
+      "height": 10782,
+      "url": "https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ac97d50efd5f2d7761_Frame%202090051301.png",
+      "width": 23488,
+      "type": "image"
+    }
+  ],
+  "group": ""
+}</script></a><a href="#" class="w-inline-block w-lightbox"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ab7f4d6ab4aefa756b_Frame%202090051302.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ab7f4d6ab4aefa756b_Frame%202090051302-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ab7f4d6ab4aefa756b_Frame%202090051302-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ab7f4d6ab4aefa756b_Frame%202090051302-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ab7f4d6ab4aefa756b_Frame%202090051302-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ab7f4d6ab4aefa756b_Frame%202090051302-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ab7f4d6ab4aefa756b_Frame%202090051302-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ab7f4d6ab4aefa756b_Frame%202090051302-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ab7f4d6ab4aefa756b_Frame%202090051302.png 23488w" alt=""/><script type="application/json" class="w-json">{
+  "items": [
+    {
+      "_id": "67a1b5ab7f4d6ab4aefa756b",
+      "origFileName": "Frame 2090051302.png",
+      "fileName": "Frame 2090051302.png",
+      "fileSize": 1590891,
+      "height": 9524,
+      "url": "https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5ab7f4d6ab4aefa756b_Frame%202090051302.png",
+      "width": 23488,
+      "type": "image"
+    }
+  ],
+  "group": ""
+}</script></a><a href="#" class="w-inline-block w-lightbox"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5af1c808e5ab13a0eb7_Frame%202090051303.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5af1c808e5ab13a0eb7_Frame%202090051303-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5af1c808e5ab13a0eb7_Frame%202090051303-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5af1c808e5ab13a0eb7_Frame%202090051303-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5af1c808e5ab13a0eb7_Frame%202090051303-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5af1c808e5ab13a0eb7_Frame%202090051303-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5af1c808e5ab13a0eb7_Frame%202090051303-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5af1c808e5ab13a0eb7_Frame%202090051303-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5af1c808e5ab13a0eb7_Frame%202090051303.png 23488w" alt="" class="image-45"/><script type="application/json" class="w-json">{
+  "items": [
+    {
+      "_id": "67a1b5af1c808e5ab13a0eb7",
+      "origFileName": "Frame 2090051303.png",
+      "fileName": "Frame 2090051303.png",
+      "fileSize": 1651624,
+      "height": 9427,
+      "url": "https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67a1b5af1c808e5ab13a0eb7_Frame%202090051303.png",
+      "width": 23488,
+      "type": "image"
+    }
+  ],
+  "group": ""
+}</script></a></div></section><section class="section-title"><div class="w-layout-blockcontainer w-container"><h3 class="section-heading">Prototyping</h3><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7ad3f328a687102b69e8a_prototype-2.jpg" loading="lazy" sizes="(max-width: 3052px) 100vw, 3052px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7ad3f328a687102b69e8a_prototype-2-p-500.jpg 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7ad3f328a687102b69e8a_prototype-2-p-800.jpg 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7ad3f328a687102b69e8a_prototype-2-p-1080.jpg 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7ad3f328a687102b69e8a_prototype-2-p-1600.jpg 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7ad3f328a687102b69e8a_prototype-2-p-2000.jpg 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7ad3f328a687102b69e8a_prototype-2-p-2600.jpg 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7ad3f328a687102b69e8a_prototype-2.jpg 3052w" alt="" class="image-27"/><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7accf9122bd50610d8910_prototype-1.jpg" loading="lazy" sizes="(max-width: 3304px) 100vw, 3304px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7accf9122bd50610d8910_prototype-1-p-500.jpg 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7accf9122bd50610d8910_prototype-1-p-800.jpg 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7accf9122bd50610d8910_prototype-1-p-1080.jpg 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7accf9122bd50610d8910_prototype-1-p-1600.jpg 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7accf9122bd50610d8910_prototype-1-p-2000.jpg 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7accf9122bd50610d8910_prototype-1-p-2600.jpg 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7accf9122bd50610d8910_prototype-1-p-3200.jpg 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7accf9122bd50610d8910_prototype-1.jpg 3304w" alt="" class="image-27"/><p class="img-sub-title">screenshots of multiple iterations before the final</p></div></section><section id="breakdown" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">06 DESIGN BREAKDOWN</h1></div></section><section class="section-title"><div class="w-layout-blockcontainer w-container"><p class="section-heading">The Final Design is:<br/>‍<br/>An in-vehicle AI Agent capable of <strong class="blue-text">memorizing</strong> and <strong class="blue-text">recommending possible leisure detours</strong> the driver can make to do something else while on commuting. </p><h2 class="section-heading">The final design consists of three main sections:</h2><div class="flex-block"><div class="w-layout-blockcontainer card cyan w-container"><p>Drivers can</p><h3>Quickly ask for information about a place</h3><p>and schedule future visits while driving, so the vehicle would be able to plan something for the future</p></div><div class="w-layout-blockcontainer card cyan w-container"><p>The vehicle</p><h3>Reminds the driver at an appropriate timing</h3><p>with full awareness of the driver&#x27;s current context</p><p class="purple-text">‍<strong>Ex: commuting home after work has more free-time v.s. commuting to work in the morning</strong></p></div><div class="w-layout-blockcontainer card cyan w-container"><p>The vechile will occasionally</p><h3>Recommend the driver for interim stops</h3><p>that allow the user to quickly finish tasks.</p><p class="purple-text">‍<strong>Ex: buying tomorrow’s breakfast, coffee, and other small tasks.</strong></p></div></div><p class="paragraph-13">When creating the final design, I ensure any design decisions are judged by the following design strategies to ensure the optimal experience for the drivers.</p><h3 class="section-heading">Main Design Strategies</h3><div class="w-layout-hflex _2-column"><div class="w-layout-hflex flex-block-41"><h3 class="other-heading white centered-heading"><strong>Multi-Modal Interaction</strong></h3><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7b469babda97095c5d0a3_Group%202090051291.png" loading="lazy" width="100" alt=""/><p class="paragraph-32">Use visuals to highlight the most important elements, and use the voice agent to provide further detail if necessary</p></div><div class="w-layout-hflex flex-block-41"><h3 class="other-heading white"><strong>Task-Oriented<br/>‍</strong></h3><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7b46998616be138e3d350_Tasks.png" loading="lazy" width="100" alt=""/><p class="paragraph-32">Focus the design on Tasks the driver want to accomplish and not by specific location names</p></div><div class="w-layout-hflex flex-block-41"><h3 class="other-heading white"><strong>Context Aware</strong></h3><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/66e7b46977d7d990d1f84371_Group%202090051293.png" loading="lazy" width="100" alt=""/><p class="paragraph-32">The design and interactions depends on the driver’s current location and timing</p></div></div></div></section><section class="section-body"><div class="w-layout-blockcontainer container-25 w-container"><h3 class="section-heading">Multi-modal Interactions</h3><p class="paragraph-8-copy"><strong>Why? </strong></p><p class="paragraph-8-copy">Although assistive driving makes it easier for drivers to divert their attention while driving, it is still dangerous too display too much information through visual mediums.<br/><br/>Compare to smartphones, computers, and other digital tools, car interfaces shouldn’t be the main focus of the driver’s attention. <br/></p><p class="paragraph-8-copy"><strong>How?</strong></p><p class="paragraph-8-copy">The interface would visually present the most important information, while the voice agent NOMI provides additional information verbally to the driver<br/><br/>Notifications that quietly asks for the user choices, and adapts as the user becomes more familiar with the system<br/></p><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5b781010f37030e0c4_example1.png" loading="lazy" sizes="(max-width: 5709px) 100vw, 5709px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5b781010f37030e0c4_example1-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5b781010f37030e0c4_example1-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5b781010f37030e0c4_example1-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5b781010f37030e0c4_example1-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5b781010f37030e0c4_example1-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5b781010f37030e0c4_example1-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5b781010f37030e0c4_example1-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5b781010f37030e0c4_example1.png 5709w" alt="" class="image-40"/><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5c8798f226eb86c6e9_example2.png" loading="lazy" sizes="(max-width: 5709px) 100vw, 5709px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5c8798f226eb86c6e9_example2-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5c8798f226eb86c6e9_example2-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5c8798f226eb86c6e9_example2-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5c8798f226eb86c6e9_example2-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5c8798f226eb86c6e9_example2-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5c8798f226eb86c6e9_example2-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5c8798f226eb86c6e9_example2-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047e5c8798f226eb86c6e9_example2.png 5709w" alt=""/></div><div class="w-layout-blockcontainer container-25 w-container"><h3 class="section-heading">Task-Oriented Choices</h3><p class="paragraph-8-copy"><strong>Why? </strong></p><p class="paragraph-8-copy">Down to the most basic user needs, users want to be able to utilize their commuting times to do “something” rather than go to specific places.<br/></p><p class="paragraph-8-copy"><strong>How?</strong></p><p class="paragraph-8-copy">Users are first asked to decided what they hope to do, and from that choice, the system would recommend specific locations to satisfy the user’s need base on specific metrics<br/></p><ul role="list"><li>Commuting distance to the user</li><li>Recommend both new and familiar places to prevent the user from a repetitive recommendation while also still have the choice of going to familiar places.</li></ul><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/680482bda7249cb757c0fea8_example3.png" loading="lazy" sizes="(max-width: 5709px) 100vw, 5709px" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/680482bda7249cb757c0fea8_example3-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/680482bda7249cb757c0fea8_example3-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/680482bda7249cb757c0fea8_example3-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/680482bda7249cb757c0fea8_example3-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/680482bda7249cb757c0fea8_example3-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/680482bda7249cb757c0fea8_example3-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/680482bda7249cb757c0fea8_example3-p-3200.png 3200w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/680482bda7249cb757c0fea8_example3.png 5709w" alt="" class="image-42"/></div><div class="w-layout-blockcontainer container-25 w-container"><h3 class="section-heading">Context Aware</h3><p class="paragraph-8-copy"><strong>Why? </strong></p><p class="paragraph-8-copy">Sensors and navigation is on the biggest advantage of in-vehicle products, and is what provides competitive advantage compare to products based on mobile platforms. Thus, it is essential for the product to be highly context aware and adjust it’s choices and contents based on the context<br/></p><p class="paragraph-8-copy"><strong>How?</strong></p><p class="paragraph-8-copy">The choice/user flow differs depending on the current situation<br/></p><ul role="list"><li>Parked vs Driving</li><li>In Navigation vs Plain Driving</li></ul><div class="w-layout-blockcontainer container-37 w-container"><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047fb6c87a24150ed503b9_image-1.png" loading="lazy" width="2880" height="1800" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047fb6c87a24150ed503b9_image-1-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047fb6c87a24150ed503b9_image-1-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047fb6c87a24150ed503b9_image-1-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047fb6c87a24150ed503b9_image-1-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047fb6c87a24150ed503b9_image-1-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047fb6c87a24150ed503b9_image-1-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047fb6c87a24150ed503b9_image-1.png 2880w" sizes="(max-width: 2880px) 100vw, 2880px" class="image-1"/><img src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047feadf8bc87638aece1b_image-2.png" loading="lazy" width="2880" height="1800" alt="" srcset="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047feadf8bc87638aece1b_image-2-p-500.png 500w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047feadf8bc87638aece1b_image-2-p-800.png 800w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047feadf8bc87638aece1b_image-2-p-1080.png 1080w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047feadf8bc87638aece1b_image-2-p-1600.png 1600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047feadf8bc87638aece1b_image-2-p-2000.png 2000w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047feadf8bc87638aece1b_image-2-p-2600.png 2600w, https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/68047feadf8bc87638aece1b_image-2.png 2880w" sizes="(max-width: 2880px) 100vw, 2880px" class="image-41"/></div><div class="w-layout-blockcontainer container-37 w-container"><p class="paragraph-8-copy">While getting information from the locations outside<br/></p><p class="paragraph-8-copy">While recommending different tasks<br/></p></div></div></section><section id="reflection" class="section-title"><div class="w-layout-blockcontainer container-defauilt w-container"><h1 class="section-title-text">07 REFLECTION</h1></div></section><section class="section-body"><div class="w-layout-blockcontainer container-25 w-container"><p class="paragraph-8-copy"><strong>Familiarity with Vehicle-Specific User Behaviors and Scenarios:</strong></p><p class="paragraph-8">Before this projects, I was mainly familiar with user scenarios related to mobile/PC devices. It was hard to extract myself from preconceptions built from past experience designing for mobile screens, and become familiar with vehicle interfaces</p><p class="paragraph-8-copy"><strong>Formation of the Main Concept:</strong></p><p class="paragraph-8">I went through a long phase of confusion with the project at the start, where it was hard to navigate through such a large project and understand my own subset. Eventually, I was able to extract the main idea of the project and was able to push forwards</p><p class="paragraph-8-copy"><strong>Understanding Experience Definition:</strong></p><p class="paragraph-8">During the design phase, one of the biggest challenges was to understand what make a design “good.” This led to me returning back to the drawing board multiple times, until I was finalized with the several design strategies that helps me identify which parts of the design is “good” for the project and while other details need more refinement. </p><p class="paragraph-8-copy"><strong>Familiarize with Multi-Modal Interactions:</strong></p><p class="paragraph-8">When designing the prototype itself in Figma, I had to become more familiar with the different types of interaction the vehicle affords, and how to represent these different types of interactions (touch/voice) in the prototype to better communicating my design.</p></div></section><section class="footer-light"><div class="w-layout-blockcontainer w-container"><div class="connect-2"><div class="div-block-49"><h3 class="card-title">Did you enjoy my selection of projects?</h3><a href="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/67d08565eddf891b153efaa7_resume-michaelli-202503.pdf" target="_blank" class="button-primary-3 link-hover-ix emphasis w-button">Let&#x27;s connect!</a></div><div class="div-block-50"><h3 class="card-title">Pages</h3><div class="div-block-48"><a href="/" class="link-3">Home</a></div><div class="div-block-48"><a href="/other-works" class="link-3">Other Works</a></div><div class="div-block-48"><a href="/about-me" class="link-5">About</a></div></div><div class="div-block-51"><h3 class="card-title">Projects</h3><div class="div-block-48"><a href="/project/nio-internship-project" aria-current="page" class="link-3 w--current">In-Vehicle AI Agent @ NIO</a></div><div class="div-block-48"><a href="/project/motionmend" class="link-5">MotionMend</a></div><div class="div-block-48"><a href="/project/bumble-spots" class="link-4">Bumble SPOTs</a></div><div class="div-block-48"><a href="/project/noteful-design-case-study" class="link-4">Noteful</a></div></div></div></div><div class="container-22"><div class="footer-divider-two"></div><div class="footer-bottom"><p><strong>©</strong> 2025 Designed by Michael with love and lots and lots of coffee</p></div></div></section><div class="progress-bar"></div><script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=65ef85d57119bc615e83c4b4" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/js/webflow.schunk.36b8fb49256177c8.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/js/webflow.schunk.cd2b7ece26258192.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/65ef85d57119bc615e83c4b4/js/webflow.71c422bf.e4258fe64845742a.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/Flip.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/TextPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollToPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollSmoother.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrambleTextPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/PhysicsPropsPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/Physics2DPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/Observer.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/MotionPathPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/MotionPathHelper.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/MorphSVGPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/InertiaPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/DrawSVGPlugin.min.js" type="text/javascript"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/Draggable.min.js" type="text/javascript"></script><script type="text/javascript">gsap.registerPlugin(Flip,SplitText,ScrollTrigger,TextPlugin,ScrollToPlugin,ScrollSmoother,ScrambleTextPlugin,PhysicsPropsPlugin,Physics2DPlugin,Observer,MotionPathPlugin,MotionPathHelper,MorphSVGPlugin,InertiaPlugin,DrawSVGPlugin,Draggable);</script></body></html>

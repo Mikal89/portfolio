@@ -1,0 +1,11 @@
+{
+  "url": "https://www.michaelmli.com/project/bumble-spots",
+  "slug": "project-bumble-spots",
+  "title": "Bumble Spots Design Case Study | Michael Li",
+  "description": "Design new feature for bumble the dating app that allow users to match with other users by a collection of locations saved to their profile",
+  "ogTitle": "website",
+  "textFile": "text/project-bumble-spots.txt",
+  "htmlFile": "pages/project-bumble-spots.html",
+  "metadataFile": "metadata/project-bumble-spots.json",
+  "textLength": 7500
+}

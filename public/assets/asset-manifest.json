@@ -1,0 +1,10 @@
+{
+  "note": "The sandbox could not resolve cdn.prod.website-files.com, so image assets are organized as remote source references instead of downloaded binaries. The React app imports the same URLs from src/data/assets.js.",
+  "sources": [
+    "https://www.michaelmli.com/",
+    "https://www.michaelmli.com/project/nio-internship-project",
+    "https://www.michaelmli.com/project/noteful-design-case-study",
+    "https://www.michaelmli.com/project/motionmend",
+    "https://www.michaelmli.com/project/bumble-spots"
+  ]
+}

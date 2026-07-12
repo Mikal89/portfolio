@@ -1,0 +1,11 @@
+{
+  "url": "https://www.michaelmli.com/about-me",
+  "slug": "about-me",
+  "title": "About Me",
+  "description": "About Me",
+  "ogTitle": "About Me",
+  "textFile": "text/about-me.txt",
+  "htmlFile": "pages/about-me.html",
+  "metadataFile": "metadata/about-me.json",
+  "textLength": 1168
+}
