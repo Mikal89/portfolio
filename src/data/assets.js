@@ -1,4 +1,6 @@
-const A = "/assets/michaelmli/";
+// Relative (no leading slash) so media resolves against the document's base path,
+// working both at the /portfolio/ project subpath and at a root custom domain.
+const A = "assets/michaelmli/";
 const img = (file) => `${A}images/${file}`;
 const video = (file) => `${A}videos/${file}`;
 
