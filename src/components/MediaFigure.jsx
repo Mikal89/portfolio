@@ -1,4 +1,4 @@
-export default function MediaFigure({ item, priority = false, className = "" }) {
+export default function MediaFigure({ item, priority = false, className = "", hideCaption = false }) {
   const openLightbox = () =>
     window.dispatchEvent(new CustomEvent("open-lightbox", { detail: { src: item.src, alt: item.alt } }));
 
@@ -21,10 +21,12 @@ export default function MediaFigure({ item, priority = false, className = "" }) 
           <span className="media-zoom-cue" aria-hidden="true">⤢</span>
         </button>
       )}
-      <figcaption>
-        <b>{item.title}</b>
-        <span>{item.text}</span>
-      </figcaption>
+      {!hideCaption && (
+        <figcaption>
+          <b>{item.title}</b>
+          <span>{item.text}</span>
+        </figcaption>
+      )}
     </figure>
   );
 }

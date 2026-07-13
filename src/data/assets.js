@@ -86,9 +86,10 @@ export const assetSources = {
     explore: img("66d2a56e7f39672a51157950-group-43-aHR0cHM6.png"),
     finalThree: img("66d2a56eef419d3f549ea151-group-41-aHR0cHM6.png"),
     designSystem: img("66d2adeeb0f434de36beb1f5-group-179-aHR0cHM6.png"),
-    desktop: img("66d2b1087d46b9947e18b375-group-59-aHR0cHM6.png"),
-    watchOne: img("66d2b24bc8d4179d3f93fe50-group-61-aHR0cHM6.png"),
-    watchTwo: img("66d2b24b34b2f530f20445ab-group-60-aHR0cHM6.png"),
+    desktopExplore: img("bumble-desktop-explore.png"),
+    desktopMatch: img("bumble-desktop-match.png"),
+    desktopChat: img("bumble-desktop-chat.png"),
+    watchFlow: img("bumble-watch-flow.png"),
     mapVideo: video("65ef85d57119bc615e83c4b4-66aca1a2682a005becdddc6b-map-transcode-aHR0cHM6.mp4"),
     profileVideo: video("65ef85d57119bc615e83c4b4-66aca2ac2b34c047cf60a6dd-profile-transcode-aHR0cHM6.mp4"),
     chatVideo: video("65ef85d57119bc615e83c4b4-66aca2b89aa1a6794349c381-chat-transcode-aHR0cHM6.mp4")

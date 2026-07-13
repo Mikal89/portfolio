@@ -809,10 +809,10 @@ export const caseStudies = [
         label: "Persona",
         title: "Jason Knight explains why location can be a meaningful matching signal.",
         text:
-          "Jason is a 33-year-old accountant in Pittsburgh who works 9am-6pm, likes local galleries and craft shops, and wants serious relationships with shared interests.",
+          "Jason is a 33-year-old accountant in Pittsburgh. Long workdays leave little time to meet people, but his interest in local galleries and craft shops gives Bumble a more meaningful way to surface compatible matches.",
         cards: [
-          ["Goals", "Find a serious relationship, share interests and hobbies, and meet people to have fun with."],
-          ["Pain Points", "Too many profiles, few desired interests, difficult conversations, and hard first-date setup."]
+          ["What he needs", "A smaller, more relevant pool of people who share his interests and want a serious relationship."],
+          ["What gets in the way", "Too many low-fit profiles, weak conversation starters, and friction when turning a match into a first date."]
         ],
         media: [
           {
@@ -896,22 +896,28 @@ export const caseStudies = [
             alt: "Bumble Spots design system components"
           },
           {
-            title: "Desktop Adaptation",
-            text: "Desktop adaptation extends the SPOTS concept beyond mobile.",
-            src: assetSources.bumble.desktop,
-            alt: "Bumble Spots desktop adaptation"
+            title: "Desktop: Explore SPOTS",
+            text: "A wider map workspace combines nearby places, location detail, and potential encounters.",
+            src: assetSources.bumble.desktopExplore,
+            alt: "Bumble Spots desktop map and location exploration"
           },
           {
-            title: "Apple Watch Adaptation",
-            text: "Apple Watch screens explore lightweight SPOTS interaction.",
-            src: assetSources.bumble.watchOne,
-            alt: "Bumble Spots Apple Watch adaptation"
+            title: "Desktop: Match by SPOT",
+            text: "Shared places become visible context while browsing a potential match.",
+            src: assetSources.bumble.desktopMatch,
+            alt: "Bumble Spots desktop matching interface"
           },
           {
-            title: "Apple Watch Detail",
-            text: "Additional watch adaptation screens.",
-            src: assetSources.bumble.watchTwo,
-            alt: "Bumble Spots Apple Watch detail"
+            title: "Desktop: Invite in Chat",
+            text: "The chat adaptation turns a shared place into a concrete invitation.",
+            src: assetSources.bumble.desktopChat,
+            alt: "Bumble Spots desktop chat invitation interface"
+          },
+          {
+            title: "Apple Watch Flow",
+            text: "A glanceable watch flow supports adding a SPOT, receiving a shared-place match, and returning to the phone for the full interaction.",
+            src: assetSources.bumble.watchFlow,
+            alt: "Bumble Spots Apple Watch interaction flow"
           }
         ]
       },

@@ -1398,15 +1398,8 @@ button:focus-visible {
 .nio-final-rail .media-figure b { color: #c9f06a; }
 .nio-final-rail .media-figure span { color: rgba(255, 255, 255, 0.72); }
 
-.nio-research {
-  display: grid;
-  grid-template-columns: minmax(250px, 0.72fr) minmax(350px, 1.28fr);
-  gap: 42px;
-}
-
-.nio-research .insight-cards { grid-template-columns: 1fr; margin-top: 28px; }
-.nio-research .insight-card { min-height: 0; }
-.persona-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; align-content: start; }
+.nio-research .insight-cards { margin-top: 28px; }
+.persona-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 34px; align-content: start; }
 .nio-ideation { background: linear-gradient(120deg, var(--case-soft), transparent 62%); padding-inline: 26px; }
 .journey-hero { grid-template-columns: 1fr; }
 .journey-hero .media-figure img { max-height: 580px; object-fit: contain; }
@@ -1708,6 +1701,488 @@ button:focus-visible {
   .timeline-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* Final hero surface overrides—kept after all responsive composition rules. */
+.case-study .case-cover,
+.case-study--nio .case-cover,
+.case-study--noteful .case-cover,
+.case-study--motionmend .case-cover,
+.case-study--bumble .case-cover { background: transparent; }
+.case-study .case-cover .case-cover-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  max-height: none;
+  padding: 0;
+  object-fit: cover;
+  filter: blur(24px) saturate(.82);
+  opacity: .58;
+  transform: scale(1.06);
+}
+.case-study .case-cover .case-cover-art {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+}
+.case-study .case-hero-copy,
+.case-study--nio .case-hero-copy,
+.case-study--noteful .case-hero-copy,
+.case-study--motionmend .case-hero-copy,
+.case-study--bumble .case-hero-copy {
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.case-study .case-hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18px;
+  background: rgba(var(--surface-rgb), .82);
+  -webkit-backdrop-filter: blur(22px) saturate(.82);
+  backdrop-filter: blur(22px) saturate(.82);
+  filter: blur(15px);
+  opacity: .94;
+  pointer-events: none;
+}
+.case-study--motionmend .case-hero h1 {
+  max-width: 100%;
+  font-size: clamp(3rem, 4.5vw, 4.9rem);
+  overflow-wrap: anywhere;
+}
+
+/* Final artwork-safe sizing. The source ratio defines the frame. */
+.case-study .case-hero { height: auto; min-height: 0; overflow: visible; }
+.case-study .case-cover { display: block; height: auto; aspect-ratio: 2.54 / 1; overflow: hidden; }
+.case-study--bumble .case-cover { aspect-ratio: 2.344 / 1; }
+.case-study .case-cover .case-cover-art { display: block; width: 100%; height: auto !important; max-height: none; object-fit: contain; }
+.case-study .case-hero-copy::before { content: none; }
+@media (max-width: 760px) {
+  .case-study .case-hero { height: auto; min-height: 0; }
+  .case-study .case-hero .chip-row { display: flex; }
+  .case-study .case-hero-facts div:last-child { display: block; }
+}
+
+/* Definitive project opener: copy, complete artwork, facts. */
+.case-study .case-hero {
+  display: grid;
+  grid-template: auto auto auto / minmax(0, 1fr);
+  width: min(1480px, calc(100% - clamp(32px, 6vw, 96px)));
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 72px) 0;
+  overflow: visible;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.case-study .case-hero-copy {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(260px, .95fr) minmax(320px, 1.05fr);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 clamp(28px, 4vw, 52px);
+  column-gap: clamp(32px, 6vw, 92px);
+  align-items: end;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.case-study .case-hero-copy::before { content: none; }
+.case-hero-topline { grid-column: 1 / -1; margin: 0 0 clamp(24px, 4vw, 48px); padding-bottom: 12px; }
+.case-hero-identity { grid-column: 1; gap: 12px; }
+.case-hero-statement { grid-column: 2; align-self: end; }
+.case-study .case-hero h1,
+.case-study--motionmend .case-hero h1 { max-width: 11ch; margin: 0; font-size: clamp(3.2rem, 6.2vw, 7.4rem); line-height: .9; overflow-wrap: normal; }
+.case-study--motionmend .case-hero h1 { font-size: clamp(3rem, 5.5vw, 6.7rem); }
+.case-study .case-hero .case-hero-headline { max-width: 38ch; margin: 0; font-size: clamp(1.08rem, 1.45vw, 1.4rem); line-height: 1.45; }
+.case-study .case-hero .chip-row { display: flex; margin-top: 20px; justify-content: flex-start; }
+.case-study .case-cover {
+  position: static;
+  display: block;
+  grid-row: 2;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  aspect-ratio: 2.54 / 1;
+  overflow: hidden;
+  background: var(--case-soft);
+}
+.case-study--bumble .case-cover { aspect-ratio: 2.344 / 1; }
+.case-study .case-cover .case-cover-art {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none;
+  object-fit: contain;
+}
+.case-study .case-hero-facts {
+  position: static;
+  grid-row: 3;
+  grid-template-columns: 1.35fr 1.35fr .65fr .65fr;
+  gap: clamp(20px, 4vw, 56px);
+  padding: 18px 0 0;
+  border: 0;
+  background: transparent;
+}
+.case-hero-scroll { display: none; }
+
+@media (max-width: 760px) {
+  .case-study .case-hero { width: calc(100% - 32px); height: auto; min-height: 0; padding: 28px 0 40px; }
+  .case-study .case-hero-copy { grid-template-columns: 1fr; padding-bottom: 24px; }
+  .case-hero-topline { margin-bottom: 24px; }
+  .case-hero-identity,
+  .case-hero-statement { grid-column: 1; }
+  .case-hero-statement { margin-top: 22px; }
+  .case-study .case-hero h1,
+  .case-study--motionmend .case-hero h1 { font-size: clamp(2.8rem, 13vw, 5rem); }
+  .case-study .case-hero .case-hero-headline { font-size: 1rem; }
+  .case-study .case-hero .chip-row { margin-top: 16px; }
+  .case-study .case-hero-facts { grid-template-columns: 1fr 1fr; gap: 18px 24px; padding-top: 18px; }
+  .case-study .case-hero-facts div:last-child { display: block; }
+}
+
+/* Project hero v3 — strict reading order, complete artwork, content-led height. */
+.case-study .case-hero,
+.case-study--nio .case-hero,
+.case-study--noteful .case-hero,
+.case-study--motionmend .case-hero,
+.case-study--bumble .case-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  width: min(1480px, calc(100% - clamp(32px, 6vw, 96px)));
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 72px) 0 clamp(40px, 5vw, 72px);
+  overflow: visible;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.case-study .case-hero-copy,
+.case-study--nio .case-hero-copy,
+.case-study--noteful .case-hero-copy,
+.case-study--motionmend .case-hero-copy,
+.case-study--bumble .case-hero-copy {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(260px, .95fr) minmax(320px, 1.05fr);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 clamp(28px, 4vw, 52px);
+  column-gap: clamp(32px, 6vw, 92px);
+  align-items: end;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  transform: none;
+}
+
+.case-study .case-hero-copy::before { content: none; }
+
+.case-hero-topline {
+  grid-column: 1 / -1;
+  margin: 0 0 clamp(24px, 4vw, 48px);
+  padding: 0 0 12px;
+}
+
+.case-hero-identity,
+.case-hero-statement { align-self: end; }
+
+.case-hero-identity { grid-column: 1; gap: 12px; }
+.case-hero-statement { grid-column: 2; }
+
+.case-study .case-hero h1,
+.case-study--motionmend .case-hero h1 {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(3.2rem, 6.2vw, 7.4rem);
+  line-height: .9;
+  overflow-wrap: normal;
+}
+
+.case-study--motionmend .case-hero h1 { font-size: clamp(3rem, 5.5vw, 6.7rem); }
+
+.case-study .case-hero .case-hero-headline {
+  max-width: 38ch;
+  margin: 0;
+  font-size: clamp(1.08rem, 1.45vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.case-study .case-hero .chip-row { margin-top: 20px; justify-content: flex-start; }
+
+.case-study .case-cover,
+.case-study--nio .case-cover,
+.case-study--noteful .case-cover,
+.case-study--motionmend .case-cover,
+.case-study--bumble .case-cover {
+  position: static;
+  display: block;
+  grid-row: 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.54 / 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: var(--case-soft);
+}
+
+.case-study--bumble .case-cover { aspect-ratio: 2.344 / 1; }
+
+.case-study .case-cover .case-cover-art,
+.case-study--nio .case-cover .case-cover-art,
+.case-study--noteful .case-cover .case-cover-art,
+.case-study--motionmend .case-cover .case-cover-art,
+.case-study--bumble .case-cover .case-cover-art {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none;
+  object-fit: contain;
+  transform: none;
+}
+
+.case-study .case-hero-facts {
+  grid-row: 3;
+  grid-template-columns: 1.35fr 1.35fr .65fr .65fr;
+  gap: clamp(20px, 4vw, 56px);
+  padding: 18px 0 0;
+  border-top: 0;
+  background: transparent;
+}
+
+.case-hero-scroll { display: none; }
+
+@media (max-width: 760px) {
+  .case-study .case-hero,
+  .case-study--nio .case-hero,
+  .case-study--noteful .case-hero,
+  .case-study--motionmend .case-hero,
+  .case-study--bumble .case-hero {
+    width: calc(100% - 32px);
+    height: auto;
+    min-height: 0;
+    padding: 28px 0 40px;
+  }
+
+  .case-study .case-hero-copy,
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--motionmend .case-hero-copy,
+  .case-study--bumble .case-hero-copy {
+    grid-template-columns: 1fr;
+    padding: 0 0 24px;
+  }
+
+  .case-hero-topline { margin-bottom: 24px; }
+  .case-hero-identity,
+  .case-hero-statement { grid-column: 1; }
+  .case-hero-statement { margin-top: 22px; }
+  .case-study .case-hero h1,
+  .case-study--motionmend .case-hero h1 { font-size: clamp(2.8rem, 13vw, 5rem); }
+  .case-study .case-hero .case-hero-headline { margin: 0; font-size: 1rem; }
+  .case-study .case-hero .chip-row { display: flex; margin-top: 16px; }
+  .case-study .case-hero-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 24px;
+    padding-top: 18px;
+  }
+  .case-study .case-hero-facts div:last-child { display: block; }
+}
+
+/* Final organized desktop hero hierarchy. */
+@media (min-width: 981px) {
+  .case-study .case-cover,
+  .case-study--nio .case-cover,
+  .case-study--noteful .case-cover,
+  .case-study--motionmend .case-cover,
+  .case-study--bumble .case-cover { padding: clamp(190px, 26vh, 235px) 0 0; }
+
+  .case-study .case-hero-copy,
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--motionmend .case-hero-copy,
+  .case-study--bumble .case-hero-copy {
+    position: absolute;
+    top: clamp(24px, 4vh, 44px);
+    right: clamp(28px, 4vw, 64px);
+    bottom: auto;
+    left: clamp(28px, 4vw, 64px);
+    display: grid;
+    grid-template-columns: minmax(260px, .8fr) minmax(360px, 1.2fr);
+    width: auto;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 22px;
+    column-gap: clamp(28px, 4vw, 52px);
+    align-items: end;
+    text-align: left;
+    transform: none;
+  }
+  .case-study .case-hero-kicker,
+  .case-study--nio .case-hero-kicker,
+  .case-study--noteful .case-hero-kicker,
+  .case-study--motionmend .case-hero-kicker,
+  .case-study--bumble .case-hero-kicker { grid-column: 1 / -1; margin-bottom: 8px; }
+  .case-study .brand-logo,
+  .case-study .case-hero h1 { grid-column: 1; }
+  .case-study .case-hero-headline,
+  .case-study .case-hero .chip-row,
+  .case-study .case-hero-meta { grid-column: 2; }
+  .case-study .case-hero-headline { grid-row: 2; margin-top: 0; }
+  .case-study .case-hero .chip-row { grid-row: 3; margin-top: 10px; }
+  .case-study .case-hero .chip-row { flex-wrap: wrap; row-gap: 6px; }
+  .case-study .case-hero-meta { grid-row: 4; margin-top: 10px; padding-top: 9px; }
+  .case-study .case-hero-meta dd { overflow-wrap: anywhere; }
+  .case-study .case-hero h1,
+  .case-study--motionmend .case-hero h1 {
+    max-width: 100%;
+    font-size: clamp(3rem, min(5vw, 7vh), 5.7rem);
+    overflow-wrap: normal;
+  }
+}
+
+/* Organized hero hierarchy: one horizontal information band, then the artwork.
+   GSAP animates these as separate layout layers. */
+@media (min-width: 981px) {
+  .case-study .case-cover,
+  .case-study--nio .case-cover,
+  .case-study--noteful .case-cover,
+  .case-study--motionmend .case-cover,
+  .case-study--bumble .case-cover {
+    padding: clamp(190px, 26vh, 235px) 0 0;
+  }
+  .case-study .case-hero-copy,
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--motionmend .case-hero-copy,
+  .case-study--bumble .case-hero-copy {
+    position: absolute;
+    top: clamp(24px, 4vh, 44px);
+    right: clamp(28px, 4vw, 64px);
+    bottom: auto;
+    left: clamp(28px, 4vw, 64px);
+    display: grid;
+    grid-template-columns: minmax(260px, .8fr) minmax(360px, 1.2fr);
+    width: auto;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 22px;
+    column-gap: clamp(28px, 4vw, 52px);
+    align-items: end;
+    text-align: left;
+    transform: none;
+  }
+  .case-study .case-hero-kicker,
+  .case-study--nio .case-hero-kicker,
+  .case-study--noteful .case-hero-kicker,
+  .case-study--motionmend .case-hero-kicker,
+  .case-study--bumble .case-hero-kicker {
+    grid-column: 1 / -1;
+    margin-bottom: 8px;
+  }
+  .case-study .brand-logo,
+  .case-study .case-hero h1 { grid-column: 1; }
+  .case-study .case-hero-headline,
+  .case-study .case-hero .chip-row,
+  .case-study .case-hero-meta { grid-column: 2; }
+  .case-study .case-hero-headline { grid-row: 2; margin-top: 0; }
+  .case-study .case-hero .chip-row { grid-row: 3; margin-top: 10px; }
+  .case-study .case-hero-meta { grid-row: 4; margin-top: 10px; padding-top: 9px; }
+  .case-study .case-hero h1,
+  .case-study--motionmend .case-hero h1 {
+    max-width: 100%;
+    font-size: clamp(3rem, min(5vw, 7vh), 5.7rem);
+    overflow-wrap: normal;
+  }
+}
+
+/* Edge-to-edge image field: a blurred copy fills the viewport while the source
+   artwork remains intact and readable above it. */
+.case-study .case-cover,
+.case-study--nio .case-cover,
+.case-study--noteful .case-cover,
+.case-study--motionmend .case-cover,
+.case-study--bumble .case-cover {
+  background: transparent;
+}
+.case-study .case-cover .case-cover-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  padding: 0;
+  object-fit: cover;
+  filter: blur(24px) saturate(.82);
+  opacity: .58;
+  transform: scale(1.06);
+}
+.case-study .case-cover .case-cover-art {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+}
+
+/* Soft information fields replace the hard-edged white cards. */
+.case-study .case-hero-copy,
+.case-study--nio .case-hero-copy,
+.case-study--noteful .case-hero-copy,
+.case-study--motionmend .case-hero-copy,
+.case-study--bumble .case-hero-copy {
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.case-study .case-hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18px;
+  background: rgba(var(--surface-rgb), .82);
+  -webkit-backdrop-filter: blur(22px) saturate(.82);
+  backdrop-filter: blur(22px) saturate(.82);
+  filter: blur(15px);
+  opacity: .94;
+  pointer-events: none;
+}
+.case-hero-scroll {
+  border: 0;
+  background: rgba(var(--surface-rgb), .68);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 18px 10px rgba(var(--surface-rgb), .34);
+}
+.case-study--motionmend .case-hero h1 {
+  max-width: 100%;
+  font-size: clamp(3rem, 4.5vw, 4.9rem);
+  overflow-wrap: anywhere;
 }
 
 /* Final cascade: shared portfolio surfaces follow the approved studio system. */
@@ -3400,7 +3875,7 @@ button:focus-visible {
 .case-tldr {
   border-width: 1px 0;
   border-radius: 0;
-  padding-inline: 0;
+  padding-inline: clamp(22px, 3vw, 40px);
 }
 
 .tldr-topline {
@@ -5130,4 +5605,1122 @@ button:focus-visible {
   .play-shot img { height: auto; }
   .footer-directory { grid-template-columns: 1fr 1fr; }
   .studio-footer .footer-bottom { flex-direction: column; }
+}
+
+/* ============================================================
+   NIO case study — bespoke storytelling layouts
+   ============================================================ */
+
+/* Concept stated as a connected, numbered loop */
+.concept-loop {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.concept-step {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 24px;
+}
+.concept-step-num { font: 500 0.8rem/1 "DM Mono", monospace; color: var(--muted); }
+.concept-step-kicker {
+  display: block;
+  margin-top: 12px;
+  font: 600 0.68rem/1 "DM Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.concept-step h3 { margin: 10px 0 8px; font-size: 1.15rem; }
+.concept-step p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.concept-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -13px;
+  transform: translateY(-50%);
+  color: var(--border-hover);
+  font-size: 1.1rem;
+  z-index: 1;
+}
+
+/* Final design as a numbered cinematic sequence */
+.final-sequence { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 30px; }
+.final-moment { display: grid; gap: 14px; }
+.final-moment-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.final-moment-num { font: 700 1.7rem/1 Manrope, sans-serif; color: var(--border-hover); }
+.final-moment-kicker {
+  font: 600 0.72rem/1 "DM Mono", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Ideation flow — full-width so the dense flow diagrams stay legible */
+.flow-triptych {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+}
+.flow-step { position: relative; display: grid; gap: 12px; align-content: start; }
+.flow-step-tag {
+  font: 600 0.78rem/1 "DM Mono", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.strip-label { margin: 30px 0 12px; font: 500 0.8rem/1 "DM Mono", monospace; color: var(--muted); }
+.nio-iteration-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Design principles paired with the screens that prove them, alternating sides.
+   Evidence screens stack (not split) so each stays large and readable. */
+.principle-evidence { display: grid; gap: 26px; margin-top: 28px; }
+.principle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 2fr);
+  gap: 30px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.principle-row:nth-child(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 0.72fr); }
+.principle-row:nth-child(even) .principle-copy { order: 2; }
+.principle-num { font: 500 0.8rem/1 "DM Mono", monospace; color: var(--muted); }
+.principle-copy h3 { margin: 10px 0 8px; font-size: 1.3rem; }
+.principle-copy p { margin: 0; color: var(--muted); line-height: 1.55; }
+.principle-shots { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+@media (max-width: 860px) {
+  .concept-loop,
+  .flow-triptych,
+  .nio-iteration-strip,
+  .principle-row,
+  .principle-row:nth-child(even) { grid-template-columns: 1fr; }
+  .principle-row:nth-child(even) .principle-copy { order: 0; }
+  .concept-step:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    bottom: -14px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+/* ============================================================
+   Noteful case study — results scoreboard + before/after
+   ============================================================ */
+
+/* Outcome metrics as a bold big-number scoreboard */
+.stat-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.stat-tile {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-value {
+  font: 700 2.35rem/1 Manrope, sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--case-accent, var(--accent));
+}
+.stat-tile b { font-size: 1rem; }
+.stat-tile p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+/* Before → After transformations, subject-labeled with the shift called out */
+.before-after { display: grid; gap: 30px; margin-top: 30px; }
+.ba-pair { border-top: 1px solid var(--line); padding-top: 22px; }
+.ba-subject {
+  display: block;
+  margin-bottom: 16px;
+  font: 600 0.8rem/1 "DM Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.ba-frames { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; }
+.ba-frame { position: relative; display: grid; gap: 10px; }
+.ba-tag {
+  justify-self: start;
+  font: 600 0.66rem/1 "DM Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+}
+.ba-tag--after { color: var(--case-accent, var(--accent)); border-color: currentColor; }
+.ba-arrow { color: var(--border-hover); font-size: 1.5rem; }
+
+@media (max-width: 860px) {
+  .stat-scoreboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ba-frames { grid-template-columns: 1fr; }
+  .ba-arrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 480px) {
+  .stat-scoreboard { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   MotionMend case study — care loop as a repeating cycle
+   ============================================================ */
+
+.care-stages {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.care-stage { display: grid; gap: 12px; align-content: start; }
+.care-stage-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--case-accent, var(--line));
+  padding-bottom: 12px;
+}
+.care-stage-num {
+  font: 700 1.6rem/1 Manrope, sans-serif;
+  color: color-mix(in srgb, var(--case-accent) 45%, transparent);
+}
+.care-stage-phase {
+  font: 600 0.74rem/1 "DM Mono", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--case-accent, var(--ink));
+}
+
+.care-loop-repeat {
+  margin: 34px 0 0;
+  text-align: center;
+  color: var(--case-accent, var(--ink));
+  font: 600 0.9rem/1.5 "DM Mono", monospace;
+}
+.care-loop-repeat span { font-size: 1.3rem; margin-right: 8px; vertical-align: -2px; }
+
+@media (max-width: 860px) {
+  .care-stages { grid-template-columns: 1fr; }
+}
+
+/* MotionMend media sizing & padding fixes */
+/* Outcome: wide scene diagram goes full-width under the copy instead of a cramped column */
+.motion-outcome { display: block; }
+.motion-outcome .scene-plate { margin-top: 30px; }
+
+/* Tall user-flow diagram: let width drive legibility (was capped to a tiny 229px) */
+.motion-walkthrough .journey-hero .media-figure img { max-height: none; }
+
+/* Breathing room around diagram-style figures that were sitting flush to the frame */
+.scene-plate .media-figure img,
+.concept-pair .media-figure img,
+.therapy-detail-grid .media-figure img {
+  padding: clamp(12px, 1.6vw, 20px);
+  box-sizing: border-box;
+}
+
+/* Don't stretch mixed image/video cells to equal height — kills the empty caption space */
+.therapy-detail-grid { align-items: start; }
+
+/* ============================================================
+   Bumble Spots case study — reframe pivot + 3-act product story
+   ============================================================ */
+
+/* The intellectual pivot: narrow brief → reframed opportunity */
+.reframe-pivot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 26px;
+  align-items: center;
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.reframe-side { display: grid; gap: 10px; }
+.reframe-tag { font: 600 0.72rem/1 "DM Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+.reframe-from .reframe-tag { color: var(--muted); }
+.reframe-to .reframe-tag { color: var(--case-accent, var(--ink)); }
+.reframe-side p { margin: 0; font: 500 1.2rem/1.42 Newsreader, serif; }
+.reframe-from p { color: var(--muted); }
+.reframe-to p { color: var(--ink); }
+.reframe-arrow { font-size: 1.7rem; color: var(--border-hover); }
+
+/* SPOTS videos as a labeled 3-act sequence read left to right */
+.spots-acts {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.spots-act { position: relative; display: grid; gap: 14px; align-content: start; }
+.spots-act-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 600 0.78rem/1 "DM Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--case-accent, var(--ink));
+}
+.spots-act-num { color: color-mix(in srgb, var(--case-accent) 45%, transparent); font-size: 0.9rem; }
+.spots-act-figure { background: #fff; }
+.spots-act:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 46%;
+  right: -14px;
+  color: var(--border-hover);
+  font-size: 1.1rem;
+  z-index: 1;
+}
+
+@media (max-width: 720px) {
+  .reframe-pivot { grid-template-columns: 1fr; gap: 18px; }
+  .reframe-arrow { transform: rotate(90deg); justify-self: start; }
+}
+@media (max-width: 860px) {
+  .spots-acts { grid-template-columns: 1fr; }
+  .spots-act:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    bottom: -12px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+/* Bumble research and persona: evidence gets a full row; the persona supports the
+   behavioral story instead of overpowering it. */
+.bumble-research { display: block; }
+.bumble-research-copy { max-width: 900px; }
+.bumble-research .insight-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bumble-research .research-board { margin-top: 34px; }
+.bumble-research .research-board .media-figure { width: 100%; }
+.bumble-research .research-board img { width: 100%; max-height: none; padding: clamp(12px, 2vw, 24px); box-sizing: border-box; }
+
+.persona-focus {
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr);
+  align-items: center;
+}
+.persona-copy { max-width: 680px; }
+.persona-focus .persona-plate { width: 100%; max-width: 390px; justify-self: end; }
+.persona-focus .persona-plate img { max-height: 480px; object-fit: contain; }
+.persona-focus .insight-card h3 { font-size: 1.15rem; }
+.persona-focus .insight-card p { color: var(--text); font-size: 1rem; line-height: 1.55; }
+
+/* Ideation is presented as two explicit rounds, with the process copy leading
+   into the artifacts from each round. */
+.ideation-phases { display: grid; gap: 44px; margin-top: 42px; }
+.ideation-phase {
+  display: grid;
+  grid-template-columns: minmax(220px, .62fr) minmax(0, 1.38fr);
+  gap: 30px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.phase-heading { position: sticky; top: 100px; }
+.phase-heading span,
+.system-layer-copy span {
+  font: 600 .72rem/1 "DM Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--case-accent, var(--ink));
+}
+.phase-heading h3,
+.system-layer-copy h3,
+.prototype-flow-heading h3 { margin: 12px 0 8px; font-size: 1.25rem; }
+.phase-heading p,
+.system-layer-copy p,
+.prototype-flow-heading p { margin: 0; color: var(--muted); line-height: 1.55; }
+.ideation-phase-media { margin-top: 0; }
+.ideation-phase-media img { max-height: none; }
+
+/* Prototype: establish the complete flow first, then make the supporting screen
+   sets readable as a consistent sequence. */
+.prototype-overview { grid-template-columns: 1fr; }
+.prototype-overview img { max-height: none; padding: clamp(12px, 2vw, 24px); box-sizing: border-box; }
+.prototype-flow-heading { margin-top: 46px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 620px; }
+.prototype-flow-gallery { grid-template-columns: 1fr; gap: 28px; }
+.prototype-flow-gallery img { max-height: none; padding: clamp(10px, 1.6vw, 20px); box-sizing: border-box; }
+
+/* Design system: separate the reusable component inventory from the devices it
+   serves, then size each adaptation according to its information density. */
+.system-layer { margin-top: 38px; border-top: 1px solid var(--line); padding-top: 28px; }
+.system-layer-copy { max-width: 620px; margin-bottom: 22px; }
+.system-components { grid-template-columns: 1fr; }
+.system-components img { max-height: none; padding: clamp(12px, 2vw, 24px); box-sizing: border-box; }
+.system-layer--platforms { margin-top: 52px; }
+.platform-label {
+  margin: 34px 0 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+.desktop-adaptation { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.desktop-adaptation .media-figure { grid-column: auto; }
+.desktop-adaptation img,
+.watch-adaptation img { max-height: none; }
+.watch-adaptation { grid-template-columns: 1fr; }
+.watch-adaptation .media-figure { width: 100%; }
+
+@media (max-width: 980px) {
+  .bumble-research .insight-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .persona-focus { grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr); }
+  .ideation-phase { grid-template-columns: 1fr; }
+  .phase-heading { position: static; max-width: 620px; }
+}
+
+@media (max-width: 640px) {
+  .bumble-research .insight-cards,
+  .persona-focus,
+  .desktop-adaptation { grid-template-columns: 1fr; }
+  .persona-focus .persona-plate { justify-self: start; max-width: 300px; }
+}
+
+/* Full-screen case-study opener shared by every project. */
+.case-study .case-hero {
+  position: relative;
+  width: min(1480px, calc(100% - clamp(32px, 5vw, 80px)));
+  min-height: calc(100svh - 76px);
+  grid-template-columns: minmax(320px, .8fr) minmax(0, 1.2fr);
+  gap: clamp(34px, 5vw, 84px);
+  align-items: center;
+  padding: clamp(36px, 6vh, 72px) 0 clamp(64px, 8vh, 96px);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.case-hero-copy { animation: none; align-self: center; }
+.case-hero-kicker { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; margin-bottom: clamp(34px, 6vh, 72px); }
+.case-hero-kicker .eyebrow { margin: 0; }
+.case-hero-kicker > span { color: var(--muted); font: 500 .72rem/1 "DM Mono", monospace; }
+.case-study .case-hero h1 { max-width: none; margin-top: 18px; font-size: clamp(3.8rem, 7.6vw, 8.7rem); line-height: .84; letter-spacing: -.065em; }
+.case-study .case-hero .case-hero-headline { max-width: 34ch; margin-top: 28px; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.45; color: var(--ink); }
+.case-study .case-hero .chip-row { margin-top: 24px; }
+.case-hero-meta { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(110px, .5fr); gap: 24px; margin: clamp(34px, 6vh, 64px) 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.case-hero-meta div { display: grid; gap: 6px; }
+.case-hero-meta dt { color: var(--muted); font: 500 .68rem/1 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+.case-hero-meta dd { margin: 0; font-size: .88rem; line-height: 1.45; }
+.case-study .case-cover { align-self: stretch; min-height: min(72svh, 780px); overflow: hidden; clip-path: inset(0); }
+.case-study .case-cover img { width: 100%; height: 100%; min-height: 100%; object-fit: contain; will-change: transform; }
+.case-study--nio .case-cover img { object-fit: contain; }
+.case-hero-scroll { position: absolute; left: 0; bottom: 20px; display: flex; align-items: center; gap: 12px; color: var(--muted); font: 500 .68rem/1 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+.case-hero-scroll i { display: block; width: 44px; height: 1px; background: currentColor; transform-origin: left; animation: hero-scroll-line 1.8s ease-in-out infinite; }
+@keyframes hero-scroll-line { 0%, 100% { transform: scaleX(.35); opacity: .45; } 50% { transform: scaleX(1); opacity: 1; } }
+
+@media (max-width: 980px) {
+  .case-study .case-hero { grid-template-columns: 1fr; min-height: auto; padding-top: 48px; }
+  .case-hero-kicker { margin-bottom: 36px; }
+  .case-study .case-cover { min-height: 58svh; }
+  .case-hero-scroll { display: none; }
+}
+
+@media (max-width: 640px) {
+  .case-study .case-hero { width: calc(100% - 32px); padding: 34px 0 48px; }
+  .case-study .case-hero h1 { font-size: clamp(3.5rem, 18vw, 6rem); }
+  .case-hero-meta { grid-template-columns: 1fr; }
+  .case-study .case-cover { min-height: 48svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-hero-scroll i { animation: none; }
+}
+
+/* Each case-study cover is a wide composition. These project-specific layouts
+   preserve the complete artwork while giving every opener its own rhythm. */
+.case-study .case-cover {
+  align-self: center;
+  min-height: 0;
+  aspect-ratio: 2.5 / 1;
+}
+.case-study .case-cover img {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* NIO: wide cinematic plate under an editorial header. */
+.case-study--nio .case-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .45fr);
+  grid-template-rows: auto 1fr;
+  align-content: center;
+}
+.case-study--nio .case-hero-copy { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); column-gap: 48px; align-items: end; }
+.case-study--nio .case-hero-kicker,
+.case-study--nio .brand-logo,
+.case-study--nio .case-hero h1 { grid-column: 1; }
+.case-study--nio .case-hero-headline,
+.case-study--nio .chip-row,
+.case-study--nio .case-hero-meta { grid-column: 2; }
+.case-study--nio .case-hero-headline { grid-row: 1 / span 2; align-self: end; }
+.case-study--nio .case-cover { grid-column: 1 / -1; width: 100%; margin-top: 16px; }
+
+/* Noteful: centered title followed by a clean, full-width product canvas. */
+.case-study--noteful .case-hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: center; }
+.case-study--noteful .case-hero-copy { width: min(920px, 100%); margin-inline: auto; text-align: center; }
+.case-study--noteful .case-hero-kicker { margin-bottom: 28px; }
+.case-study--noteful .brand-logo,
+.case-study--noteful .chip-row { justify-content: center; }
+.case-study--noteful .case-hero-headline { margin-inline: auto; }
+.case-study--noteful .case-hero-meta { text-align: left; }
+.case-study--noteful .case-cover { width: 100%; margin-top: 22px; }
+
+/* MotionMend: reverse split, making the therapy interface the first read. */
+.case-study--motionmend .case-hero { grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr); }
+.case-study--motionmend .case-cover { grid-column: 1; grid-row: 1; width: 100%; background: var(--case-soft); }
+.case-study--motionmend .case-hero-copy { grid-column: 2; grid-row: 1; }
+.case-study--motionmend .case-hero h1 { font-size: clamp(3.5rem, 6.4vw, 7.4rem); }
+
+/* Bumble: product panorama first, then the commercial story beneath it. */
+.case-study--bumble .case-hero { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; }
+.case-study--bumble .case-cover { grid-row: 1; width: 100%; margin-bottom: 18px; background: var(--case-soft); }
+.case-study--bumble .case-hero-copy { grid-row: 2; width: min(1080px, 100%); display: grid; grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr); column-gap: 54px; align-items: end; }
+.case-study--bumble .case-hero-kicker,
+.case-study--bumble .brand-logo,
+.case-study--bumble .case-hero h1 { grid-column: 1; }
+.case-study--bumble .case-hero-headline,
+.case-study--bumble .chip-row,
+.case-study--bumble .case-hero-meta { grid-column: 2; }
+.case-study--bumble .case-hero-headline { grid-row: 1 / span 2; align-self: end; }
+
+@media (max-width: 980px) {
+  .case-study--nio .case-hero,
+  .case-study--noteful .case-hero,
+  .case-study--motionmend .case-hero,
+  .case-study--bumble .case-hero { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .case-study--nio .case-hero-copy,
+  .case-study--bumble .case-hero-copy { display: block; width: 100%; }
+  .case-study--motionmend .case-cover { grid-column: 1; grid-row: 2; margin-top: 24px; }
+  .case-study--motionmend .case-hero-copy { grid-column: 1; grid-row: 1; }
+  .case-study--bumble .case-cover { grid-row: 2; margin: 24px 0 0; }
+  .case-study--bumble .case-hero-copy { grid-row: 1; }
+  .case-study .case-cover { aspect-ratio: 2.5 / 1; min-height: 0; }
+}
+
+/* Compact hero spacing: content-driven height avoids empty viewport filler while
+   keeping the full project artwork visible. */
+.case-study .case-hero {
+  min-height: 0;
+  padding-top: clamp(28px, 4vh, 48px);
+  padding-bottom: clamp(54px, 7vh, 72px);
+}
+.case-hero-kicker { margin-bottom: clamp(22px, 3vh, 34px); }
+.case-study .case-hero .case-hero-headline { margin-top: 20px; }
+.case-study .case-hero .chip-row { margin-top: 16px; }
+.case-hero-meta { margin-top: clamp(22px, 3vh, 34px); padding-top: 14px; }
+.case-study--nio .case-cover,
+.case-study--noteful .case-cover { margin-top: 10px; }
+.case-study--bumble .case-cover { margin-bottom: 10px; }
+.case-study--motionmend .case-hero { gap: clamp(28px, 4vw, 56px); }
+
+@media (max-width: 980px) {
+  .case-study .case-hero { padding-top: 32px; padding-bottom: 48px; }
+  .case-hero-kicker { margin-bottom: 24px; }
+}
+
+/* Hero artwork uses its source ratio exactly—no universal frame or side filler. */
+.case-study .case-cover,
+.case-study--motionmend .case-cover,
+.case-study--bumble .case-cover {
+  aspect-ratio: auto;
+  min-height: 0;
+  background: transparent;
+}
+.case-study .case-cover img {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  object-fit: initial;
+}
+
+@media (max-width: 980px) {
+  .case-study .case-cover { aspect-ratio: auto; }
+}
+
+/* Keep the complete opener inside the available screen and leave an explicit
+   continuation cue at its lower edge. */
+@media (min-width: 981px) {
+  .case-study .case-hero {
+    height: calc(100svh - 76px);
+    min-height: 620px;
+    max-height: 920px;
+    box-sizing: border-box;
+    padding-top: clamp(22px, 3vh, 38px);
+    padding-bottom: clamp(48px, 6vh, 64px);
+  }
+  .case-study .case-hero h1 { font-size: clamp(3.4rem, min(7vw, 9vh), 7.8rem); }
+  .case-hero-kicker { margin-bottom: clamp(16px, 2.2vh, 26px); }
+  .case-hero-meta { margin-top: clamp(16px, 2.2vh, 26px); }
+  .case-study--nio .case-hero,
+  .case-study--noteful .case-hero { grid-template-rows: auto minmax(0, 1fr); }
+  .case-study--bumble .case-hero { grid-template-rows: minmax(0, 1fr) auto; }
+  .case-study--nio .case-cover,
+  .case-study--noteful .case-cover,
+  .case-study--bumble .case-cover { height: 100%; width: 100%; }
+  .case-study--nio .case-cover img,
+  .case-study--noteful .case-cover img,
+  .case-study--bumble .case-cover img { width: 100%; height: 100%; object-fit: contain; }
+  .case-study--motionmend .case-cover { height: auto; }
+}
+
+.case-hero-scroll {
+  left: auto;
+  right: 0;
+  bottom: 16px;
+  gap: 10px;
+}
+.case-hero-scroll i {
+  position: relative;
+  width: 1px;
+  height: 24px;
+  transform-origin: top;
+  animation-name: hero-scroll-drop;
+}
+.case-hero-scroll i::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+@keyframes hero-scroll-drop {
+  0%, 100% { transform: scaleY(.45); opacity: .45; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@media (max-width: 980px) {
+  .case-study .case-hero {
+    height: calc(100svh - 68px);
+    min-height: 600px;
+    max-height: 820px;
+    overflow: hidden;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .case-study--bumble .case-hero { grid-template-rows: auto minmax(0, 1fr); }
+  .case-study .case-cover { height: 100%; width: 100%; }
+  .case-study .case-cover img { height: 100%; width: 100%; object-fit: contain; }
+  .case-hero-scroll { display: flex; }
+}
+
+@media (max-width: 640px) {
+  .case-study .case-hero {
+    height: calc(100svh - 64px);
+    min-height: 570px;
+    max-height: 760px;
+    padding-top: 22px;
+    padding-bottom: 42px;
+  }
+  .case-study .case-hero h1 { font-size: clamp(2.8rem, 14vw, 4.8rem); }
+  .case-study .case-hero .case-hero-headline { margin-top: 12px; font-size: .98rem; line-height: 1.35; }
+  .case-study .case-hero .chip-row { display: none; }
+  .case-hero-meta { grid-template-columns: 1fr 90px; gap: 14px; margin-top: 14px; padding-top: 10px; }
+  .case-hero-meta dd { font-size: .76rem; line-height: 1.3; }
+  .case-study .case-cover { max-height: 28svh; }
+  .case-hero-scroll span { font-size: .62rem; }
+}
+
+/* Layered case heroes: full-screen artwork is the layout canvas, with project
+   information composed over it instead of consuming a separate row. */
+.case-study .case-hero,
+.case-study--nio .case-hero,
+.case-study--noteful .case-hero,
+.case-study--motionmend .case-hero,
+.case-study--bumble .case-hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: calc(100svh - 76px);
+  min-height: 620px;
+  max-height: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(28px, 4vw, 64px);
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.case-study .case-cover,
+.case-study--nio .case-cover,
+.case-study--noteful .case-cover,
+.case-study--motionmend .case-cover,
+.case-study--bumble .case-cover {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: var(--case-soft);
+}
+.case-study .case-cover img,
+.case-study--nio .case-cover img,
+.case-study--noteful .case-cover img,
+.case-study--motionmend .case-cover img,
+.case-study--bumble .case-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center;
+}
+.case-study .case-hero-copy,
+.case-study--nio .case-hero-copy,
+.case-study--noteful .case-hero-copy,
+.case-study--motionmend .case-hero-copy,
+.case-study--bumble .case-hero-copy {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  width: min(500px, 44vw);
+  max-width: none;
+  margin: 0;
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid rgba(var(--ink-rgb), .14);
+  background: rgba(var(--surface-rgb), .94);
+  text-align: left;
+}
+.case-study .case-hero-copy > *,
+.case-study--nio .case-hero-copy > *,
+.case-study--noteful .case-hero-copy > *,
+.case-study--motionmend .case-hero-copy > *,
+.case-study--bumble .case-hero-copy > * { grid-column: auto; grid-row: auto; }
+.case-study .case-hero h1 { font-size: clamp(3.2rem, min(6vw, 8vh), 6.8rem); }
+.case-study .case-hero .case-hero-headline { font-size: clamp(.98rem, 1.25vw, 1.18rem); }
+.case-study .case-hero .chip-row { justify-content: flex-start; }
+.case-study .case-hero-meta { grid-template-columns: minmax(0, 1.5fr) minmax(90px, .5fr); }
+.case-hero-scroll { z-index: 3; right: clamp(24px, 4vw, 64px); bottom: 20px; padding: 6px 8px; background: rgba(var(--surface-rgb), .9); }
+
+/* Project-specific overlay positions echo each story's directional motion. */
+.case-study--nio .case-hero { justify-content: flex-start; align-items: flex-start; }
+.case-study--nio .case-hero-copy { margin-top: clamp(12px, 4vh, 46px); }
+.case-study--noteful .case-hero { justify-content: center; align-items: flex-end; }
+.case-study--noteful .case-hero-copy { width: min(1040px, 86vw); display: grid; grid-template-columns: minmax(280px, .8fr) minmax(320px, 1.2fr); column-gap: 38px; align-items: end; }
+.case-study--noteful .case-hero-kicker { grid-column: 1 / -1; }
+.case-study--noteful .brand-logo,
+.case-study--noteful .case-hero h1 { grid-column: 1; }
+.case-study--noteful .case-hero-headline,
+.case-study--noteful .chip-row,
+.case-study--noteful .case-hero-meta { grid-column: 2; }
+.case-study--noteful .case-hero-headline { grid-row: 2 / span 2; }
+.case-study--motionmend .case-hero { justify-content: flex-end; align-items: center; }
+.case-study--motionmend .case-hero-copy { width: min(470px, 42vw); }
+.case-study--bumble .case-hero { justify-content: flex-start; align-items: flex-end; }
+.case-study--bumble .case-hero-copy { width: min(560px, 48vw); }
+
+@media (max-width: 980px) {
+  .case-study .case-hero,
+  .case-study--nio .case-hero,
+  .case-study--noteful .case-hero,
+  .case-study--motionmend .case-hero,
+  .case-study--bumble .case-hero {
+    height: calc(100svh - 68px);
+    min-height: 600px;
+    padding: 24px;
+    align-items: flex-end;
+  }
+  .case-study .case-hero-copy,
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--motionmend .case-hero-copy,
+  .case-study--bumble .case-hero-copy {
+    display: block;
+    width: min(560px, calc(100% - 48px));
+    margin: 0;
+  }
+  .case-study--motionmend .case-hero { justify-content: flex-end; }
+  .case-hero-scroll { right: 24px; }
+}
+
+@media (max-width: 640px) {
+  .case-study .case-hero,
+  .case-study--nio .case-hero,
+  .case-study--noteful .case-hero,
+  .case-study--motionmend .case-hero,
+  .case-study--bumble .case-hero { height: calc(100svh - 64px); min-height: 570px; padding: 16px 16px 42px; }
+  .case-study .case-hero-copy,
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--motionmend .case-hero-copy,
+  .case-study--bumble .case-hero-copy { width: 100%; padding: 18px; }
+  .case-study .case-hero h1 { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+  .case-study .case-hero-meta { grid-template-columns: 1fr 80px; }
+  .case-hero-scroll { right: 16px; bottom: 8px; }
+}
+
+/* Artwork-safe hero zones: information occupies a reserved band or rail, never
+   the image's presentation area. */
+@media (min-width: 981px) {
+  .case-study .case-cover { box-sizing: border-box; }
+  .case-study--nio .case-cover { padding-top: clamp(190px, 25vh, 230px); }
+  .case-study--noteful .case-cover,
+  .case-study--bumble .case-cover { padding-bottom: clamp(190px, 25vh, 230px); }
+  .case-study--motionmend .case-cover { padding-right: min(480px, 38vw); }
+
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--bumble .case-hero-copy {
+    position: absolute;
+    left: clamp(28px, 4vw, 64px);
+    display: grid;
+    grid-template-columns: minmax(250px, .8fr) minmax(340px, 1.2fr);
+    width: min(980px, calc(100% - clamp(56px, 8vw, 128px)));
+    padding: 18px 22px;
+    column-gap: 34px;
+    align-items: end;
+  }
+  .case-study--nio .case-hero-copy { top: clamp(24px, 4vh, 48px); margin: 0; }
+  .case-study--noteful .case-hero-copy,
+  .case-study--bumble .case-hero-copy { top: auto; bottom: clamp(28px, 4vh, 50px); }
+  .case-study--noteful .case-hero-copy { left: 50%; transform: translateX(-50%); }
+
+  .case-study--nio .case-hero-kicker,
+  .case-study--noteful .case-hero-kicker,
+  .case-study--bumble .case-hero-kicker { grid-column: 1 / -1; margin-bottom: 8px; }
+  .case-study--nio .brand-logo,
+  .case-study--nio .case-hero h1,
+  .case-study--noteful .brand-logo,
+  .case-study--noteful .case-hero h1,
+  .case-study--bumble .brand-logo,
+  .case-study--bumble .case-hero h1 { grid-column: 1; }
+  .case-study--nio .case-hero-headline,
+  .case-study--nio .chip-row,
+  .case-study--nio .case-hero-meta,
+  .case-study--noteful .case-hero-headline,
+  .case-study--noteful .chip-row,
+  .case-study--noteful .case-hero-meta,
+  .case-study--bumble .case-hero-headline,
+  .case-study--bumble .chip-row,
+  .case-study--bumble .case-hero-meta { grid-column: 2; }
+  .case-study--nio .case-hero-headline,
+  .case-study--noteful .case-hero-headline,
+  .case-study--bumble .case-hero-headline { grid-row: 2; margin-top: 0; }
+  .case-study--nio .case-hero h1,
+  .case-study--noteful .case-hero h1,
+  .case-study--bumble .case-hero h1 { font-size: clamp(3rem, min(5vw, 7vh), 5.8rem); }
+  .case-study--nio .case-hero-meta,
+  .case-study--noteful .case-hero-meta,
+  .case-study--bumble .case-hero-meta { margin-top: 10px; padding-top: 10px; }
+
+  .case-study--motionmend .case-hero-copy {
+    position: absolute;
+    right: clamp(28px, 4vw, 64px);
+    width: min(420px, 34vw);
+  }
+}
+
+@media (max-width: 980px) {
+  .case-study .case-cover,
+  .case-study--nio .case-cover,
+  .case-study--noteful .case-cover,
+  .case-study--motionmend .case-cover,
+  .case-study--bumble .case-cover {
+    box-sizing: border-box;
+    padding: 0 0 min(330px, 44svh);
+  }
+  .case-study .case-hero-copy,
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--motionmend .case-hero-copy,
+  .case-study--bumble .case-hero-copy {
+    position: absolute;
+    right: auto;
+    bottom: 38px;
+    left: 24px;
+    width: calc(100% - 48px);
+    max-height: min(300px, 41svh);
+    overflow: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .case-study .case-cover,
+  .case-study--nio .case-cover,
+  .case-study--noteful .case-cover,
+  .case-study--motionmend .case-cover,
+  .case-study--bumble .case-cover { padding-bottom: min(285px, 43svh); }
+  .case-study .case-hero-copy,
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--motionmend .case-hero-copy,
+  .case-study--bumble .case-hero-copy {
+    left: 16px;
+    bottom: 34px;
+    width: calc(100% - 32px);
+    max-height: min(260px, 40svh);
+  }
+}
+
+/* Final hero rendering overrides. */
+@media (min-width: 981px) {
+  .case-study .case-cover,
+  .case-study--nio .case-cover,
+  .case-study--noteful .case-cover,
+  .case-study--motionmend .case-cover,
+  .case-study--bumble .case-cover { padding: clamp(190px, 26vh, 235px) 0 0; }
+
+  .case-study .case-hero-copy,
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--motionmend .case-hero-copy,
+  .case-study--bumble .case-hero-copy {
+    position: absolute;
+    top: clamp(24px, 4vh, 44px);
+    right: clamp(28px, 4vw, 64px);
+    bottom: auto;
+    left: clamp(28px, 4vw, 64px);
+    display: grid;
+    grid-template-columns: minmax(260px, .8fr) minmax(360px, 1.2fr);
+    width: auto;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 22px;
+    column-gap: clamp(28px, 4vw, 52px);
+    align-items: end;
+    text-align: left;
+    transform: none;
+  }
+  .case-study .case-hero-kicker,
+  .case-study--nio .case-hero-kicker,
+  .case-study--noteful .case-hero-kicker,
+  .case-study--motionmend .case-hero-kicker,
+  .case-study--bumble .case-hero-kicker { grid-column: 1 / -1; margin-bottom: 8px; }
+  .case-study .brand-logo,
+  .case-study .case-hero h1 { grid-column: 1; }
+  .case-study .case-hero-headline,
+  .case-study .case-hero .chip-row,
+  .case-study .case-hero-meta { grid-column: 2; }
+  .case-study .case-hero-headline { grid-row: 2; margin-top: 0; }
+  .case-study .case-hero .chip-row { grid-row: 3; margin-top: 10px; }
+  .case-study .case-hero-meta { grid-row: 4; margin-top: 10px; padding-top: 9px; }
+  .case-study .case-hero h1,
+  .case-study--motionmend .case-hero h1 {
+    max-width: 100%;
+    font-size: clamp(3rem, min(5vw, 7vh), 5.7rem);
+    overflow-wrap: normal;
+  }
+}
+
+/* Project hero v2: masthead → uninterrupted artwork → facts. */
+.case-study .case-hero,
+.case-study--nio .case-hero,
+.case-study--noteful .case-hero,
+.case-study--motionmend .case-hero,
+.case-study--bumble .case-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: calc(100svh - 76px);
+  min-height: 620px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border-top: 3px solid var(--case-accent);
+}
+.case-study .case-hero-copy,
+.case-study--nio .case-hero-copy,
+.case-study--noteful .case-hero-copy,
+.case-study--motionmend .case-hero-copy,
+.case-study--bumble .case-hero-copy {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  display: grid;
+  grid-template-columns: minmax(280px, .9fr) minmax(360px, 1.1fr);
+  width: min(1400px, 100%);
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(12px, 1.8vh, 18px) clamp(28px, 5vw, 72px) 12px;
+  column-gap: clamp(28px, 5vw, 72px);
+  align-items: end;
+  background: var(--surface);
+  transform: none;
+}
+.case-study .case-hero-copy::before { display: none; }
+.case-hero-topline {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.case-hero-topline .eyebrow { margin: 0; }
+.case-hero-topline > span { color: var(--muted); font: 500 .7rem/1 "DM Mono", monospace; }
+.case-hero-identity { grid-column: 1; display: grid; align-content: end; gap: 6px; }
+.case-hero-identity .brand-logo { order: 2; }
+.case-hero-statement { grid-column: 2; align-self: end; }
+.case-study .case-hero h1,
+.case-study--motionmend .case-hero h1 {
+  margin: 0;
+  max-width: 100%;
+  font-size: clamp(2.9rem, min(5.2vw, 7vh), 5.9rem);
+  line-height: .88;
+  overflow-wrap: normal;
+}
+.case-study .case-hero .case-hero-headline { margin: 0; max-width: 42ch; font-size: clamp(1rem, 1.25vw, 1.18rem); }
+.case-study .case-hero .chip-row { margin-top: 8px; flex-wrap: wrap; row-gap: 5px; }
+.case-study .case-cover,
+.case-study--nio .case-cover,
+.case-study--noteful .case-cover,
+.case-study--motionmend .case-cover,
+.case-study--bumble .case-cover {
+  position: relative;
+  z-index: 1;
+  inset: auto;
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.case-study .case-hero-facts {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: minmax(260px, 1.8fr) repeat(3, minmax(110px, .6fr));
+  gap: 24px;
+  width: 100%;
+  margin: 0;
+  padding: 10px clamp(28px, 5vw, 72px) 14px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.case-hero-facts div { min-width: 0; }
+.case-hero-facts dt { margin-bottom: 5px; color: var(--muted); font: 500 .66rem/1 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+.case-hero-facts dd { margin: 0; font-size: .82rem; line-height: 1.35; overflow-wrap: anywhere; }
+.case-hero-scroll { right: clamp(18px, 2vw, 30px); bottom: 16px; z-index: 4; }
+
+@media (max-width: 980px) {
+  .case-study .case-hero,
+  .case-study--nio .case-hero,
+  .case-study--noteful .case-hero,
+  .case-study--motionmend .case-hero,
+  .case-study--bumble .case-hero { height: calc(100svh - 68px); min-height: 600px; padding: 0; }
+  .case-study .case-hero-copy,
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--motionmend .case-hero-copy,
+  .case-study--bumble .case-hero-copy { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-height: none; padding: 18px 24px 14px; overflow: visible; }
+  .case-study .case-cover,
+  .case-study--nio .case-cover,
+  .case-study--noteful .case-cover,
+  .case-study--motionmend .case-cover,
+  .case-study--bumble .case-cover { padding: 0; max-height: none; }
+  .case-study .case-hero-facts { grid-template-columns: 1.5fr repeat(3, .5fr); padding: 12px 24px 18px; gap: 16px; }
+}
+
+@media (max-width: 640px) {
+  .case-study .case-hero,
+  .case-study--nio .case-hero,
+  .case-study--noteful .case-hero,
+  .case-study--motionmend .case-hero,
+  .case-study--bumble .case-hero { height: calc(100svh - 64px); min-height: 570px; }
+  .case-study .case-hero-copy,
+  .case-study--nio .case-hero-copy,
+  .case-study--noteful .case-hero-copy,
+  .case-study--motionmend .case-hero-copy,
+  .case-study--bumble .case-hero-copy { grid-template-columns: 1fr; padding: 14px 16px 12px; }
+  .case-hero-identity,
+  .case-hero-statement { grid-column: 1; }
+  .case-study .case-hero h1,
+  .case-study--motionmend .case-hero h1 { font-size: clamp(2.8rem, 13vw, 4.4rem); }
+  .case-study .case-hero .case-hero-headline { margin-top: 8px; font-size: .9rem; }
+  .case-study .case-hero .chip-row { display: none; }
+  .case-study .case-hero-facts { grid-template-columns: 1.4fr repeat(2, .6fr); padding: 10px 16px 14px; gap: 12px; }
+  .case-study .case-hero-facts div:last-child { display: none; }
+  .case-hero-facts dd { font-size: .72rem; }
+  .case-hero-scroll { display: none; }
+}
+.case-study .case-cover,
+.case-study--nio .case-cover,
+.case-study--noteful .case-cover,
+.case-study--motionmend .case-cover,
+.case-study--bumble .case-cover { background: transparent; }
+.case-study .case-cover .case-cover-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  max-height: none;
+  padding: 0;
+  object-fit: cover;
+  filter: blur(24px) saturate(.82);
+  opacity: .58;
+  transform: scale(1.06);
+}
+.case-study .case-cover .case-cover-art {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+}
+.case-study .case-hero-copy,
+.case-study--nio .case-hero-copy,
+.case-study--noteful .case-hero-copy,
+.case-study--motionmend .case-hero-copy,
+.case-study--bumble .case-hero-copy {
+  isolation: isolate;
+  border: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+.case-study .case-hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18px;
+  background: rgba(var(--surface-rgb), .82);
+  -webkit-backdrop-filter: blur(22px) saturate(.82);
+  backdrop-filter: blur(22px) saturate(.82);
+  filter: blur(15px);
+  opacity: .94;
+  pointer-events: none;
+}
+.case-study--motionmend .case-hero h1 {
+  max-width: 100%;
+  font-size: clamp(3rem, 4.5vw, 4.9rem);
+  overflow-wrap: anywhere;
 }
