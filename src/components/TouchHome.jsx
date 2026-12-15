@@ -28,6 +28,8 @@ const storedWallpaper = () => {
 // page, and pages are swiped sideways, one at a time, with dots above the dock.
 const WIDGET_SIZE = { profile: "medium", photos: "medium", now: "medium", resume: "small", clock: "small", calendar: "small" };
 const PAGE_KEY = "ios-home-page";
+// Space kept free between the last row and the dock: the swipe label and page dots live here.
+const DOCK_CLEARANCE = 84;
 // Set once someone has swiped to another page; until then the home screen shows how.
 const SWIPED_KEY = "ios-home-swiped";
 const hasSwiped = () => { try { return localStorage.getItem(SWIPED_KEY) === "1"; } catch { return false; } };
@@ -122,21 +124,30 @@ export default function TouchHome({ device, app = null, behind = false }) {
     if (!scroller || !box) return;
     const style = getComputedStyle(box);
     const top = parseFloat(style.paddingTop);
-    const limit = box.clientHeight - parseFloat(style.paddingBottom);
+    // Stop above the dock, leaving room for the page dots and the swipe label: measured from
+    // where the dock really is, since phone browsers' toolbars make the screen shorter than
+    // CSS viewport units can promise.
+    const dock = root.current?.querySelector(".ios-dock");
+    const limit = Math.min(box.clientHeight - parseFloat(style.paddingBottom), dock ? dock.offsetTop - DOCK_CLEARANCE : Infinity);
     const pageW = scroller.clientWidth;
     const gapY = phone ? 30 : 34;
     let at = 0; // page
     let col = 0;
     let y = top;
+    let inColumn = []; // blocks placed in this column so far
     box.querySelectorAll(":scope > .ios-block").forEach((el) => {
       const h = el.offsetHeight;
-      if (y > top && y + h > limit) {
+      // A block that leads the next one (the language pill) never sits alone at a column's foot.
+      const leadOnly = inColumn.length > 0 && inColumn.every((item) => item.dataset.lead);
+      if (y > top && y + h > limit && !leadOnly) {
+        inColumn = [];
         y = top;
         col += 1;
         if (col >= geom.cols) { col = 0; at += 1; }
       }
       el.style.left = `${at * pageW + geom.side + col * (geom.colW + geom.gap)}px`;
       el.style.top = `${y}px`;
+      inColumn.push(el);
       y += h + (el.dataset.gap ? Number(el.dataset.gap) : gapY);
     });
     const count = at + 1;
@@ -176,10 +187,20 @@ export default function TouchHome({ device, app = null, behind = false }) {
         scroller.scrollLeft = Math.min(current, total - 1) * scroller.clientWidth;
       });
     };
+    // Blocks change size as fonts and images arrive; the screen changes height as a phone
+    // browser shows or hides its toolbars. Either way, lay the pages out again.
     const blocks = new ResizeObserver(again);
     track.current.querySelectorAll(":scope > .ios-block").forEach((el) => blocks.observe(el));
+    blocks.observe(scroller);
+    window.addEventListener("resize", again);
+    window.visualViewport?.addEventListener("resize", again);
     document.fonts?.ready.then(again);
-    return () => { cancelAnimationFrame(frame); blocks.disconnect(); };
+    return () => {
+      cancelAnimationFrame(frame);
+      blocks.disconnect();
+      window.removeEventListener("resize", again);
+      window.visualViewport?.removeEventListener("resize", again);
+    };
   }, [layout]);
 
   // Columns change with the screen (rotating an iPad, resizing a window).
@@ -369,7 +390,7 @@ export default function TouchHome({ device, app = null, behind = false }) {
           {/* On iPad the language pill floats at the top right of the first page; on iPhone it
               heads the column, above the intro card. */}
           {phone
-            ? <div className="ios-block ios-topbar" data-gap="10">{languageButton}</div>
+            ? <div className="ios-block ios-topbar" data-gap="10" data-lead="1">{languageButton}</div>
             : <div className="ios-topbar ios-topbar--float" style={{ left: geom.width - geom.side }}>{languageButton}</div>}
           <div className="ios-block ios-block--intro"><IntroCard /></div>
           {widgetRows(widgetIds[0]).map(widgetRow)}
