@@ -5,7 +5,10 @@ export default function IntroAnimation() {
 
   useEffect(() => {
     // Respect reduced-motion; otherwise play the splash on every full page load.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Also skip it right after a language switch, which reloads the page.
+    let switched = false;
+    try { switched = sessionStorage.getItem("skip-intro") === "1"; sessionStorage.removeItem("skip-intro"); } catch { /* storage unavailable */ }
+    if (switched || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setPhase("done");
       return undefined;
     }

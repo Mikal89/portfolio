@@ -10,6 +10,7 @@ import { desktopProjects, wallpapers } from "../data/desktop.js";
 import { contactEmail, emailHref, linkedinHref } from "../data/navigation.js";
 import { casePath } from "../utils/router.js";
 import { finishOpening, leaveToDesk, pendingOpening, visitedProjects } from "../utils/deskTransition.js";
+import { t, tf } from "../i18n/index.js";
 
 // A case study is a full scrolling page, framed as a document window on the desktop:
 // the desktop menu bar on top, a window toolbar that stays put while reading, the wallpaper
@@ -188,53 +189,55 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
 
   const menus = [
     { id: "mark", mark: true, items: [
-      { label: "About Michael Li", href: "#/about" },
-      { label: "Email Michael", href: emailHref },
+      { label: t("About Michael Li"), href: "#/about" },
+      { label: t("Email Michael"), href: emailHref },
       { label: "LinkedIn", href: linkedinHref, external: true },
     ] },
     { id: "app", label: title, bold: true, items: [
       { label: `About ${title}`, onSelect: () => scrollToId("tldr") },
-      { label: "Jump to final design", onSelect: () => scrollToId("final-design") },
+      { label: t("Jump to final design"), onSelect: () => scrollToId("final-design") },
       "separator",
-      { label: "Close window", onSelect: close },
+      { label: t("Close window"), onSelect: close },
     ] },
-    { id: "file", label: "File", items: [
+    { id: "file", label: t("File"), items: [
       { label: `Next: ${next.title}`, href: casePath(next.slug) },
       { label: `Previous: ${prev.title}`, href: casePath(prev.slug) },
       "separator",
-      { label: copied ? "Link copied" : "Copy link", onSelect: copyLink },
-      { label: "Email Michael", href: emailHref },
+      { label: copied ? t("Link copied") : t("Copy link"), onSelect: copyLink },
+      { label: t("Email Michael"), href: emailHref },
       "separator",
-      { label: "Close window", onSelect: close },
+      { label: t("Close window"), onSelect: close },
     ] },
-    { id: "view", label: "View", items: [
+    { id: "view", label: t("View"), items: [
       ...chapters.map((chapter) => ({ label: chapter.label, checked: chapter.id === active, onSelect: () => scrollToId(chapter.id) })),
       "separator",
-      { label: focus ? "Show sidebar" : "Hide sidebar", onSelect: () => setFocus((value) => !value) },
+      { label: focus ? t("Show sidebar") : t("Hide sidebar"), onSelect: () => setFocus((value) => !value) },
     ] },
-    { id: "go", label: "Go", items: [
-      { label: "Desktop", onSelect: close },
-      { label: "All work in Finder", onSelect: toFinder },
+    { id: "go", label: t("Go"), items: [
+      { label: t("Desktop"), onSelect: close },
+      { label: t("All work in Finder"), onSelect: toFinder },
       "separator",
       ...caseStudies.map((item) => ({ label: item.title, checked: item.slug === project.slug, href: casePath(item.slug) })),
       "separator",
-      { label: "Playground", href: "#/playground" },
-      { label: "About", href: "#/about" },
+      { label: t("Playground"), href: "#/playground" },
+      { label: t("About"), href: "#/about" },
     ] },
   ];
 
   const visited = visitedProjects();
   const dockItems = [
-    { id: "work", label: "Desktop", glyph: "work", onSelect: close },
+    { id: "work", label: t("Desktop"), glyph: "work", onSelect: close },
     ...caseStudies.map((item) => ({
       id: item.slug, kind: "project", label: item.title, image: item.brand?.logo || desktopProjects[item.slug]?.preview, href: casePath(item.slug),
       running: item.slug === project.slug || visited.includes(item.slug),
     })),
-    { id: "playground", label: "Playground", app: "playground", href: "#/playground" },
-    { id: "architecture", label: "Architecture Projects", app: "architecture", href: "#/architecture" },
-    { id: "about", label: "About", app: "about", href: "#/about" },
+    // A line closes off the work (Selected work and the case studies) from the apps after it.
+    "divider",
+    { id: "playground", label: t("Playground"), app: "playground", href: "#/playground" },
+    { id: "architecture", label: t("Architecture Projects"), app: "architecture", href: "#/architecture" },
+    { id: "about", label: t("About"), app: "about", href: "#/about" },
     { id: "linkedin", label: "LinkedIn", glyph: "linkedin", image: "assets/michaelmli/images/logos/linkedin.svg", href: linkedinHref, external: true },
-    { id: "contact", label: `Email · ${contactEmail}`, glyph: "contact", href: emailHref },
+    { id: "contact", label: `${t("Email")} · ${contactEmail}`, glyph: "contact", href: emailHref },
   ];
 
   return (
@@ -250,7 +253,7 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
           scrollToId("overview");
         }}
       >
-        Skip to case study
+        {t("Skip to case study")}
       </a>
       {!touch && <MenuBar menus={menus} />}
 
@@ -260,7 +263,7 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
           <header className="case-toolbar ios-case-nav">
             <button type="button" className="ios-back" onClick={close}>
               <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" /></svg>
-              Home
+              {t("Home")}
             </button>
             <span className="ios-case-title">
               <b>{title}</b>
@@ -269,26 +272,26 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
             <div className="ios-case-actions">
               {!phone && (
                 <>
-                  <a href={casePath(prev.slug)} aria-label={`Previous project: ${prev.title}`}>{icons.prev}</a>
-                  <a href={casePath(next.slug)} aria-label={`Next project: ${next.title}`}>{icons.next}</a>
-                  <button type="button" onClick={() => setSheet((value) => !value)} aria-label="Chapters" aria-expanded={sheet}>{icons.list}</button>
+                  <a href={casePath(prev.slug)} aria-label={tf("Previous project: {name}", { name: prev.title })}>{icons.prev}</a>
+                  <a href={casePath(next.slug)} aria-label={tf("Next project: {name}", { name: next.title })}>{icons.next}</a>
+                  <button type="button" onClick={() => setSheet((value) => !value)} aria-label={t("Chapters")} aria-expanded={sheet}>{icons.list}</button>
                 </>
               )}
-              <button type="button" onClick={toFinder} aria-label="All work">{icons.folder}</button>
+              <button type="button" onClick={toFinder} aria-label={t("All work")}>{icons.folder}</button>
             </div>
             <span className="ios-case-progress" ref={progressRef} aria-hidden="true"><i /></span>
           </header>
         ) : (
         <header className="case-toolbar">
           <div className="finder-lights case-lights">
-            <button type="button" className="light light--close" onClick={close} aria-label="Close and return to the desktop" title="Back to desktop" />
-            <button type="button" className="light light--min" onClick={close} aria-label="Minimize to the desktop" title="Back to desktop" />
-            <button type="button" className="light light--zoom" onClick={() => setFocus((value) => !value)} aria-label={focus ? "Show sidebar" : "Hide sidebar"} aria-pressed={focus} title={focus ? "Show sidebar" : "Hide sidebar"} />
+            <button type="button" className="light light--close" onClick={close} aria-label={t("Close and return to the desktop")} title={t("Back to desktop")} />
+            <button type="button" className="light light--min" onClick={close} aria-label={t("Minimize to the desktop")} title={t("Back to desktop")} />
+            <button type="button" className="light light--zoom" onClick={() => setFocus((value) => !value)} aria-label={focus ? t("Show sidebar") : t("Hide sidebar")} aria-pressed={focus} title={focus ? t("Show sidebar") : t("Hide sidebar")} />
           </div>
-          <nav className="case-crumbs" aria-label="Breadcrumb">
-            <button type="button" onClick={close}>Desktop</button>
+          <nav className="case-crumbs" aria-label={t("Breadcrumb")}>
+            <button type="button" onClick={close}>{t("Desktop")}</button>
             <span aria-hidden="true">›</span>
-            <button type="button" onClick={toFinder}>Work</button>
+            <button type="button" onClick={toFinder}>{t("Work")}</button>
             <span aria-hidden="true">›</span>
             <b aria-current="page">{title}</b>
           </nav>
@@ -299,11 +302,11 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
             </span>
           </div>
           <div className="case-pager">
-            <a href={casePath(prev.slug)} aria-label={`Previous project: ${prev.title}`} title={prev.title}>
+            <a href={casePath(prev.slug)} aria-label={tf("Previous project: {name}", { name: prev.title })} title={prev.title}>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
             </a>
             <span>{String(index + 1).padStart(2, "0")} / {String(caseStudies.length).padStart(2, "0")}</span>
-            <a href={casePath(next.slug)} aria-label={`Next project: ${next.title}`} title={next.title}>
+            <a href={casePath(next.slug)} aria-label={tf("Next project: {name}", { name: next.title })} title={next.title}>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
             </a>
           </div>
@@ -314,7 +317,7 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
       </div>
       </div>
 
-      <CaseShelf project={project} next={next} visited={visited} onDesktop={close} homeLabel={touch ? "Back to Home" : "Back to desktop"} />
+      <CaseShelf project={project} next={next} visited={visited} onDesktop={close} homeLabel={touch ? t("Back to Home") : t("Back to desktop")} />
 
       {!touch && (
         <div className={`case-dock${dockShown ? " is-shown" : ""}`} onPointerEnter={() => setDockShown(true)}>
@@ -323,22 +326,22 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
       )}
 
       {phone && (
-        <nav className="ios-case-bar" aria-label="Case study">
-          <a href={casePath(prev.slug)} aria-label={`Previous project: ${prev.title}`}>{icons.prev}</a>
-          <button type="button" onClick={() => setSheet(true)} aria-expanded={sheet}>{icons.list}<span>Chapters</span></button>
-          <button type="button" onClick={copyLink} aria-label={copied ? "Link copied" : "Copy link"}>{copied ? icons.check : icons.share}</button>
-          <a href={casePath(next.slug)} aria-label={`Next project: ${next.title}`}>{icons.next}</a>
+        <nav className="ios-case-bar" aria-label={t("Case study")}>
+          <a href={casePath(prev.slug)} aria-label={tf("Previous project: {name}", { name: prev.title })}>{icons.prev}</a>
+          <button type="button" onClick={() => setSheet(true)} aria-expanded={sheet}>{icons.list}<span>{t("Chapters")}</span></button>
+          <button type="button" onClick={copyLink} aria-label={copied ? t("Link copied") : t("Copy link")}>{copied ? icons.check : icons.share}</button>
+          <a href={casePath(next.slug)} aria-label={tf("Next project: {name}", { name: next.title })}>{icons.next}</a>
         </nav>
       )}
 
       {touch && sheet && (
         <div className={`ios-sheet ios-sheet--${device}`}>
           <div className="ios-sheet-scrim" onClick={() => setSheet(false)} aria-hidden="true" />
-          <div className="ios-sheet-panel" role="dialog" aria-label="Chapters">
+          <div className="ios-sheet-panel" role="dialog" aria-label={t("Chapters")}>
             {phone && <span className="ios-sheet-grabber" aria-hidden="true" />}
             <header>
-              <b>Chapters</b>
-              <button type="button" onClick={() => setSheet(false)}>Done</button>
+              <b>{t("Chapters")}</b>
+              <button type="button" onClick={() => setSheet(false)}>{t("Done")}</button>
             </header>
             <ol>
               {chapters.map((chapter, n) => (
@@ -361,19 +364,19 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
 function CaseShelf({ project, next, visited, onDesktop, homeLabel }) {
   const nextDesk = desktopProjects[next.slug];
   return (
-    <section className="case-shelf" aria-label="More work">
+    <section className="case-shelf" aria-label={t("More work")}>
       <a className="shelf-next" href={casePath(next.slug)}>
         <span className="shelf-next-cover"><img src={nextDesk?.preview || next.cover} alt="" loading="lazy" /></span>
         <span className="shelf-next-copy">
-          <small>Up next</small>
+          <small>{t("Up next")}</small>
           <strong>{next.title}</strong>
           <span>{next.headline}</span>
-          <em>Open case study <span aria-hidden="true">→</span></em>
+          <em>{t("Open case study")} <span aria-hidden="true">→</span></em>
         </span>
       </a>
 
       <div className="shelf-side">
-        <div className="shelf-folders" role="list" aria-label="All case studies">
+        <div className="shelf-folders" role="list" aria-label={t("All case studies")}>
           {caseStudies.map((item) => {
             const desk = desktopProjects[item.slug];
             const current = item.slug === project.slug;
@@ -381,16 +384,16 @@ function CaseShelf({ project, next, visited, onDesktop, homeLabel }) {
               <a role="listitem" key={item.slug} href={casePath(item.slug)} className={`shelf-folder${current ? " is-current" : ""}`} aria-current={current ? "page" : undefined}>
                 <span className="shelf-folder-art"><img src={desk?.sheets?.[0] || item.cover} alt="" loading="lazy" /></span>
                 <span className="shelf-folder-name">{desk?.label || item.title}</span>
-                <small>{current ? "Reading now" : visited.includes(item.slug) ? "Opened" : desk?.typeShort}</small>
+                <small>{current ? t("Reading now") : visited.includes(item.slug) ? t("Opened") : desk?.typeShort}</small>
               </a>
             );
           })}
         </div>
 
         <aside className="shelf-note">
-          <p>Have a product problem worth untangling?</p>
+          <p>{t("Have a product problem worth untangling?")}</p>
           <div>
-            <a href={emailHref}>Email Michael</a>
+            <a href={emailHref}>{t("Email Michael")}</a>
             <a href={linkedinHref} target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </aside>

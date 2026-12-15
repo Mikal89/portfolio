@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useFreeDrag } from "../../hooks/useFreeDrag.js";
 import AppIcon from "./AppIcons.jsx";
+import { t, tf } from "../../i18n/index.js";
 
 const FAN_CLASSES = { 3: ["sheet-l", "sheet-r", "sheet-c"], 5: ["sheet-ll", "sheet-l", "sheet-c", "sheet-r", "sheet-rr"] };
 
@@ -17,7 +18,7 @@ export function FolderArt({ item }) {
         </span>
       ))}
       <span className="desk-folder-front">
-        <span>{item.kind === "project" ? "Case study" : `${item.sheets.length} items`}</span>
+        <span>{item.kind === "project" ? t("Case study") : tf("{count} items", { count: item.sheets.length })}</span>
         {item.brand ? (
           // The brand's own logo; brands without one get a tile with their letter instead.
           <span className={`desk-folder-logo desk-folder-logo--${item.brand.tone}${item.brand.logo ? "" : " is-letter"}`} title={item.brand.name}>

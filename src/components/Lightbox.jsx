@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { t } from "../i18n/index.js";
 
 // Dense case-study diagrams (journey maps, affinity walls, flow atlases) are far
 // too wide to read when scaled into a phone column. Instead of shrinking them,
@@ -39,10 +40,10 @@ export default function Lightbox() {
       className="lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={item.alt || "Expanded image"}
+      aria-label={item.alt || t("Expanded image")}
       onClick={close}
     >
-      <button type="button" className="lightbox-close" onClick={close} aria-label="Close image">
+      <button type="button" className="lightbox-close" onClick={close} aria-label={t("Close image")}>
         <span aria-hidden="true">×</span>
       </button>
       <div className={`lightbox-stage${zoomed ? " is-zoomed" : ""}`}>
@@ -58,7 +59,7 @@ export default function Lightbox() {
         />
       </div>
       <p className="lightbox-hint">
-        {zoomed ? "Tap image to fit · Esc to close" : "Tap image to zoom · scroll to explore · Esc to close"}
+        {zoomed ? t("Tap image to fit · Esc to close") : t("Tap image to zoom · scroll to explore · Esc to close")}
       </p>
     </div>
   );

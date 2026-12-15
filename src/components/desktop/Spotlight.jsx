@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import AppIcon from "./AppIcons.jsx";
+import { t } from "../../i18n/index.js";
 
 export function searchDesk(items, query) {
   const q = query.trim().toLowerCase();
@@ -30,14 +31,14 @@ export default function Spotlight({ items, query, onQuery, onClose, onOpen }) {
   };
 
   return (
-    <div className="spotlight" role="dialog" aria-label="Search work">
+    <div className="spotlight" role="dialog" aria-label={t("Search work")}>
       <input
         ref={input}
         value={query}
         onChange={(event) => onQuery(event.target.value)}
         onKeyDown={onKeyDown}
-        placeholder="Search work by skill: AI, design system, medical…"
-        aria-label="Search work by skill or topic"
+        placeholder={t("Search work by skill: AI, design system, medical…")}
+        aria-label={t("Search work by skill or topic")}
         aria-controls="spotlight-results"
         aria-activedescendant={results[selected] ? `spotlight-${results[selected].id}` : undefined}
         autoComplete="off"
@@ -45,8 +46,8 @@ export default function Spotlight({ items, query, onQuery, onClose, onOpen }) {
         aria-expanded={results.length > 0}
       />
       <div className="spotlight-results" id="spotlight-results" role="listbox">
-        {!q && <p className="spotlight-hint">Try: AI · design system · medical · voice</p>}
-        {q && !results.length && <p className="spotlight-hint">No work matches that. Try AI or design system.</p>}
+        {!q && <p className="spotlight-hint">{t("Try: AI · design system · medical · voice")}</p>}
+        {q && !results.length && <p className="spotlight-hint">{t("No work matches that. Try AI or design system.")}</p>}
         {results.map((item, index) => (
           <a
             key={item.id}

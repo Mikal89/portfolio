@@ -3,6 +3,7 @@ import { architectureProjects, architecturePath, archImage } from "../../data/ar
 import { parseRoute } from "../../utils/router.js";
 import AppWindow from "./AppWindow.jsx";
 import { Viewer } from "./PhotosApp.jsx";
+import { t, tf } from "../../i18n/index.js";
 
 const projectFromHash = () => {
   const { page, slug } = parseRoute();
@@ -93,24 +94,24 @@ export default function ArchitectureApp({ project: slug, onProject, ...windowPro
 
   const toolbar = (
     <>
-      <div className="seg arch-seg" role="tablist" aria-label="Projects">
+      <div className="seg arch-seg" role="tablist" aria-label={t("Projects")}>
         {architectureProjects.map((entry) => (
           <button key={entry.slug} type="button" role="tab" aria-selected={entry.slug === project.slug} className={entry.slug === project.slug ? "is-on" : ""} onClick={() => onProject(entry.slug)}>
             {entry.tab}
           </button>
         ))}
       </div>
-      <button className="tool-button arch-tool" type="button" aria-label={`View all ${figures.length} images`} onClick={() => setViewer({ index: 0, playing: false })}>
-        {icons.images}<span>{figures.length} images</span>
+      <button className="tool-button arch-tool" type="button" aria-label={tf("View all {count} images", { count: figures.length })} onClick={() => setViewer({ index: 0, playing: false })}>
+        {icons.images}<span>{tf("{count} images", { count: figures.length })}</span>
       </button>
     </>
   );
 
   return (
-    <AppWindow {...windowProps} id="architecture" title="Architecture Projects" label="Architecture projects" toolbar={toolbar}>
+    <AppWindow {...windowProps} id="architecture" title={t("Architecture Projects")} label={t("Architecture projects")} toolbar={toolbar}>
       <div className="arch">
-        <nav className="arch-sidebar" aria-label="Architecture projects">
-          <p>Projects</p>
+        <nav className="arch-sidebar" aria-label={t("Architecture projects")}>
+          <p>{t("Projects")}</p>
           {architectureProjects.map((entry) => {
             const thumb = archImage(`${entry.folder}/${entry.cover}`);
             const current = entry.slug === project.slug;
@@ -139,7 +140,7 @@ export default function ArchitectureApp({ project: slug, onProject, ...windowPro
 
         <article className="arch-main" ref={main} aria-labelledby={`arch-title-${project.slug}`} key={project.slug}>
           <header className="arch-hero">
-            <button type="button" className="arch-hero-image" onClick={() => setViewer({ index: Math.max(0, figures.findIndex((f) => f.id === cover.id)), playing: false })} aria-label={`Open the ${project.short} images`}>
+            <button type="button" className="arch-hero-image" onClick={() => setViewer({ index: Math.max(0, figures.findIndex((f) => f.id === cover.id)), playing: false })} aria-label={tf("Open the {name} images", { name: project.short })}>
               <img src={cover.lg} srcSet={`${cover.sm} 800w, ${cover.lg} ${cover.w}w`} sizes="(max-width: 900px) 100vw, 900px" width={cover.w} height={cover.h} alt={`${project.title}: ${project.kicker}`} draggable="false" />
             </button>
             <div className="arch-intro">
@@ -174,7 +175,7 @@ export default function ArchitectureApp({ project: slug, onProject, ...windowPro
           <footer className="arch-next">
             <button type="button" onClick={() => onProject(next.slug)}>
               <img src={archImage(`${next.folder}/${next.cover}`).sm} alt="" loading="lazy" draggable="false" />
-              <span><small>Next project</small><b>{next.title}</b><em>{next.kicker}</em></span>
+              <span><small>{t("Next project")}</small><b>{next.title}</b><em>{next.kicker}</em></span>
               {icons.next}
             </button>
           </footer>
@@ -203,7 +204,7 @@ function Block({ block, folder, onOpen }) {
       <div className="arch-figures">
         {items.map((figure) => (
           <figure key={figure.id} className="arch-figure">
-            <button type="button" className={`is-${fit(figure)}`} onClick={() => onOpen(figure.id)} aria-label={`Enlarge: ${figure.caption || block.caption || "image"}`}>
+            <button type="button" className={`is-${fit(figure)}`} onClick={() => onOpen(figure.id)} aria-label={tf("Enlarge: {name}", { name: figure.caption || block.caption || t("image") })}>
               <img
                 src={block.layout === "full" ? figure.lg : figure.sm}
                 srcSet={`${figure.sm} 800w, ${figure.lg} ${figure.w}w`}

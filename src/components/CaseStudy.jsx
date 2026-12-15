@@ -1,44 +1,45 @@
 import { caseStudies } from "../data/siteContent.js";
 import BrandLogo from "./BrandLogo.jsx";
 import MediaFigure from "./MediaFigure.jsx";
+import { original, t, tf } from "../i18n/index.js";
 
 const getSection = (project, id) => project.sections.find((section) => section.id === id);
 
 const tldrContent = {
   nio: {
-    label: "Vehicle-native AI service",
+    label: t("Vehicle-native AI service"),
     points: [
-      ["Problem", "Drivers notice places and small leisure opportunities during commutes, but busy routines make them easy to forget."],
-      ["Product move", "Use NOMI and the vehicle UI as a context-aware memory, reminder, and recommendation layer."],
-      ["Final design", "Three commute flows: explore and schedule a place, receive a reminder, and act on route-aware recommendations."],
-      ["Why it matters", "The concept uses the car's context instead of copying a phone planning experience into the dashboard."]
+      [t("Problem"), t("Drivers notice places and small leisure opportunities during commutes, but busy routines make them easy to forget.")],
+      [t("Product move"), t("Use NOMI and the vehicle UI as a context-aware memory, reminder, and recommendation layer.")],
+      [t("Final design"), t("Three commute flows: explore and schedule a place, receive a reminder, and act on route-aware recommendations.")],
+      [t("Why it matters"), t("The concept uses the car's context instead of copying a phone planning experience into the dashboard.")]
     ]
   },
   noteful: {
-    label: "Music-learning redesign",
+    label: t("Music-learning redesign"),
     points: [
-      ["Problem", "Students lacked guidance, feedback, and clear lesson interactions, lowering retention and confidence."],
-      ["Product move", "Add real-time feedback, comparable post-exercise review, and clearer lesson layout/iconography."],
-      ["Final design", "Motion prototypes show rhythm and sing-back loops from prompt to action to recovery feedback."],
-      ["Why it matters", "Testing showed stronger positive remarks, fewer negative remarks, and higher module success."]
+      [t("Problem"), t("Students lacked guidance, feedback, and clear lesson interactions, lowering retention and confidence.")],
+      [t("Product move"), t("Add real-time feedback, comparable post-exercise review, and clearer lesson layout/iconography.")],
+      [t("Final design"), t("Motion prototypes show rhythm and sing-back loops from prompt to action to recovery feedback.")],
+      [t("Why it matters"), t("Testing showed stronger positive remarks, fewer negative remarks, and higher module success.")]
     ]
   },
   motionmend: {
-    label: "At-home physical therapy loop",
+    label: t("At-home physical therapy loop"),
     points: [
-      ["Problem", "Patients lose guidance, correction, and motivation once physical therapy moves from clinic to home."],
-      ["Product move", "Blend mixed reality, wearables, and adaptive follow-up questions into one recovery loop."],
-      ["Final design", "The concept movie highlights form detection, correction, exercise flow, and routine adaptation."],
-      ["Why it matters", "The design makes the invisible care gap visible and gives patients real-time support between appointments."]
+      [t("Problem"), t("Patients lose guidance, correction, and motivation once physical therapy moves from clinic to home.")],
+      [t("Product move"), t("Blend mixed reality, wearables, and adaptive follow-up questions into one recovery loop.")],
+      [t("Final design"), t("The concept movie highlights form detection, correction, exercise flow, and routine adaptation.")],
+      [t("Why it matters"), t("The design makes the invisible care gap visible and gives patients real-time support between appointments.")]
     ]
   },
   bumble: {
-    label: "Premium matching concept",
+    label: t("Premium matching concept"),
     points: [
-      ["Problem", "Premium value and location precision needed a more meaningful product reason to exist."],
-      ["Product move", "Reframe location as shared place context through SPOTS: explore, match, and invite."],
-      ["Final design", "Three motion flows show discovering a spot, matching through it, and turning the shared context into an invite."],
-      ["Why it matters", "The concept connects dating intent with social context instead of treating location as a raw distance signal."]
+      [t("Problem"), t("Premium value and location precision needed a more meaningful product reason to exist.")],
+      [t("Product move"), t("Reframe location as shared place context through SPOTS: explore, match, and invite.")],
+      [t("Final design"), t("Three motion flows show discovering a spot, matching through it, and turning the shared context into an invite.")],
+      [t("Why it matters"), t("The concept connects dating intent with social context instead of treating location as a raw distance signal.")]
     ]
   }
 };
@@ -56,9 +57,9 @@ function SectionHeading({ section, eyebrow = section.label }) {
 // Chapters for the sidebar, toolbar and View menu. CaseDesk sorts them into page order.
 export function caseChapters(project) {
   return [
-    { id: "tldr", label: "Summary" },
-    { id: "overview", label: "Overview" },
-    { id: "final-design", label: "Final design" },
+    { id: "tldr", label: t("Summary") },
+    { id: "overview", label: t("Overview") },
+    { id: "final-design", label: t("Final design") },
     ...project.sections.map((section) => ({ id: section.id, label: section.label.replace(/^[0-9]+\s*/, "") })),
   ];
 }
@@ -66,10 +67,10 @@ export function caseChapters(project) {
 // A Finder-style sidebar: the chapter you are reading stays highlighted.
 function DetailRail({ project, chapters, active, onChapter }) {
   return (
-    <aside className="case-rail" aria-label={`${project.title} chapters`}>
+    <aside className="case-rail" aria-label={tf("{name} chapters", { name: project.title })}>
       <BrandLogo brand={project.brand} />
-      <p className="case-rail-title">Chapters</p>
-      <nav className="case-nav" aria-label="Project chapters">
+      <p className="case-rail-title">{t("Chapters")}</p>
+      <nav className="case-nav" aria-label={t("Project chapters")}>
         {chapters.map((chapter) => (
           <button
             type="button"
@@ -118,7 +119,7 @@ function InsightCards({ cards, className = "" }) {
 }
 
 function getMediaRoleClasses(item, setClassName, isPriority) {
-  const descriptor = `${setClassName} ${item.title || ""} ${item.text || ""} ${item.alt || ""}`.toLowerCase();
+  const descriptor = `${setClassName} ${original(item.title) || ""} ${original(item.text) || ""} ${original(item.alt) || ""}`.toLowerCase();
   const classes = [];
 
   if (isPriority) classes.push("media-figure--priority");
@@ -253,12 +254,12 @@ function BeforeAfter({ media, groups }) {
           <span className="ba-subject">{group.label}</span>
           <div className="ba-frames">
             <div className="ba-frame">
-              <span className="ba-tag">Before</span>
+              <span className="ba-tag">{t("Before")}</span>
               <MediaFigure item={media[group.before]} hideCaption />
             </div>
             <span className="ba-arrow" aria-hidden="true">→</span>
             <div className="ba-frame">
-              <span className="ba-tag ba-tag--after">After</span>
+              <span className="ba-tag ba-tag--after">{t("After")}</span>
               <MediaFigure item={media[group.after]} hideCaption />
             </div>
           </div>
@@ -284,7 +285,7 @@ function CareLoop({ items, phases }) {
         ))}
       </ol>
       <p className="care-loop-repeat">
-        <span aria-hidden="true">↻</span> Each routine adapts to the last — then the loop begins again.
+        <span aria-hidden="true">↻</span> {t("Each routine adapts to the last — then the loop begins again.")}
       </p>
     </div>
   );
@@ -295,12 +296,12 @@ function ReframePivot({ from, to }) {
   return (
     <div className="reframe-pivot">
       <div className="reframe-side reframe-from">
-        <span className="reframe-tag">The brief</span>
+        <span className="reframe-tag">{t("The brief")}</span>
         <p>{from}</p>
       </div>
       <span className="reframe-arrow" aria-hidden="true">→</span>
       <div className="reframe-side reframe-to">
-        <span className="reframe-tag">The reframe</span>
+        <span className="reframe-tag">{t("The reframe")}</span>
         <p>{to}</p>
       </div>
     </div>
@@ -332,7 +333,7 @@ function GetInfo({ project, onChapter }) {
     <section className="case-info" id="tldr" aria-labelledby="case-info-title">
       <div className="case-info-bar" aria-hidden="true">
         <span className="case-info-dots"><i /><i /><i /></span>
-        <span>{project.title} Info</span>
+        <span>{tf("{name} Info", { name: project.title })}</span>
       </div>
       <div className="case-info-body">
         <div className="case-info-general">
@@ -343,16 +344,16 @@ function GetInfo({ project, onChapter }) {
               <p>{project.type} · {quick.label}</p>
             </div>
           </div>
-          <p className="case-info-heading">General</p>
+          <p className="case-info-heading">{t("General")}</p>
           <dl>
-            <div><dt>Role</dt><dd>{project.role}</dd></div>
-            <div><dt>Team</dt><dd>{project.team}</dd></div>
-            <div><dt>Timeline</dt><dd>{project.timeline}</dd></div>
-            <div><dt>Tools</dt><dd>{project.tools}</dd></div>
+            <div><dt>{t("Role")}</dt><dd>{project.role}</dd></div>
+            <div><dt>{t("Team")}</dt><dd>{project.team}</dd></div>
+            <div><dt>{t("Timeline")}</dt><dd>{project.timeline}</dd></div>
+            <div><dt>{t("Tools")}</dt><dd>{project.tools}</dd></div>
           </dl>
         </div>
         <div className="case-info-summary">
-          <p className="case-info-heading">Summary</p>
+          <p className="case-info-heading">{t("Summary")}</p>
           <div className="case-info-points">
             {quick.points.map(([title, text]) => (
               <article key={title}>
@@ -362,7 +363,7 @@ function GetInfo({ project, onChapter }) {
             ))}
           </div>
           <button type="button" className="case-info-jump" onClick={() => onChapter("final-design")}>
-            Jump to final design <span aria-hidden="true">↓</span>
+            {t("Jump to final design")} <span aria-hidden="true">↓</span>
           </button>
         </div>
       </div>
@@ -382,7 +383,7 @@ function NioStory({ project }) {
   return (
     <>
       <section className="story-intro nio-intro" id="overview">
-        <p className="section-index">Opportunity</p>
+        <p className="section-index">{t("Opportunity")}</p>
         <h2>{project.summary}</h2>
         <p>{project.description}</p>
         <MetricStrip metrics={project.metrics} />
@@ -395,20 +396,20 @@ function NioStory({ project }) {
 
       <section className="story-chapter nio-concept" id={problem.id}>
         <div className="story-heading">
-          <p className="section-index">02 The concept</p>
+          <p className="section-index">{t("02 The concept")}</p>
           <h2>{problem.title}</h2>
           <p>{problem.text}</p>
         </div>
-        <ConceptLoop cards={problem.cards} kickers={["Record", "Recommend", "Remind"]} />
+        <ConceptLoop cards={problem.cards} kickers={[t("Record"), t("Recommend"), t("Remind")]} />
       </section>
 
       <section className="story-chapter nio-final" id="final-design">
         <div className="story-heading">
-          <p className="section-index">03 Final design</p>
+          <p className="section-index">{t("03 Final design")}</p>
           <h2>{project.outcome}</h2>
-          <p>The final concept plays out as a sequence of natural in-car moments: notice a place, save the intent, and return to it when the route and timing make sense.</p>
+          <p>{t("The final concept plays out as a sequence of natural in-car moments: notice a place, save the intent, and return to it when the route and timing make sense.")}</p>
         </div>
-        <FinalSequence items={project.finalMedia} kickers={["Explore", "Remind", "Recommend", "Act"]} setClassName="nio-final-rail" />
+        <FinalSequence items={project.finalMedia} kickers={[t("Explore"), t("Remind"), t("Recommend"), t("Act")]} setClassName="nio-final-rail" />
       </section>
 
       <section className="story-chapter nio-research" id={research.id}>
@@ -425,9 +426,9 @@ function NioStory({ project }) {
       <section className="story-chapter nio-ideation" id={ideation.id}>
         <SectionHeading section={ideation} />
         <MediaSet items={ideation.media.slice(0, 1)} className="journey-hero" />
-        <div className="flow-note"><b>From broad service space to a commute-specific loop</b><span>The journey becomes three connected service flows: explore, remember, and act.</span></div>
-        <FlowTriptych items={ideation.media.slice(1, 4)} labels={["Explore", "Remember", "Act"]} />
-        <p className="strip-label">Prototype iterations before the final flow</p>
+        <div className="flow-note"><b>{t("From broad service space to a commute-specific loop")}</b><span>{t("The journey becomes three connected service flows: explore, remember, and act.")}</span></div>
+        <FlowTriptych items={ideation.media.slice(1, 4)} labels={[t("Explore"), t("Remember"), t("Act")]} />
+        <p className="strip-label">{t("Prototype iterations before the final flow")}</p>
         <MediaSet items={ideation.media.slice(4)} className="nio-iteration-strip" />
       </section>
 
@@ -463,7 +464,7 @@ function NotefulStory({ project }) {
   return (
     <>
       <section className="story-intro noteful-intro" id="overview">
-        <p className="section-index">Learning experience redesign</p>
+        <p className="section-index">{t("Learning experience redesign")}</p>
         <h2>{project.summary}</h2>
         <p>{project.description}</p>
         <MetricStrip metrics={project.metrics} />
@@ -487,9 +488,9 @@ function NotefulStory({ project }) {
 
       <section className="story-chapter lesson-theater" id="final-design">
         <div className="story-heading">
-          <p className="section-index">Final learning loops</p>
+          <p className="section-index">{t("Final learning loops")}</p>
           <h2>{project.outcome}</h2>
-          <p>Instead of presenting static screens, the lesson experience stays in motion so the relationship between prompt, action, feedback, and recovery is visible.</p>
+          <p>{t("Instead of presenting static screens, the lesson experience stays in motion so the relationship between prompt, action, feedback, and recovery is visible.")}</p>
         </div>
         <MediaSet items={project.finalMedia} className="lesson-video-grid" priority />
       </section>
@@ -519,10 +520,10 @@ function NotefulStory({ project }) {
         <BeforeAfter
           media={comparison.media}
           groups={[
-            { label: "Rhythm · Progress", before: 0, after: 1 },
-            { label: "Sing-back · Progress", before: 2, after: 3 },
-            { label: "Rhythm · Feedback", before: 4, after: 5 },
-            { label: "Sing-back · Feedback", before: 6, after: 7 }
+            { label: t("Rhythm · Progress"), before: 0, after: 1 },
+            { label: t("Sing-back · Progress"), before: 2, after: 3 },
+            { label: t("Rhythm · Feedback"), before: 4, after: 5 },
+            { label: t("Sing-back · Feedback"), before: 6, after: 7 }
           ]}
         />
       </section>
@@ -552,7 +553,7 @@ function MotionMendStory({ project }) {
   return (
     <>
       <section className="story-intro motion-intro" id="overview">
-        <p className="section-index">At-home care loop</p>
+        <p className="section-index">{t("At-home care loop")}</p>
         <h2>{project.summary}</h2>
         <p>{project.description}</p>
         <MetricStrip metrics={project.metrics} />
@@ -575,11 +576,11 @@ function MotionMendStory({ project }) {
 
       <section className="story-chapter care-loop" id="final-design">
         <div className="story-heading">
-          <p className="section-index">Product concept movie</p>
+          <p className="section-index">{t("Product concept movie")}</p>
           <h2>{project.outcome}</h2>
-          <p>These four moments explain the full care loop, from showing up to adapting the next routine, in the language of a motion prototype.</p>
+          <p>{t("These four moments explain the full care loop, from showing up to adapting the next routine, in the language of a motion prototype.")}</p>
         </div>
-        <CareLoop items={project.finalMedia} phases={["Show up", "Guide", "Correct", "Adapt"]} />
+        <CareLoop items={project.finalMedia} phases={[t("Show up"), t("Guide"), t("Correct"), t("Adapt")]} />
       </section>
 
       <section className="story-chapter motion-research" id={research.id}>
@@ -595,7 +596,7 @@ function MotionMendStory({ project }) {
       <section className="story-chapter motion-walkthrough" id={walkthrough.id}>
         <SectionHeading section={walkthrough} />
         <MediaSet items={walkthrough.media.slice(0, 1)} className="journey-hero" />
-        <div className="flow-note"><b>Detect form, guide correction, learn from the session</b><span>The interface, wearable, and follow-up questions form one connected therapeutic interaction.</span></div>
+        <div className="flow-note"><b>{t("Detect form, guide correction, learn from the session")}</b><span>{t("The interface, wearable, and follow-up questions form one connected therapeutic interaction.")}</span></div>
         <MediaSet items={walkthrough.media.slice(1)} className="therapy-detail-grid" />
       </section>
 
@@ -620,7 +621,7 @@ function BumbleStory({ project }) {
   return (
     <>
       <section className="story-intro bumble-intro" id="overview">
-        <p className="section-index">Premium-value concept</p>
+        <p className="section-index">{t("Premium-value concept")}</p>
         <h2>{project.summary}</h2>
         <p>{project.description}</p>
         <MetricStrip metrics={project.metrics} />
@@ -630,8 +631,8 @@ function BumbleStory({ project }) {
         <SectionHeading section={background} />
         <InsightCards cards={background.cards} className="market-signal" />
         <ReframePivot
-          from="Sharpen the precision of Bumble's location feature to lift premium subscriptions."
-          to="Reframe location from raw distance into shared meaning — a real reason for the right people to match."
+          from={t("Sharpen the precision of Bumble's location feature to lift premium subscriptions.")}
+          to={t("Reframe location from raw distance into shared meaning — a real reason for the right people to match.")}
         />
       </section>
 
@@ -642,11 +643,11 @@ function BumbleStory({ project }) {
 
       <section className="story-chapter spots-theater" id="final-design">
         <div className="story-heading">
-          <p className="section-index">SPOTS in motion</p>
+          <p className="section-index">{t("SPOTS in motion")}</p>
           <h2>{project.outcome}</h2>
-          <p>The concept is told as a three-part product story: discover a location, find a compatible person through it, then turn shared context into an invite.</p>
+          <p>{t("The concept is told as a three-part product story: discover a location, find a compatible person through it, then turn shared context into an invite.")}</p>
         </div>
-        <SpotsActs items={project.finalMedia} acts={["Discover a spot", "Match through it", "Invite to it"]} />
+        <SpotsActs items={project.finalMedia} acts={[t("Discover a spot"), t("Match through it"), t("Invite to it")]} />
       </section>
 
       <section className="story-chapter bumble-research" id={research.id}>
@@ -664,11 +665,11 @@ function BumbleStory({ project }) {
         <InsightCards cards={ideation.cards} className="idea-criteria" />
         <div className="ideation-phases">
           <div className="ideation-phase">
-            <div className="phase-heading"><span>Phase 01</span><h3>Translate the insight into a mid-fi concept</h3><p>Define how people discover shared places and use them as a new matching signal.</p></div>
+            <div className="phase-heading"><span>{t("Phase 01")}</span><h3>{t("Translate the insight into a mid-fi concept")}</h3><p>{t("Define how people discover shared places and use them as a new matching signal.")}</p></div>
             <MediaSet items={ideation.media.slice(0, 1)} className="ideation-phase-media" />
           </div>
           <div className="ideation-phase">
-            <div className="phase-heading"><span>Phase 02</span><h3>Critique, test, and refine the interaction</h3><p>Address privacy, map legibility, category clarity, and the amount of place detail shown in profiles.</p></div>
+            <div className="phase-heading"><span>{t("Phase 02")}</span><h3>{t("Critique, test, and refine the interaction")}</h3><p>{t("Address privacy, map legibility, category clarity, and the amount of place detail shown in profiles.")}</p></div>
             <MediaSet items={ideation.media.slice(1)} className="ideation-phase-media" />
           </div>
         </div>
@@ -677,19 +678,19 @@ function BumbleStory({ project }) {
       <section className="story-chapter bumble-prototype" id={prototyping.id}>
         <SectionHeading section={prototyping} />
         <MediaSet items={prototyping.media.slice(0, 1)} className="prototype-overview" />
-        <div className="prototype-flow-heading"><h3>Three connected parts of the experience</h3><p>Each set of screens resolves a specific step in the SPOTS journey.</p></div>
+        <div className="prototype-flow-heading"><h3>{t("Three connected parts of the experience")}</h3><p>{t("Each set of screens resolves a specific step in the SPOTS journey.")}</p></div>
         <MediaSet items={prototyping.media.slice(1)} className="prototype-flow-gallery" />
       </section>
 
       <section className="story-chapter bumble-system" id={system.id}>
         <SectionHeading section={system} />
         <div className="system-layer">
-          <div className="system-layer-copy"><span>Core system</span><h3>Reusable SPOTS components</h3><p>The mobile feature is built from repeatable place, map, profile, and invitation patterns—not isolated screens.</p></div>
+          <div className="system-layer-copy"><span>{t("Core system")}</span><h3>{t("Reusable SPOTS components")}</h3><p>{t("The mobile feature is built from repeatable place, map, profile, and invitation patterns—not isolated screens.")}</p></div>
           <MediaSet items={system.media.slice(0, 1)} className="system-components" />
         </div>
         <div className="system-layer system-layer--platforms">
-          <div className="system-layer-copy"><span>Platform adaptation</span><h3>One concept, adapted to context</h3><p>Desktop supports deeper browsing; the watch keeps nearby places and lightweight actions glanceable.</p></div>
-          <h4 className="platform-label">Desktop</h4>
+          <div className="system-layer-copy"><span>{t("Platform adaptation")}</span><h3>{t("One concept, adapted to context")}</h3><p>{t("Desktop supports deeper browsing; the watch keeps nearby places and lightweight actions glanceable.")}</p></div>
+          <h4 className="platform-label">{t("Desktop")}</h4>
           <MediaSet items={system.media.slice(1, 4)} className="desktop-adaptation" />
           <h4 className="platform-label">Apple Watch</h4>
           <MediaSet items={system.media.slice(4)} className="watch-adaptation" />
@@ -742,7 +743,7 @@ export default function CaseStudy({ project, chapters, active, onChapter }) {
             decoding="sync"
           />
         </div>
-        <div className="case-hero-scroll" aria-hidden="true"><span>Continue to case study</span><i /></div>
+        <div className="case-hero-scroll" aria-hidden="true"><span>{t("Continue to case study")}</span><i /></div>
       </section>
 
       <GetInfo project={project} onChapter={onChapter} />

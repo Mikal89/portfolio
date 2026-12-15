@@ -19,6 +19,7 @@ import AboutApp, { aboutTabs, useAboutTab } from "./desktop/AboutApp.jsx";
 import ArchitectureApp, { useArchitectureProject } from "./desktop/ArchitectureApp.jsx";
 import { architectureProjects } from "../data/architecture.js";
 import IntroCollage from "./desktop/IntroCollage.jsx";
+import { t } from "../i18n/index.js";
 
 const LAYOUT_KEY = "desk-layout-v3";
 const WALLPAPER_KEY = "desk-wallpaper";
@@ -178,7 +179,7 @@ export default function Home({ app = null, behind = false }) {
     setGhost(null);
     setLayout(next);
     saveLayout(next);
-    if (overTrash) notify("Nice try", "That one stays on the desk. Everything here made the cut.");
+    if (overTrash) notify(t("Nice try"), t("That one stays on the desk. Everything here made the cut."));
   }, [notify, saveLayout]);
 
   const arrange = (only) => {
@@ -351,73 +352,75 @@ export default function Home({ app = null, behind = false }) {
   const wallpaperItems = wallpapers.map((w) => ({ label: w.name, checked: w.id === wallpaper, onSelect: () => chooseWallpaper(w.id) }));
   const menus = [
     { id: "mark", mark: true, items: [
-      { label: "About Michael Li", href: "#/about" },
-      { label: "Email Michael", href: emailHref },
+      { label: t("About Michael Li"), href: "#/about" },
+      { label: t("Email Michael"), href: emailHref },
       { label: "LinkedIn", href: linkedinHref, external: true },
       "separator",
-      { label: "Reset desktop", onSelect: resetDesktop },
+      { label: t("Reset desktop"), onSelect: resetDesktop },
     ] },
-    focus === "playground" ? { id: "app", label: "Photos", bold: true, items: [
-      { label: "About Playground", onSelect: () => notify("Playground", "Architecture, photography, and visual studies. Switch views in the toolbar, and drag prints around on the light table.") },
-      { label: "Start slideshow", onSelect: () => setSlideshowToken((value) => value + 1) },
+    focus === "playground" ? { id: "app", label: t("Photos"), bold: true, items: [
+      { label: t("About Playground"), onSelect: () => notify(t("Playground"), t("Architecture, photography, and visual studies. Switch views in the toolbar, and drag prints around on the light table.")) },
+      { label: t("Start slideshow"), onSelect: () => setSlideshowToken((value) => value + 1) },
       "separator",
-      { label: "Close window", shortcut: "esc", onSelect: () => closeApp("playground") },
-    ] } : focus === "architecture" ? { id: "app", label: "Architecture Projects", bold: true, items: [
+      { label: t("Close window"), shortcut: "esc", onSelect: () => closeApp("playground") },
+    ] } : focus === "architecture" ? { id: "app", label: t("Architecture Projects"), bold: true, items: [
       ...architectureProjects.map((entry) => ({ label: entry.title, checked: archProject === entry.slug, onSelect: () => setArchProject(entry.slug) })),
       "separator",
-      { label: "Close window", shortcut: "esc", onSelect: () => closeApp("architecture") },
-    ] } : focus === "about" ? { id: "app", label: "About Michael", bold: true, items: [
+      { label: t("Close window"), shortcut: "esc", onSelect: () => closeApp("architecture") },
+    ] } : focus === "about" ? { id: "app", label: t("About Michael"), bold: true, items: [
       ...aboutTabs.map((entry) => ({ label: entry.label, checked: aboutTab === entry.id, onSelect: () => setAboutTab(entry.id) })),
       "separator",
-      { label: "Close window", shortcut: "esc", onSelect: () => closeApp("about") },
-    ] } : focus === "finder" ? { id: "app", label: "Finder", bold: true, items: [
-      { label: "About this desktop", onSelect: () => notify("Michael’s desktop", "Hover a folder to peek inside, click to open it. Drag anything anywhere, and right-click the desktop for more.") },
+      { label: t("Close window"), shortcut: "esc", onSelect: () => closeApp("about") },
+    ] } : focus === "finder" ? { id: "app", label: t("Finder"), bold: true, items: [
+      { label: t("About this desktop"), onSelect: () => notify(t("Michael’s desktop"), t("Hover a folder to peek inside, click to open it. Drag anything anywhere, and right-click the desktop for more.")) },
       "separator",
-      { label: "Close window", onSelect: () => { setFinder(false); setFocus(null); } },
+      { label: t("Close window"), onSelect: () => { setFinder(false); setFocus(null); } },
     ] } : { id: "app", label: "Michael Li", bold: true, items: [
-      { label: "About this desktop", onSelect: () => notify("Michael’s desktop", "Hover a folder to peek inside, click to open it. Drag anything anywhere, and right-click the desktop for more.") },
-      { label: "Show work in Finder", onSelect: openFinder },
+      { label: t("About this desktop"), onSelect: () => notify(t("Michael’s desktop"), t("Hover a folder to peek inside, click to open it. Drag anything anywhere, and right-click the desktop for more.")) },
+      { label: t("Show work in Finder"), onSelect: openFinder },
       "separator",
-      { label: "Contact…", href: emailHref },
+      { label: t("Contact…"), href: emailHref },
     ] },
-    { id: "work", label: "Work", items: [
+    { id: "work", label: t("Work"), items: [
       ...projects.map((p) => ({ label: p.title, href: p.href, onSelect: () => open(p) })),
       "separator",
-      { label: "Show all in Finder", onSelect: openFinder },
+      { label: t("Show all in Finder"), onSelect: openFinder },
     ] },
-    { id: "view", label: "View", items: [
+    { id: "view", label: t("View"), items: [
       ...(focus === "playground" ? [...photoViews.map((entry) => ({ label: entry.label, checked: photosView === entry.id, onSelect: () => setPhotosView(entry.id) })), "separator"] : []),
-      { label: "Clean up icons", onSelect: () => arrange("icons") },
-      { label: "Tidy widgets", onSelect: () => arrange("widgets") },
-      { label: "Show as list", onSelect: openFinder },
+      { label: t("Clean up icons"), onSelect: () => arrange("icons") },
+      { label: t("Tidy widgets"), onSelect: () => arrange("widgets") },
+      { label: t("Show as list"), onSelect: openFinder },
       "separator",
       ...wallpaperItems,
     ] },
-    { id: "go", label: "Go", items: [
-      { label: "Playground", href: "#/playground" },
-      { label: "Architecture Projects", href: "#/architecture" },
-      { label: "About", href: "#/about" },
+    { id: "go", label: t("Go"), items: [
+      { label: t("Playground"), href: "#/playground" },
+      { label: t("Architecture Projects"), href: "#/architecture" },
+      { label: t("About"), href: "#/about" },
       "separator",
-      { label: "Email", href: emailHref },
+      { label: t("Email"), href: emailHref },
       { label: "LinkedIn", href: linkedinHref, external: true },
     ] },
-    { id: "help", label: "Help", items: [
-      { label: "Search work", shortcut: "⌘K", onSelect: toggleSearch },
-      { label: "How this desktop works", onSelect: () => notify("Tips", "Hover to peek · click to open · drag anything · right-click the desktop · ⌘K to search.") },
+    { id: "help", label: t("Help"), items: [
+      { label: t("Search work"), shortcut: "⌘K", onSelect: toggleSearch },
+      { label: t("How this desktop works"), onSelect: () => notify(t("Tips"), t("Hover to peek · click to open · drag anything · right-click the desktop · ⌘K to search.")) },
     ] },
   ];
 
   const dockItems = [
-    { id: "work", label: "Selected work", glyph: "work", onSelect: openFinder, running: !!finder },
+    { id: "work", label: t("Selected work"), glyph: "work", onSelect: openFinder, running: !!finder },
     ...projects.map((p) => ({ id: p.id, kind: "project", label: p.title, image: p.brand?.logo || p.preview, href: p.href, onSelect: (el) => open(p, el), running: visited.includes(p.id) })),
-    { id: "playground", label: "Playground", app: "playground", href: "#/playground", onSelect: (el) => launchApp("playground", el), running: openApps.includes("playground") },
-    { id: "architecture", label: "Architecture Projects", app: "architecture", href: "#/architecture", onSelect: (el) => launchApp("architecture", el), running: openApps.includes("architecture") },
-    { id: "about", label: "About", app: "about", href: "#/about", onSelect: (el) => launchApp("about", el), running: openApps.includes("about") },
-    { id: "linkedin", label: "LinkedIn", glyph: "linkedin", image: "assets/michaelmli/images/logos/linkedin.svg", href: linkedinHref, external: true },
-    { id: "contact", label: `Email · ${contactEmail}`, glyph: "contact", href: emailHref },
-    { id: "search", label: "Search (⌘K)", glyph: "search", onSelect: toggleSearch },
+    // A line closes off the work (Selected work and the case studies) from the apps after it.
     "divider",
-    { id: "trash", label: "Trash", glyph: "trash", onSelect: () => notify("Trash is empty", "Every idea on this desk made it into a case study.") },
+    { id: "playground", label: t("Playground"), app: "playground", href: "#/playground", onSelect: (el) => launchApp("playground", el), running: openApps.includes("playground") },
+    { id: "architecture", label: t("Architecture Projects"), app: "architecture", href: "#/architecture", onSelect: (el) => launchApp("architecture", el), running: openApps.includes("architecture") },
+    { id: "about", label: t("About"), app: "about", href: "#/about", onSelect: (el) => launchApp("about", el), running: openApps.includes("about") },
+    { id: "linkedin", label: "LinkedIn", glyph: "linkedin", image: "assets/michaelmli/images/logos/linkedin.svg", href: linkedinHref, external: true },
+    { id: "contact", label: `${t("Email")} · ${contactEmail}`, glyph: "contact", href: emailHref },
+    { id: "search", label: t("Search (⌘K)"), glyph: "search", onSelect: toggleSearch },
+    "divider",
+    { id: "trash", label: t("Trash"), glyph: "trash", onSelect: () => notify(t("Trash is empty"), t("Every idea on this desk made it into a case study.")) },
   ];
 
   const highlightFor = (id) => (hits ? (hits.has(id) ? "hit" : "dim") : null);
@@ -437,7 +440,7 @@ export default function Home({ app = null, behind = false }) {
         onPointerCancel={onDeskPointerUp}
         onContextMenu={onContextMenu}
       >
-        <h1 className="sr-only" id="home-title">Michael Li, product designer and AI product manager. Selected work.</h1>
+        <h1 className="sr-only" id="home-title">{t("Michael Li, product designer and AI product manager. Selected work.")}</h1>
 
         {layout && (
           <>
@@ -451,7 +454,7 @@ export default function Home({ app = null, behind = false }) {
               })}
             </div>
 
-            <div className="desk-icons" role="list" aria-label="Selected work and pages">
+            <div className="desk-icons" role="list" aria-label={t("Selected work and pages")}>
               {icons.map((item) => (
                 <DesktopIcon
                   key={item.id}
@@ -542,13 +545,13 @@ export default function Home({ app = null, behind = false }) {
           y={menu.y}
           onClose={() => setMenu(null)}
           items={[
-            { label: "Clean up icons", onSelect: () => arrange("icons") },
-            { label: "Tidy widgets", onSelect: () => arrange("widgets") },
-            { label: "Show work in Finder", onSelect: openFinder },
+            { label: t("Clean up icons"), onSelect: () => arrange("icons") },
+            { label: t("Tidy widgets"), onSelect: () => arrange("widgets") },
+            { label: t("Show work in Finder"), onSelect: openFinder },
             "separator",
             ...wallpaperItems,
             "separator",
-            { label: "Reset desktop", onSelect: resetDesktop },
+            { label: t("Reset desktop"), onSelect: resetDesktop },
           ]}
         />
       )}

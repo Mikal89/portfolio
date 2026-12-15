@@ -5,6 +5,7 @@ import { contactEmail, emailHref, linkedinHref } from "../../data/navigation.js"
 import { aboutPath, casePath, parseRoute } from "../../utils/router.js";
 import CopyEmail from "../shared/CopyEmail.jsx";
 import AppWindow from "./AppWindow.jsx";
+import { isZh, t, tf } from "../../i18n/index.js";
 
 // Official logos, from each organisation's own site (see public/assets/michaelmli/images/logos).
 const logoSrc = (file) => `assets/michaelmli/images/logos/${file}`;
@@ -17,10 +18,10 @@ function RoleMark({ id, mark, logo }) {
 }
 
 export const aboutTabs = [
-  { id: "overview", label: "Overview" },
-  { id: "experience", label: "Experience" },
-  { id: "principles", label: "How I work" },
-  { id: "contact", label: "Contact" },
+  { id: "overview", label: t("Overview") },
+  { id: "experience", label: t("Experience") },
+  { id: "principles", label: t("How I work") },
+  { id: "contact", label: t("Contact") },
 ];
 
 const tabFromHash = () => {
@@ -45,14 +46,14 @@ export function useAboutTab() {
 }
 
 const specs = [
-  ["Now", "AI Product Manager, Noark Electric"],
-  ["Before", "UI/UX intern, NIO · in-vehicle AI"],
-  ["Training", "CMU · HCI, information systems, architecture"],
-  ["Based in", "Dallas, TX"],
+  [t("Now"), t("AI Product Manager, Noark Electric")],
+  [isZh ? "此前" : "Before", t("UI/UX intern, NIO · in-vehicle AI")],
+  [t("Training"), t("CMU · HCI, information systems, architecture")],
+  [t("Based in"), t("Dallas, TX")],
 ];
 
 // Where each step of the path can be seen in the work.
-const caseLabels = { nio: "NIO Agent case study", noteful: "Noteful case study" };
+const caseLabels = { nio: t("NIO Agent case study"), noteful: t("Noteful case study") };
 
 // "**Led** research with **4** educators" → text with <b> runs.
 function Emphasis({ text }) {
@@ -76,7 +77,7 @@ const vcardHref = `data:text/vcard;charset=utf-8,${encodeURIComponent(vcard)}`;
 // About, presented as an "About This Mac"-style window.
 export default function AboutApp({ tab, onTab, ...windowProps }) {
   const toolbar = (
-    <div className="seg" role="tablist" aria-label="About sections">
+    <div className="seg" role="tablist" aria-label={t("About sections")}>
       {aboutTabs.map((entry) => (
         <button
           key={entry.id}
@@ -95,7 +96,7 @@ export default function AboutApp({ tab, onTab, ...windowProps }) {
   );
 
   return (
-    <AppWindow {...windowProps} id="about" label="About Michael" toolbar={toolbar}>
+    <AppWindow {...windowProps} id="about" label={t("About Michael")} toolbar={toolbar}>
       <div className="about-app" id="about-panel" role="tabpanel" aria-labelledby={`about-tab-${tab}`}>
         {tab === "overview" && (
           <div className="about-overview">
@@ -104,16 +105,16 @@ export default function AboutApp({ tab, onTab, ...windowProps }) {
             </figure>
             <div>
               <h2>Michael Li</h2>
-              <p className="about-mac-version">Product designer · AI product manager</p>
+              <p className="about-mac-version">{t("Product designer · AI product manager")}</p>
               <dl className="about-specs">
                 {specs.map(([term, value]) => (
                   <div key={term}><dt>{term}</dt><dd>{value}</dd></div>
                 ))}
               </dl>
               <div className="about-actions">
-                <a className="mac-button mac-button--primary" href={emailHref}>Email</a>
+                <a className="mac-button mac-button--primary" href={emailHref}>{t("Email")}</a>
                 <a className="mac-button" href={linkedinHref} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-                <button className="mac-button" type="button" onClick={() => onTab("experience")}>More info…</button>
+                <button className="mac-button" type="button" onClick={() => onTab("experience")}>{t("More info…")}</button>
               </div>
             </div>
           </div>
@@ -147,7 +148,7 @@ export default function AboutApp({ tab, onTab, ...windowProps }) {
             </ol>
 
             <section className="about-resume-block" aria-labelledby="about-education">
-              <h3 id="about-education">Education</h3>
+              <h3 id="about-education">{t("Education")}</h3>
               <div className="about-edu">
                 <RoleMark id="cmu" mark="CMU" logo="cmu.png" />
                 <div>
@@ -159,7 +160,7 @@ export default function AboutApp({ tab, onTab, ...windowProps }) {
             </section>
 
             <section className="about-resume-block" aria-labelledby="about-skills">
-              <h3 id="about-skills">Skills</h3>
+              <h3 id="about-skills">{t("Skills")}</h3>
               <dl className="about-skills">
                 {about.skills.map(([group, list]) => (
                   <div key={group}><dt>{group}</dt><dd>{list}</dd></div>
@@ -185,21 +186,21 @@ export default function AboutApp({ tab, onTab, ...windowProps }) {
           <div className="about-contact">
             <img className="about-contact-avatar" src={assetSources.personal.portrait} alt="" />
             <h2>Michael Li</h2>
-            <p className="about-mac-version">Product designer · AI product manager</p>
+            <p className="about-mac-version">{t("Product designer · AI product manager")}</p>
             <dl className="about-specs about-specs--card">
-              <div><dt>email</dt><dd><a href={emailHref}>{contactEmail}</a></dd></div>
+              <div><dt>{t("email")}</dt><dd><a href={emailHref}>{contactEmail}</a></dd></div>
               <div><dt>LinkedIn</dt><dd><a href={linkedinHref} target="_blank" rel="noreferrer">in/michael-m-li ↗</a></dd></div>
-              <div><dt>based in</dt><dd>Dallas, TX</dd></div>
+              <div><dt>{t("based in")}</dt><dd>{t("Dallas, TX")}</dd></div>
             </dl>
             <div className="about-actions">
-              <a className="mac-button mac-button--primary" href={emailHref}>Email Michael</a>
+              <a className="mac-button mac-button--primary" href={emailHref}>{t("Email Michael")}</a>
               <CopyEmail className="mac-button" />
-              <a className="mac-button" href={vcardHref} download="Michael-Li.vcf">Add to Contacts</a>
+              <a className="mac-button" href={vcardHref} download="Michael-Li.vcf">{t("Add to Contacts")}</a>
             </div>
           </div>
         )}
 
-        <p className="about-legal">™ and © {new Date().getFullYear()} Michael Li. All rights reserved.</p>
+        <p className="about-legal">{tf("™ and © {year} Michael Li. All rights reserved.", { year: new Date().getFullYear() })}</p>
       </div>
     </AppWindow>
   );

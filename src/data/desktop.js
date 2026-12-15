@@ -1,9 +1,10 @@
+import { localize } from "../i18n/index.js";
 // Homepage desktop: which images sit in each folder and where each icon starts.
 // Paths are relative (no leading slash) on purpose; see the note in assets.js.
 const img = (file) => `assets/michaelmli/images/${file}`;
 
 // Default positions come from defaultLayout() at the bottom of this file.
-export const desktopProjects = {
+const desktopProjectsEn = {
   nio: {
     label: "NIO Agent",
     typeShort: "Internship · 7 weeks",
@@ -46,7 +47,7 @@ export const desktopProjects = {
   },
 };
 
-export const desktopExtras = [
+const desktopExtrasEn = [
   {
     id: "playground",
     kind: "app",
@@ -84,7 +85,7 @@ export const desktopExtras = [
 ];
 
 // Desktop wallpapers. tone picks light or dark labels, widgets, and menu bar.
-export const wallpapers = [
+const wallpapersEn = [
   { id: "studio", name: "Studio", tone: "light" },
   { id: "ember", name: "Ember", tone: "dark" },
   { id: "graphite", name: "Graphite", tone: "dark" },
@@ -102,7 +103,7 @@ export const widgets = [
   { id: "calendar", size: "small", slot: [0, 3] },
 ];
 
-export const nowItems = [
+const nowItemsEn = [
   { label: "AI Product Manager", detail: "Noark Electric" },
   { label: "UI/UX intern", detail: "NIO · in-vehicle AI" },
   { label: "CMU", detail: "HCI, information systems, architecture" },
@@ -288,3 +289,9 @@ export const projectAccents = {
   motionmend: "#b74f49",
   bumble: "#f2c230",
 };
+
+// Shown in the visitor's language (src/i18n).
+export const desktopProjects = localize(desktopProjectsEn);
+export const desktopExtras = localize(desktopExtrasEn);
+export const wallpapers = localize(wallpapersEn);
+export const nowItems = localize(nowItemsEn);

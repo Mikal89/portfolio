@@ -1,5 +1,6 @@
 import { forwardRef, useRef } from "react";
 import AppIcon from "./AppIcons.jsx";
+import { t } from "../../i18n/index.js";
 
 const BASE = 52;
 const MAX_SCALE = 1.55;
@@ -29,7 +30,7 @@ const Dock = forwardRef(function Dock({ items }, trashRef) {
   const reset = () => tiles.current.forEach((el) => el.style.setProperty("--dock-size", `${BASE}px`));
 
   return (
-    <nav className="dock" aria-label="Dock" onPointerMove={magnify} onPointerLeave={reset}>
+    <nav className="dock" aria-label={t("Dock")} onPointerMove={magnify} onPointerLeave={reset}>
       {items.map((item, index) => {
         if (item === "divider") return <span className="dock-divider" key={`divider-${index}`} aria-hidden="true" />;
         const Tag = item.href ? "a" : "button";

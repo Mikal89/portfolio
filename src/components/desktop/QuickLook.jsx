@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { t } from "../../i18n/index.js";
 
 // Floating preview beside a hovered (or keyboard-focused) project folder.
 export default function QuickLook({ peek }) {
@@ -32,7 +33,7 @@ export default function QuickLook({ peek }) {
         </div>
         <div className="quick-look-foot">
           <span>Role · {item.role}</span>
-          <span>Click to open</span>
+          <span>{t("Click to open")}</span>
         </div>
       </div>
     </aside>

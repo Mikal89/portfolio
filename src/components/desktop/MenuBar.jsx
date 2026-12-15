@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { lang, languages, locale, setLanguage, t } from "../../i18n/index.js";
 
 function useClock() {
   const [now, setNow] = useState(() => new Date());
@@ -27,12 +28,12 @@ export default function MenuBar({ menus, onSearch }) {
     };
   }, [open]);
 
-  const date = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" }).format(now);
-  const time = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(now);
+  const date = new Intl.DateTimeFormat(locale, { weekday: "short", month: "short", day: "numeric" }).format(now);
+  const time = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(now);
 
   return (
     <header className="menubar" ref={bar}>
-      <nav className="menubar-menus" aria-label="Desktop menu">
+      <nav className="menubar-menus" aria-label={t("Desktop menu")}>
         {menus.map((menu) => (
           <div className="menubar-menu" key={menu.id}>
             <button
@@ -40,7 +41,7 @@ export default function MenuBar({ menus, onSearch }) {
               className={`${menu.bold ? "is-bold" : ""}${menu.mark ? " is-mark" : ""}${open === menu.id ? " is-open" : ""}`}
               aria-haspopup="menu"
               aria-expanded={open === menu.id}
-              aria-label={menu.mark ? "Michael Li menu" : undefined}
+              aria-label={menu.mark ? t("Michael Li menu") : undefined}
               onClick={() => setOpen((current) => (current === menu.id ? null : menu.id))}
               onPointerEnter={() => open && setOpen(menu.id)}
             >
@@ -73,8 +74,32 @@ export default function MenuBar({ menus, onSearch }) {
         ))}
       </nav>
       <div className="menubar-status">
+        {/* Language, like the macOS input menu: the current language's short name, with the choices below. */}
+        <div className="menubar-menu menubar-lang">
+          <button
+            type="button"
+            className={`menubar-lang-button${open === "lang" ? " is-open" : ""}`}
+            aria-haspopup="menu"
+            aria-expanded={open === "lang"}
+            aria-label={`${t("Language")}: ${languages.find((entry) => entry.id === lang).label}`}
+            onClick={() => setOpen((current) => (current === "lang" ? null : "lang"))}
+          >
+            <span aria-hidden="true">{languages.find((entry) => entry.id === lang).short}</span>
+          </button>
+          {open === "lang" && (
+            <div className="menubar-dropdown menubar-dropdown--end" role="menu">
+              {languages.map((entry) => (
+                <button key={entry.id} type="button" role="menuitemradio" aria-checked={entry.id === lang} lang={entry.id === "zh" ? "zh-CN" : "en"}
+                  onClick={() => { setOpen(null); setLanguage(entry.id); }}>
+                  <span className="menu-check" aria-hidden="true">{entry.id === lang ? "✓" : ""}</span>
+                  <span className="menu-label">{entry.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         {onSearch && (
-          <button type="button" className="menubar-icon" onClick={onSearch} aria-label="Search work (⌘K)">
+          <button type="button" className="menubar-icon" onClick={onSearch} aria-label={t("Search work (⌘K)")}>
             <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" /><path d="M10.3 10.3 14 14" /></svg>
           </button>
         )}

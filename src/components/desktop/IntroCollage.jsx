@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { useFreeDrag } from "../../hooks/useFreeDrag.js";
 import { widgets } from "../../data/desktop.js";
 import { aboutPath, casePath } from "../../utils/router.js";
+import { t } from "../../i18n/index.js";
 
 // The intro collage in the middle of the desktop: a notebook page that says hello, with
 // stickers of where Michael works and studied, and the how-to sticky note. Every piece can be dragged, and clicking one
@@ -12,14 +13,14 @@ const STORE_KEY = "desk-collage-v1";
 // x, y: offset of the piece's centre from the collage centre (px, at full size).
 // w, h: the piece's own size, used to turn centres into the desk's left/top fractions. r: tilt.
 export const collagePieces = [
-  { id: "page", r: -1.5, kind: "page", x: 0, y: -6, w: 330, h: 232, href: aboutPath(), label: "About Michael" },
-  { id: "note-how", r: 3, kind: "note", tone: "green", x: 150, y: 212, w: 168, h: 112, label: "How this desktop works", egg: true,
-    text: <>Hover a folder to peek. Click to open. Drag anything.</> },
+  { id: "page", r: -1.5, kind: "page", x: 0, y: -6, w: 330, h: 232, href: aboutPath(), label: t("About Michael") },
+  { id: "note-how", r: 3, kind: "note", tone: "green", x: 150, y: 212, w: 168, h: 112, label: t("How this desktop works"), egg: true,
+    text: <>{t("Hover a folder to peek. Click to open. Drag anything.")}</> },
   { id: "sticker-noark", r: -7, kind: "sticker", shape: "noark", x: -150, y: -128, w: 128, h: 46, href: aboutPath("experience"), label: "Noark Electric",
     img: `${LOGOS}noark.svg` },
-  { id: "sticker-chint", r: 8, kind: "sticker", shape: "chint", x: 166, y: -118, w: 92, h: 70, href: aboutPath("experience"), label: "CHINT Group",
+  { id: "sticker-chint", r: 8, kind: "sticker", shape: "chint", x: 166, y: -118, w: 92, h: 70, href: aboutPath("experience"), label: t("CHINT Group"),
     img: `${LOGOS}chint.png` },
-  { id: "sticker-cmu", r: -10, kind: "sticker", shape: "cmu", x: -170, y: 104, w: 72, h: 72, href: aboutPath("experience"), label: "Carnegie Mellon University",
+  { id: "sticker-cmu", r: -10, kind: "sticker", shape: "cmu", x: -170, y: 104, w: 72, h: 72, href: aboutPath("experience"), label: t("Carnegie Mellon University"),
     img: `${LOGOS}cmu.png` },
 ];
 
@@ -169,7 +170,7 @@ function CollagePiece({ piece, anchor, offset, z, deskRef, onLift, onOffset, onE
     <>
       {piece.egg && (
         <p className="desk-easter-egg collage-egg" aria-hidden="true" style={{ left: `${home[0] * 100}%`, top: `${home[1] * 100}%`, width: piece.w }}>
-          Yes, this is intentionally misaligned.
+          {t("Yes, this is intentionally misaligned.")}
         </p>
       )}
       <Tag
@@ -196,9 +197,9 @@ function pieceContent(piece) {
       <>
         <i className="collage-tape collage-tape--l" aria-hidden="true" />
         <i className="collage-tape collage-tape--r" aria-hidden="true" />
-        <span className="collage-hello">hi, I’m Michael.</span>
-        <span className="collage-intro">I’m a product manager and designer building internal AI tools at CHINT Group. Before that: NIO, Noteful, and HCI research at Carnegie Mellon.</span>
-        <span className="collage-sign">Dallas, TX · product design &amp; AI PM</span>
+        <span className="collage-hello">{t("hi, I’m Michael.")}</span>
+        <span className="collage-intro">{t("I’m a product manager and designer building internal AI tools at CHINT Group. Before that: NIO, Noteful, and HCI research at Carnegie Mellon.")}</span>
+        <span className="collage-sign">{t("Dallas, TX · product design & AI PM")}</span>
       </>
     );
   }

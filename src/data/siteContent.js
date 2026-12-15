@@ -1,6 +1,7 @@
 import { assetSources } from "./assets.js";
+import { localize } from "../i18n/index.js";
 
-export const home = {
+const homeEn = {
   eyebrow: "AI PM at Noark Electric",
   title: ["Michael", "Li"],
   chips: ["Noark Electric", "NIO", "CMU"],
@@ -12,7 +13,7 @@ export const home = {
   ]
 };
 
-export const caseStudies = [
+const caseStudiesEn = [
   {
     slug: "nio",
     sourceUrl: "https://www.michaelmli.com/project/nio-internship-project",
@@ -938,7 +939,7 @@ export const caseStudies = [
   }
 ];
 
-export const about = {
+const aboutEn = {
   title: "Designer, builder, systems thinker, human.",
   lead:
     "Michael is a product designer and AI product manager with a business lens, technical coding skills, and a visual background shaped by HCI, information systems, architecture, photography, and product work.",
@@ -1063,7 +1064,7 @@ export const about = {
   ]
 };
 
-export const playground = {
+const playgroundEn = {
   title: "Creative Playground",
   lead:
     "A supporting space for architecture, photography, sketches, prototypes, and visual studies. Each item connects back to composition, systems thinking, material exploration, spatial reasoning, or storytelling.",
@@ -1094,3 +1095,9 @@ export const playground = {
     }
   ]
 };
+
+// Shown in the visitor's language (src/i18n).
+export const home = localize(homeEn);
+export const caseStudies = localize(caseStudiesEn);
+export const about = localize(aboutEn);
+export const playground = localize(playgroundEn);

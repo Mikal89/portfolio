@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useFreeDrag } from "../../hooks/useFreeDrag.js";
+import { t } from "../../i18n/index.js";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -79,7 +80,7 @@ export default function AppWindow({ id, title, label, toolbar, position = [0, 0]
           <div className="ios-nav-bar">
             <button type="button" className="ios-back" onClick={close}>
               <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" /></svg>
-              Home
+              {t("Home")}
             </button>
             <span className="ios-nav-title">{name}</span>
             {device === "tablet" && toolbar ? <div className="ios-toolbar">{toolbar}</div> : <span />}
@@ -109,9 +110,9 @@ export default function AppWindow({ id, title, label, toolbar, position = [0, 0]
     >
       <header className="appwin-titlebar" onDoubleClick={(event) => !event.target.closest("[data-no-drag]") && setZoomed((value) => !value)}>
         <div className="finder-lights" data-no-drag>
-          <button className="light light--close" type="button" aria-label="Close window" onClick={close} />
-          <button className="light light--min" type="button" aria-label="Minimize window" onClick={close} />
-          <button className="light light--zoom" type="button" aria-label={zoomed ? "Restore window size" : "Zoom window"} onClick={() => setZoomed((value) => !value)} />
+          <button className="light light--close" type="button" aria-label={t("Close window")} onClick={close} />
+          <button className="light light--min" type="button" aria-label={t("Minimize window")} onClick={close} />
+          <button className="light light--zoom" type="button" aria-label={zoomed ? t("Restore window size") : t("Zoom window")} onClick={() => setZoomed((value) => !value)} />
         </div>
         {title && <span className="appwin-title">{title}</span>}
         {toolbar && <div className="appwin-toolbar" data-no-drag>{toolbar}</div>}

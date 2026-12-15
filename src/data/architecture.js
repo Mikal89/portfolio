@@ -1,4 +1,5 @@
 import { architectureMedia } from "./architectureMedia.js";
+import { localize } from "../i18n/index.js";
 
 // Architecture studio work from CMU, rebuilt from Michael's portfolio PDFs (see
 // public/assets/michaelmli/images/architecture). Each project leads with the design, then the
@@ -11,7 +12,7 @@ export function archImage(id) {
   return { id, sm: `${BASE}${id}-sm.jpg`, lg: `${BASE}${id}-lg.jpg`, w, h };
 }
 
-export const architectureProjects = [
+const architectureProjectsEn = [
   {
     slug: "koshi-tappu",
     folder: "koshi",
@@ -357,3 +358,6 @@ export const architectureProjects = [
 ];
 
 export const architecturePath = (slug) => (slug ? `#/architecture/${slug}` : "#/architecture");
+
+// Shown in the visitor's language (src/i18n).
+export const architectureProjects = localize(architectureProjectsEn);

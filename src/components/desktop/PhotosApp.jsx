@@ -2,16 +2,18 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { playground } from "../../data/siteContent.js";
 import { useFreeDrag } from "../../hooks/useFreeDrag.js";
 import AppWindow from "./AppWindow.jsx";
+import { t, tf } from "../../i18n/index.js";
 
 const sized = (src, width) => src.replace("-p-2000-", `-p-${width}-`);
 const slug = (text) => text.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 
-export const photoAlbums = playground.groups.map((group) => ({
-  id: slug(group.title),
+// Album ids come from the English titles; translated titles have no Latin letters, so fall back to the position.
+export const photoAlbums = playground.groups.map((group, albumIndex) => ({
+  id: slug(group.title) || `album-${albumIndex + 1}`,
   title: group.title,
   note: group.text,
   photos: group.images.map((src, index) => ({
-    key: `${slug(group.title)}-${index}`,
+    key: `${slug(group.title) || `album-${albumIndex + 1}`}-${index}`,
     album: group.title,
     index,
     total: group.images.length,
@@ -23,9 +25,9 @@ export const photoAlbums = playground.groups.map((group) => ({
 const allPhotos = photoAlbums.flatMap((album) => album.photos);
 
 export const photoViews = [
-  { id: "grid", label: "Grid" },
-  { id: "table", label: "Light table" },
-  { id: "sheet", label: "Contact sheet" },
+  { id: "grid", label: t("Grid") },
+  { id: "table", label: t("Light table") },
+  { id: "sheet", label: t("Contact sheet") },
 ];
 
 const icons = {
@@ -53,7 +55,7 @@ export default function PhotosApp({ view, onView, slideshowToken, ...windowProps
 
   const toolbar = (
     <>
-      <div className="seg" role="radiogroup" aria-label="View">
+      <div className="seg" role="radiogroup" aria-label={t("View")}>
         {photoViews.map((entry) => (
           <button key={entry.id} type="button" role="radio" aria-checked={view === entry.id} className={view === entry.id ? "is-on" : ""} onClick={() => onView(entry.id)}>
             {entry.label}
@@ -62,23 +64,23 @@ export default function PhotosApp({ view, onView, slideshowToken, ...windowProps
       </div>
       {view === "grid" && (
         <label className="photos-zoom">
-          <span className="sr-only">Thumbnail size</span>
+          <span className="sr-only">{t("Thumbnail size")}</span>
           <input type="range" min="120" max="280" step="4" value={thumb} onChange={(event) => setThumb(Number(event.target.value))} />
         </label>
       )}
       <button className="tool-button" type="button" onClick={() => openAt(0, true)}>
-        {icons.play}<span>Slideshow</span>
+        {icons.play}<span>{t("Slideshow")}</span>
       </button>
     </>
   );
 
   return (
-    <AppWindow {...windowProps} id="playground" title="Playground" label="Playground photos" toolbar={toolbar}>
+    <AppWindow {...windowProps} id="playground" title={t("Playground")} label={t("Playground photos")} toolbar={toolbar}>
       <div className="photos">
-        <nav className="photos-sidebar" aria-label="Albums">
-          <p>Library</p>
-          <AlbumLink active={albumId === "all"} icon={icons.all} label="All Photos" count={allPhotos.length} onClick={() => setAlbumId("all")} />
-          <p>Albums</p>
+        <nav className="photos-sidebar" aria-label={t("Albums")}>
+          <p>{t("Library")}</p>
+          <AlbumLink active={albumId === "all"} icon={icons.all} label={t("All Photos")} count={allPhotos.length} onClick={() => setAlbumId("all")} />
+          <p>{t("Albums")}</p>
           {photoAlbums.map((entry) => (
             <AlbumLink key={entry.id} active={albumId === entry.id} icon={icons.album} label={entry.title} count={entry.photos.length} onClick={() => setAlbumId(entry.id)} />
           ))}
@@ -87,8 +89,8 @@ export default function PhotosApp({ view, onView, slideshowToken, ...windowProps
         <div className="photos-main">
           <header className="photos-head">
             <div>
-              <h2>{album ? album.title : "All Photos"}</h2>
-              <span>{photos.length} photos</span>
+              <h2>{album ? album.title: t("All Photos")}</h2>
+              <span>{tf("{count} photos", { count: photos.length })}</span>
             </div>
             <p>{album ? album.note : playground.lead}</p>
           </header>
@@ -96,7 +98,7 @@ export default function PhotosApp({ view, onView, slideshowToken, ...windowProps
           {view === "grid" && (
             <div className="photos-grid" style={{ "--thumb": `${thumb}px` }}>
               {photos.map((photo, index) => (
-                <button key={photo.key} type="button" className="photos-tile" onClick={() => openAt(index)} aria-label={`Open ${photo.album} photo ${photo.index + 1}`}>
+                <button key={photo.key} type="button" className="photos-tile" onClick={() => openAt(index)} aria-label={tf("Open {album} photo {number}", { album: photo.album, number: photo.index + 1 })}>
                   <img src={photo.thumb} alt="" loading="lazy" draggable="false" />
                 </button>
               ))}
@@ -108,7 +110,7 @@ export default function PhotosApp({ view, onView, slideshowToken, ...windowProps
           {view === "sheet" && (
             <div className="contact-sheet">
               {photos.map((photo, index) => (
-                <button key={photo.key} type="button" className={`sheet-frame${photo.pick ? " is-pick" : ""}`} onClick={() => openAt(index)} aria-label={`Open ${photo.album} photo ${photo.index + 1}${photo.pick ? ", album pick" : ""}`}>
+                <button key={photo.key} type="button" className={`sheet-frame${photo.pick ? " is-pick" : ""}`} onClick={() => openAt(index)} aria-label={`${tf("Open {album} photo {number}", { album: photo.album, number: photo.index + 1 })}${photo.pick ? t(", album pick") : ""}`}>
                   <img src={photo.thumb} alt="" loading="lazy" draggable="false" />
                   <span className="sheet-edge">{String(index + 1).padStart(2, "0")}<i>▸</i>{String(index + 1).padStart(2, "0")}A</span>
                 </button>
@@ -171,7 +173,7 @@ function LightTable({ photos, onOpen }) {
           onOpen={onOpen}
         />
       ))}
-      <p className="lighttable-hint" aria-hidden="true">Drag prints around · click one to look closer</p>
+      <p className="lighttable-hint" aria-hidden="true">{t("Drag prints around · click one to look closer")}</p>
     </div>
   );
 }
@@ -184,7 +186,7 @@ function Print({ photo, index, position, z, tilt, tableRef, onMove, onLift, onOp
       type="button"
       className={`print${dragging ? " is-dragging" : ""}`}
       style={{ left: `${position[0] * 100}%`, top: `${position[1] * 100}%`, zIndex: z, "--tilt": `${tilt}deg` }}
-      aria-label={`Open ${photo.album} photo ${photo.index + 1}`}
+      aria-label={tf("Open {album} photo {number}", { album: photo.album, number: photo.index + 1 })}
       {...dragProps}
       onClick={() => { if (!wasDragged()) onOpen(index); }}
     >
@@ -231,13 +233,13 @@ export function Viewer({ photos, start, onClose: done }) {
       <div className="viewer-bar">
         <span><b>{photo.album}</b> {photo.index + 1} of {photo.total}</span>
         <div>
-          <button type="button" onClick={() => step(-1)} aria-label="Previous photo">{icons.prev}</button>
-          <button type="button" onClick={() => setPlaying((value) => !value)} aria-label={playing ? "Pause slideshow" : "Play slideshow"}>{playing ? icons.pause : icons.play}</button>
-          <button type="button" onClick={() => step(1)} aria-label="Next photo">{icons.next}</button>
-          <button type="button" onClick={onClose} aria-label="Close viewer">{icons.close}</button>
+          <button type="button" onClick={() => step(-1)} aria-label={t("Previous photo")}>{icons.prev}</button>
+          <button type="button" onClick={() => setPlaying((value) => !value)} aria-label={playing ? t("Pause slideshow") : t("Play slideshow")}>{playing ? icons.pause : icons.play}</button>
+          <button type="button" onClick={() => step(1)} aria-label={t("Next photo")}>{icons.next}</button>
+          <button type="button" onClick={onClose} aria-label={t("Close viewer")}>{icons.close}</button>
         </div>
       </div>
-      <img key={photo.key} className="viewer-image" src={photo.large} alt={photo.caption || `${photo.album} photo ${photo.index + 1}`} onClick={() => step(1)} />
+      <img key={photo.key} className="viewer-image" src={photo.large} alt={photo.caption || tf("{album} photo {number}", { album: photo.album, number: photo.index + 1 })} onClick={() => step(1)} />
       {photo.caption && <p className="viewer-caption">{photo.caption}</p>}
       <img className="viewer-preload" src={nextUp.large} alt="" aria-hidden="true" />
     </div>
