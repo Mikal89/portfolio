@@ -2,6 +2,7 @@ export const routes = {
   home: "home",
   about: "about",
   playground: "playground",
+  architecture: "architecture",
   case: "case"
 };
 
@@ -13,6 +14,10 @@ export function parseRoute(hash = window.location.hash) {
     page: page || routes.home,
     slug
   };
+}
+
+export function aboutPath(tab) {
+  return tab && tab !== "overview" ? `#/about/${tab}` : "#/about";
 }
 
 export function casePath(slug) {

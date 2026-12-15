@@ -1,7 +1,5 @@
-export const navItems = [
-  { label: "Work", href: "#/home" },
-  { label: "Playground", href: "#/playground" },
-  { label: "About", href: "#/about" }
-];
-
-export const contactHref = "https://www.linkedin.com/in/michael-m-li/";
+export const linkedinHref = "https://www.linkedin.com/in/michael-m-li/";
+export const contactEmail = "limichael400@gmail.com";
+export const emailHref = `mailto:${contactEmail}`;
+// The calendar widget's "Coffee chat" books through LinkedIn messages.
+export const contactHref = linkedinHref;

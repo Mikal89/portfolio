@@ -1,9 +1,20 @@
+// "Research Synthesis" + .../photo.png → research-synthesis.png
+function fileName(item) {
+  const base = (item.title || item.alt || "figure").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+  const ext = item.video ? "mp4" : (item.src?.match(/\.(png|jpe?g|gif|webp|svg)(?:$|\?)/i)?.[1] || "png").toLowerCase();
+  return `${base}.${ext}`;
+}
+
 export default function MediaFigure({ item, priority = false, className = "", hideCaption = false }) {
   const openLightbox = () =>
     window.dispatchEvent(new CustomEvent("open-lightbox", { detail: { src: item.src, alt: item.alt } }));
 
   return (
     <figure className={`media-figure ${className}`.trim()}>
+      <div className="media-figure-bar" aria-hidden="true">
+        <span className="media-figure-dots"><i /><i /><i /></span>
+        <span className="media-figure-name">{fileName(item)}</span>
+      </div>
       {item.video ? (
         <video
           src={item.video}

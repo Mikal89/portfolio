@@ -1,7 +1,6 @@
 import { caseStudies } from "../data/siteContent.js";
 import BrandLogo from "./BrandLogo.jsx";
 import MediaFigure from "./MediaFigure.jsx";
-import { casePath } from "../utils/router.js";
 
 const getSection = (project, id) => project.sections.find((section) => section.id === id);
 
@@ -54,35 +53,52 @@ function SectionHeading({ section, eyebrow = section.label }) {
   );
 }
 
-function DetailRail({ project }) {
-  const scrollToChapter = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+// Chapters for the sidebar, toolbar and View menu. CaseDesk sorts them into page order.
+export function caseChapters(project) {
+  return [
+    { id: "tldr", label: "Summary" },
+    { id: "overview", label: "Overview" },
+    { id: "final-design", label: "Final design" },
+    ...project.sections.map((section) => ({ id: section.id, label: section.label.replace(/^[0-9]+\s*/, "") })),
+  ];
+}
 
+// A Finder-style sidebar: the chapter you are reading stays highlighted.
+function DetailRail({ project, chapters, active, onChapter }) {
   return (
-    <aside className="case-rail" aria-label={`${project.title} project details`}>
+    <aside className="case-rail" aria-label={`${project.title} chapters`}>
       <BrandLogo brand={project.brand} />
-      <dl>
-        <div><dt>Role</dt><dd>{project.role}</dd></div>
-        <div><dt>Team</dt><dd>{project.team}</dd></div>
-        <div><dt>Time frame</dt><dd>{project.timeline}</dd></div>
-        <div><dt>Tools</dt><dd>{project.tools}</dd></div>
-      </dl>
+      <p className="case-rail-title">Chapters</p>
       <nav className="case-nav" aria-label="Project chapters">
-        <button type="button" onClick={() => scrollToChapter("tldr")}>TLDR</button>
-        <button type="button" onClick={() => scrollToChapter("overview")}>Overview</button>
-        {project.sections.map((section) => (
-          <button type="button" onClick={() => scrollToChapter(section.id)} key={section.id}>{section.label.replace(/^[0-9]+\s*/, "")}</button>
+        {chapters.map((chapter) => (
+          <button
+            type="button"
+            key={chapter.id}
+            className={chapter.id === active ? "is-active" : undefined}
+            aria-current={chapter.id === active ? "location" : undefined}
+            onClick={() => onChapter(chapter.id)}
+          >
+            {chapter.label}
+          </button>
         ))}
       </nav>
     </aside>
   );
 }
 
+// Key numbers as small desktop widgets: "+38% positive remarks" → a big figure over its label.
+const METRIC = /^([+\-~<>]?\$?[\d.,]+[%KMB]?\+?)\s+(.+)$/;
 function MetricStrip({ metrics, className = "" }) {
   return (
-    <div className={`metric-strip ${className}`.trim()}>
-      {metrics.map((metric) => <span key={metric}>{metric}</span>)}
+    <div className={`metric-strip metric-widgets ${className}`.trim()}>
+      {metrics.map((metric) => {
+        const [, figure, label] = metric.match(METRIC) || [];
+        return (
+          <span className={`metric-widget${figure ? "" : " is-text"}`} key={metric}>
+            {figure ? <><b>{figure}</b><small>{label}</small></> : <b>{metric}</b>}
+          </span>
+        );
+      })}
     </div>
   );
 }
@@ -308,26 +324,48 @@ function SpotsActs({ items, acts }) {
   );
 }
 
-function QuickScan({ project }) {
+// The summary as a macOS "Get Info" panel: project facts on the left, the short story on the right.
+function GetInfo({ project, onChapter }) {
   const quick = tldrContent[project.slug];
 
   return (
-    <section className="case-tldr" id="tldr">
-      <div className="tldr-topline">
-        <span className="tldr-tab">TLDR</span>
-        <p>{quick.label}</p>
+    <section className="case-info" id="tldr" aria-labelledby="case-info-title">
+      <div className="case-info-bar" aria-hidden="true">
+        <span className="case-info-dots"><i /><i /><i /></span>
+        <span>{project.title} Info</span>
       </div>
-      <div className="tldr-grid">
-        {quick.points.map(([title, text]) => (
-          <article key={title}>
-            <b>{title}</b>
-            <p>{text}</p>
-          </article>
-        ))}
+      <div className="case-info-body">
+        <div className="case-info-general">
+          <div className="case-info-identity">
+            <BrandLogo brand={project.brand} />
+            <div>
+              <h2 id="case-info-title">{project.title}</h2>
+              <p>{project.type} · {quick.label}</p>
+            </div>
+          </div>
+          <p className="case-info-heading">General</p>
+          <dl>
+            <div><dt>Role</dt><dd>{project.role}</dd></div>
+            <div><dt>Team</dt><dd>{project.team}</dd></div>
+            <div><dt>Timeline</dt><dd>{project.timeline}</dd></div>
+            <div><dt>Tools</dt><dd>{project.tools}</dd></div>
+          </dl>
+        </div>
+        <div className="case-info-summary">
+          <p className="case-info-heading">Summary</p>
+          <div className="case-info-points">
+            {quick.points.map(([title, text]) => (
+              <article key={title}>
+                <b>{title}</b>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+          <button type="button" className="case-info-jump" onClick={() => onChapter("final-design")}>
+            Jump to final design <span aria-hidden="true">↓</span>
+          </button>
+        </div>
       </div>
-      <button type="button" className="tldr-final-link" onClick={() => document.getElementById("final-design")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
-        Jump to final design
-      </button>
     </section>
   );
 }
@@ -677,8 +715,7 @@ function ProjectNarrative({ project }) {
   return <Story project={project} />;
 }
 
-export default function CaseStudy({ project }) {
-  const nextProject = caseStudies.find((item) => item.slug === project.next) || caseStudies[0];
+export default function CaseStudy({ project, chapters, active, onChapter }) {
   const projectNumber = String(caseStudies.findIndex((item) => item.slug === project.slug) + 1).padStart(2, "0");
 
   return (
@@ -701,29 +738,19 @@ export default function CaseStudy({ project }) {
             src={project.cover}
             alt={`${project.title} cover`}
             loading="eager"
-            fetchPriority="high"
+            fetchpriority="high"
             decoding="sync"
           />
         </div>
-        <dl className="case-hero-facts">
-          <div><dt>Role</dt><dd>{project.role}</dd></div>
-          <div><dt>Team</dt><dd>{project.team}</dd></div>
-          <div><dt>Timeline</dt><dd>{project.timeline}</dd></div>
-          <div><dt>Tools</dt><dd>{project.tools}</dd></div>
-        </dl>
         <div className="case-hero-scroll" aria-hidden="true"><span>Continue to case study</span><i /></div>
       </section>
 
-      <QuickScan project={project} />
+      <GetInfo project={project} onChapter={onChapter} />
 
       <div className="case-layout">
-        <DetailRail project={project} />
+        <DetailRail project={project} chapters={chapters} active={active} onChapter={onChapter} />
         <article className="case-content">
           <ProjectNarrative project={project} />
-          <section className="source-note">
-            <p>Original project details and media are preserved in this local case-study archive.</p>
-          </section>
-          <a className="next-project" href={casePath(nextProject.slug)}><span>Next project</span><strong>{nextProject.title}</strong></a>
         </article>
       </div>
     </div>

@@ -16,12 +16,14 @@ The homepage is the expressive peak. Case studies use the same motion language a
 
 ### Signature moments
 
-1. **Hero glass constellation** — draggable and magnetic fragments introduce Michael's disciplines, quirks, and selected project artifacts.
-2. **Hero-to-work convergence** — GSAP ScrollTrigger gathers the constellation into the first featured-project frame.
-3. **Kinetic work index** — oversized “SELECTED WORK” type changes tracking and velocity with scroll.
-4. **Asymmetric project showcase** — alternating large and compact project cards with pointer spotlight, subtle 3D tilt, and masked media reveals.
-5. **Case-study chapter transitions** — typography and evidence panels transition as a coordinated sequence rather than independent fades.
-6. **Quiet easter egg** — peeling or dragging one small note reveals “Yes, this is intentionally misaligned.”
+1. **macOS-style desktop homepage** — no hero headline: a menu bar (ML mark, Michael Li, Work, View, Go, Help, live date/time), a wallpaper (Studio, Ember, Graphite, from View or a right-click), widgets on the left (profile card, Résumé, Chicago clock, a Playground photo slideshow, calendar with a coffee-chat invite), an intro collage in the middle (a taped notebook page saying hello, Noark, CHINT and CMU stickers, and the how-to sticky note, all draggable, placed in the largest clear spot and hidden when no spot fits), and project folders down the right edge. There is no separate site header or footer anywhere: every page is part of the desktop.
+2. **Loose folders, gridded widgets** — folders start loosely scattered down the right edge (hand-tuned nudges, not random) and drag anywhere, as do the sticky note and Finder window. Widgets snap to a 164px grid with 16px gutters: a ghost slot shows where they will land, and they never overlap (a drop on an occupied slot takes the nearest free one). The most recently grabbed item comes to the front. Positions persist per visitor. Dragging on the empty desk makes a marquee selection. “Clean up icons” lines folders up in strict columns and “Tidy widgets” restores the default widget arrangement; dropping a folder on the Trash returns it home with a “Nice try” notification.
+3. **Peek, then Quick Look** — on hover or keyboard focus the folder front tips forward and its sheets fan out; after ~380ms a Quick Look card shows the cover, headline, metrics, and role. Space toggles the peek for keyboard users.
+4. **Window zoom** — clicking a folder (or its dock tile, Finder row, or Work menu item) opens the case study's real document window with the same motion as the Photos and About windows: it scales up out of the folder's centre while fading in, with the desktop still visible behind it until it lands, and no full-screen image step. Closing the window (red light, Desktop breadcrumb, or Back) shrinks it from wherever it is on screen back into the same folder. Visited projects get a running dot in the dock.
+5. **Dock, Finder, and ⌘K** — a magnifying dock holds Selected work, the four projects, Playground, About, Contact, Search, and Trash. Selected work opens a Finder window listing every case study with a filter. ⌘K Spotlight highlights matching folders and dims the rest. Below 760px the desktop becomes a scrolling stack: folders first, then widgets, with the dock pinned to the bottom.
+6. **Playground and About are apps, not pages** — `#/playground` and `#/about` keep the desktop mounted and open a window that grows out of the icon or dock tile that launched it (Esc or the red light closes it). Finder, Photos, and About can be open at the same time: clicking a window brings it forward, the menu bar takes the name of the window in front, closing one hands focus to the next window down, and the address follows the front window without adding history. Open windows are still there after a trip into a case study and back. Playground is a Photos-style app: albums in a sidebar, Grid (with a thumbnail-size slider), Light table (loose prints you can drag), and Contact sheet (film strip with album picks circled in grease pencil), plus a Quick Look viewer and slideshow. About is an “About This Mac”-style panel: portrait and spec list, then Experience, How I work, and a Contact card with a downloadable vCard. On phones both become full-screen sheets.
+7. **Case studies as document windows** — each case study is its own full scrolling page, framed as a window on the desktop. The desktop menu bar stays on top (app menu named after the project; File, View with the chapter list, Go). A window toolbar stays put while reading: traffic lights (close returns to the desktop and shrinks back into the folder; zoom hides the sidebar), a Desktop › Work › Project breadcrumb, chapter progress, and previous/next project. At the top the wallpaper frames the window, which widens to full screen over the first scroll. Project facts and the TLDR live together in one Get Info panel; the sidebar is a Finder-style chapter list; key numbers are widgets; figures are small windows with a filename. At the end the window closes off and the desktop shows Up next, all four projects, and a sticky note to get in touch. The dock hides under the bottom edge until the pointer reaches it. Chapters still transition as a coordinated sequence rather than independent fades.
+8. **Quiet easter egg** — peeling or dragging one small note reveals “Yes, this is intentionally misaligned.”
 
 ## 2. Color Palette & Roles
 
@@ -603,6 +605,17 @@ if (motion.reduce) {
 - Remove `will-change` after entrance animations complete.
 - Mobile disables hero dragging, card tilt, and pinning; the same objects become a controlled static collage.
 
+### About + Playground Motion Extension
+
+- Playground is the expressive subpage: real archive images form a CSS 3D artifact shelf around a typographic core. Pointer movement changes stage perspective through requestAnimationFrame-throttled GSAP quick setters; scrolling rotates and converges the shelf before revealing the archive.
+- The Playground shuffle control re-composes the three hero artifacts with bounded GSAP transforms. It keeps a native button, visible focus state, and no content is available only through the interaction.
+- Playground gallery images use a restrained 3D settle on scroll and straighten on hover/focus. Moving blur is prohibited; depth uses translateZ, rotation, scale, borders, and opacity.
+- The archive is one continuous editorial gallery rather than category sections. Architecture, photography, and visual studies interleave in a calm two-column rhythm with occasional full-width works; captions remain secondary to the images.
+- Gallery media always preserves its source aspect ratio. Images may scale responsively to their column width, but must use automatic height with no crop, forced frame ratio, or object-position art direction.
+- About stays calmer: masked title lines, a layered portrait stack, scroll-responsive principle words, and a timeline progress rail add personality without competing with the biography.
+- Below 900px, the hero pin and pointer parallax are disabled. Below 600px, all 3D transforms flatten into a deliberately overlapped static composition.
+- Reduced-motion mode removes pinning, infinite marquee motion, idle loops, pointer parallax, and scroll scrubbing while preserving every image and line of copy.
+
 ## 8. Do's and Don'ts
 
 ### Do
@@ -703,3 +716,26 @@ if (motion.reduce) {
 ```
 
 Motion effects may be derived from [reactbits](https://github.com/DavidHDev/react-bits) by DavidHDev (MIT); if source is copied during implementation, preserve attribution in the project README or footer.
+
+## iPhone and iPad
+
+On a phone the site is an iPhone home screen, and on a tablet an iPad one (`useDevice`: phones under 744px wide; tablets up to 959px, or any large touch screen). It is not a straight copy of iOS. The desktop's own objects stay: the case-study folders with their fanned sheets, the Playground folder, the about-me polaroid and the sticky note. Tapping a folder opens it, and pressing and holding fans its sheets out, the touch version of hovering to peek on the Mac. Widgets and a dock (Work, LinkedIn, Mail, Search) give it the iOS frame. Apps open full screen out of their icon and shrink back into it, with an iOS navigation bar and a Home back button. Work is a grouped list on iPhone and a sidebar with cards on iPad. Case studies keep the same page but swap the macOS chrome for a navigation bar with a reading-progress line. On iPhone, a bottom toolbar holds previous, chapters, share and next; chapters open in a bottom sheet. On iPad, chapters open in a popover. There is no fake status bar or home indicator, because the real device already shows them. The macOS desktop's Selected work window is drawn like a case-study window: paper body, the same toolbar and breadcrumb.
+
+
+## Recruiter flows
+
+Visitors are mostly recruiters, HR and hiring managers. Their goals, and the clicks each takes from the home screen on every device:
+
+| Goal | Path | Clicks |
+|---|---|---|
+| Who is this, what role? | Profile widget (top-left on desktop, first on iPhone and iPad) | 0 |
+| Read experience (the web résumé) | Résumé widget (desktop, iPhone, iPad) | 1 |
+| Get the email address | Profile widget → Copy email | 1 |
+| LinkedIn | Profile widget → LinkedIn, or the dock | 1 |
+| See a case study | Its folder | 1 |
+| Contact from anywhere on desktop | Profile widget › Copy email, or Dock › Mail | 1 |
+
+- About tabs have their own addresses (`#/about/experience`, `#/about/contact`, `#/about/principles`), so links and the profile widget open a tab directly. Switching tabs updates the address without adding history.
+- Email is offered as **Copy email** wherever it appears, because mailto does nothing for people on webmail.
+- Desktop dragging follows the pointer on the window and never captures on press, so links and buttons inside a draggable widget still work.
+- The résumé PDF is not published: it carries a phone number. The Experience tab is the résumé.

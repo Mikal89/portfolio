@@ -1,0 +1,405 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import CaseStudy, { caseChapters } from "./CaseStudy.jsx";
+import MenuBar from "./desktop/MenuBar.jsx";
+import { deviceNow } from "../hooks/useDevice.js";
+import Dock from "./desktop/Dock.jsx";
+import { caseStudies } from "../data/siteContent.js";
+import { desktopProjects, wallpapers } from "../data/desktop.js";
+import { contactEmail, emailHref, linkedinHref } from "../data/navigation.js";
+import { casePath } from "../utils/router.js";
+import { finishOpening, leaveToDesk, pendingOpening, visitedProjects } from "../utils/deskTransition.js";
+
+// A case study is a full scrolling page, framed as a document window on the desktop:
+// the desktop menu bar on top, a window toolbar that stays put while reading, the wallpaper
+// around the window at the top and bottom, and the dock tucked away at the bottom edge.
+
+const FRAME_SCROLL = 420; // px of scroll over which the framed window widens to full screen
+const readWallpaper = () => {
+  let id = null;
+  try { id = JSON.parse(localStorage.getItem("desk-wallpaper")); } catch { /* storage unavailable */ }
+  return wallpapers.find((w) => w.id === id) || wallpapers[0];
+};
+const finePointer = () => deviceNow() === "desktop" && window.matchMedia("(pointer: fine)").matches;
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const icons = {
+  prev: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6" /></svg>,
+  next: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" /></svg>,
+  list: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5h10M7 10h10M7 14.5h10" /><circle cx="3.5" cy="5.5" r=".9" /><circle cx="3.5" cy="10" r=".9" /><circle cx="3.5" cy="14.5" r=".9" /></svg>,
+  folder: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5A1.5 1.5 0 0 1 4 4h4l1.6 1.8H16a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15Z" /></svg>,
+  share: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6.5 6 10 2.5 13.5 6" /><path d="M6 9H5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 5 17h10a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 15 9h-1" /></svg>,
+  check: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>,
+};
+const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+
+// On iPhone and iPad the same page is dressed as an iOS app: a navigation bar with
+// a Home back button, chapters in a sheet (iPhone) or popover (iPad), and on iPhone a bottom toolbar.
+export default function CaseDesk({ project, onOpened, device = "desktop" }) {
+  const touch = device !== "desktop";
+  const phone = device === "phone";
+  const [sheet, setSheet] = useState(false);
+  const windowRef = useRef(null);
+  const stageRef = useRef(null);
+  // Opened from a folder: the window grows out of it while the desktop shows behind.
+  const [opening, setOpening] = useState(() => Boolean(pendingOpening(project.slug)));
+  const progressRef = useRef(null);
+  const [wallpaper] = useState(readWallpaper);
+  const [active, setActive] = useState("tldr");
+  const [focus, setFocus] = useState(false);
+  const [dockShown, setDockShown] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  // Chapters in reading order: sorted by where each one sits on the page once it renders.
+  const [chapters, setChapters] = useState(() => caseChapters(project));
+  useEffect(() => {
+    const at = (chapter) => document.getElementById(chapter.id);
+    setChapters((list) => [...list].filter(at).sort((a, b) => (at(a).compareDocumentPosition(at(b)) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)));
+  }, []);
+  const chaptersRef = useRef(chapters);
+  chaptersRef.current = chapters;
+  const index = caseStudies.findIndex((item) => item.slug === project.slug);
+  const prev = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length];
+  const next = caseStudies.find((item) => item.slug === project.next) || caseStudies[(index + 1) % caseStudies.length];
+  const title = desktopProjects[project.slug]?.label || project.title;
+  const activeIndex = Math.max(0, chapters.findIndex((chapter) => chapter.id === active));
+
+  // The window shrinks back into its folder from wherever it is on screen right now.
+  const visibleRect = () => {
+    const rect = windowRef.current.getBoundingClientRect();
+    const top = Math.max(rect.top, touch ? 0 : 30);
+    const framed = windowRef.current.classList.contains("is-framed");
+    return { left: rect.left, top, width: rect.width, height: Math.max(80, Math.min(rect.bottom, window.innerHeight) - top), radius: touch ? (phone ? 44 : 18) : framed ? 13 : 0 };
+  };
+  const close = () => leaveToDesk(project.slug, { fromRect: visibleRect(), title });
+  const toFinder = () => leaveToDesk(project.slug, { finder: true, fromRect: visibleRect(), title });
+
+  // Scroll: widen the framed window, track reading progress and the current chapter.
+  // Before paint, so the window is already framed where the opening zoom lands.
+  useLayoutEffect(() => {
+    const win = windowRef.current;
+    let frame = 0;
+    let measuring = false;
+    const update = () => {
+      frame = 0;
+      const framed = !measuring && finePointer() && !reducedMotion();
+      const amount = framed ? Math.max(0, 1 - window.scrollY / FRAME_SCROLL) : 0;
+      win.style.setProperty("--frame", amount.toFixed(3));
+      win.classList.toggle("is-framed", amount > 0);
+
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressRef.current?.style.setProperty("--progress", max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : "0");
+
+      let current = chaptersRef.current[0]?.id;
+      let best = -Infinity;
+      for (const chapter of chaptersRef.current) {
+        const top = document.getElementById(chapter.id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= window.innerHeight * 0.3 && top > best) { best = top; current = chapter.id; }
+      }
+      if (current) setActive(current);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    // ScrollTrigger measures the page; the frame's scale must not skew those measurements.
+    const onRefreshInit = () => { measuring = true; win.style.setProperty("--frame", "0"); win.classList.remove("is-framed"); };
+    const onRefresh = () => { measuring = false; update(); };
+    ScrollTrigger.addEventListener("refreshInit", onRefreshInit);
+    ScrollTrigger.addEventListener("refresh", onRefresh);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      ScrollTrigger.removeEventListener("refreshInit", onRefreshInit);
+      ScrollTrigger.removeEventListener("refresh", onRefresh);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  // Grow the real window out of the folder, exactly like the Photos and About windows open
+  // (AppWindow): from the folder's centre and size, fading in from 20%. Only the part of the
+  // window on screen is shown while it grows, so the long page below stays out of sight.
+  useLayoutEffect(() => {
+    const pending = pendingOpening(project.slug);
+    if (!pending) return undefined;
+    const stage = stageRef.current;
+    const box = stage.getBoundingClientRect();
+    const win = windowRef.current.getBoundingClientRect();
+    const bottom = Math.min(win.bottom, window.innerHeight);
+    const cx = win.left + win.width / 2;
+    const cy = win.top + (bottom - win.top) / 2;
+    const from = pending.rect;
+    const landed = () => {
+      finishOpening();
+      // Fade the desktop behind away, then hand the wallpaper back to this page.
+      gsap.to(".mac.is-behind .desk, .mac.is-behind .dock, .ios.is-behind .ios-home, .ios.is-behind .ios-dock", {
+        opacity: 0,
+        duration: 0.18,
+        onComplete: () => { setOpening(false); onOpened?.(); ScrollTrigger.refresh(); },
+      });
+    };
+    const ctx = gsap.context(() => {
+      gsap.set(stage, { clipPath: `inset(-80px -80px ${Math.max(0, box.bottom - bottom)}px -80px)` });
+      gsap.from(stage, {
+        x: from.left + from.width / 2 - cx,
+        y: from.top + from.height / 2 - cy,
+        scale: Math.max(0.08, from.width / win.width),
+        opacity: 0.2,
+        transformOrigin: `${cx - box.left}px ${cy - box.top}px`,
+        duration: 0.55,
+        ease: "power3.out",
+        onComplete: () => {
+          gsap.set(stage, { clearProps: "clipPath,transform,transformOrigin,opacity" });
+          landed();
+        },
+      });
+    });
+    return () => ctx.revert();
+    // Once, on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Dock: tucked below the screen, it slides up when the pointer reaches the bottom edge.
+  useEffect(() => {
+    if (!finePointer()) return undefined;
+    const hint = setTimeout(() => setDockShown(false), 1600);
+    setDockShown(true);
+    const onMove = (event) => {
+      if (event.clientY >= window.innerHeight - 6) setDockShown(true);
+      else if (event.clientY < window.innerHeight - 120) setDockShown(false);
+    };
+    const onLeave = () => setDockShown(false);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      clearTimeout(hint);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch { /* clipboard unavailable */ }
+  };
+
+  const menus = [
+    { id: "mark", mark: true, items: [
+      { label: "About Michael Li", href: "#/about" },
+      { label: "Email Michael", href: emailHref },
+      { label: "LinkedIn", href: linkedinHref, external: true },
+    ] },
+    { id: "app", label: title, bold: true, items: [
+      { label: `About ${title}`, onSelect: () => scrollToId("tldr") },
+      { label: "Jump to final design", onSelect: () => scrollToId("final-design") },
+      "separator",
+      { label: "Close window", onSelect: close },
+    ] },
+    { id: "file", label: "File", items: [
+      { label: `Next: ${next.title}`, href: casePath(next.slug) },
+      { label: `Previous: ${prev.title}`, href: casePath(prev.slug) },
+      "separator",
+      { label: copied ? "Link copied" : "Copy link", onSelect: copyLink },
+      { label: "Email Michael", href: emailHref },
+      "separator",
+      { label: "Close window", onSelect: close },
+    ] },
+    { id: "view", label: "View", items: [
+      ...chapters.map((chapter) => ({ label: chapter.label, checked: chapter.id === active, onSelect: () => scrollToId(chapter.id) })),
+      "separator",
+      { label: focus ? "Show sidebar" : "Hide sidebar", onSelect: () => setFocus((value) => !value) },
+    ] },
+    { id: "go", label: "Go", items: [
+      { label: "Desktop", onSelect: close },
+      { label: "All work in Finder", onSelect: toFinder },
+      "separator",
+      ...caseStudies.map((item) => ({ label: item.title, checked: item.slug === project.slug, href: casePath(item.slug) })),
+      "separator",
+      { label: "Playground", href: "#/playground" },
+      { label: "About", href: "#/about" },
+    ] },
+  ];
+
+  const visited = visitedProjects();
+  const dockItems = [
+    { id: "work", label: "Desktop", glyph: "work", onSelect: close },
+    ...caseStudies.map((item) => ({
+      id: item.slug, kind: "project", label: item.title, image: item.brand?.logo || desktopProjects[item.slug]?.preview, href: casePath(item.slug),
+      running: item.slug === project.slug || visited.includes(item.slug),
+    })),
+    { id: "playground", label: "Playground", app: "playground", href: "#/playground" },
+    { id: "architecture", label: "Architecture Projects", app: "architecture", href: "#/architecture" },
+    { id: "about", label: "About", app: "about", href: "#/about" },
+    { id: "linkedin", label: "LinkedIn", glyph: "linkedin", image: "assets/michaelmli/images/logos/linkedin.svg", href: linkedinHref, external: true },
+    { id: "contact", label: `Email · ${contactEmail}`, glyph: "contact", href: emailHref },
+  ];
+
+  return (
+    <div className={`mac mac--${wallpaper.id} case-desk case-desk--${device}${focus ? " is-focus" : ""}${opening ? " is-opening" : ""}`} data-tone={wallpaper.tone}>
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          const target = document.getElementById("overview");
+          target?.setAttribute("tabindex", "-1");
+          target?.focus({ preventScroll: true });
+          scrollToId("overview");
+        }}
+      >
+        Skip to case study
+      </a>
+      {!touch && <MenuBar menus={menus} />}
+
+      <div className="case-window-stage" ref={stageRef}>
+      <div className="case-window" ref={windowRef}>
+        {touch ? (
+          <header className="case-toolbar ios-case-nav">
+            <button type="button" className="ios-back" onClick={close}>
+              <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" /></svg>
+              Home
+            </button>
+            <span className="ios-case-title">
+              <b>{title}</b>
+              <small>{chapters[activeIndex].label}</small>
+            </span>
+            <div className="ios-case-actions">
+              {!phone && (
+                <>
+                  <a href={casePath(prev.slug)} aria-label={`Previous project: ${prev.title}`}>{icons.prev}</a>
+                  <a href={casePath(next.slug)} aria-label={`Next project: ${next.title}`}>{icons.next}</a>
+                  <button type="button" onClick={() => setSheet((value) => !value)} aria-label="Chapters" aria-expanded={sheet}>{icons.list}</button>
+                </>
+              )}
+              <button type="button" onClick={toFinder} aria-label="All work">{icons.folder}</button>
+            </div>
+            <span className="ios-case-progress" ref={progressRef} aria-hidden="true"><i /></span>
+          </header>
+        ) : (
+        <header className="case-toolbar">
+          <div className="finder-lights case-lights">
+            <button type="button" className="light light--close" onClick={close} aria-label="Close and return to the desktop" title="Back to desktop" />
+            <button type="button" className="light light--min" onClick={close} aria-label="Minimize to the desktop" title="Back to desktop" />
+            <button type="button" className="light light--zoom" onClick={() => setFocus((value) => !value)} aria-label={focus ? "Show sidebar" : "Hide sidebar"} aria-pressed={focus} title={focus ? "Show sidebar" : "Hide sidebar"} />
+          </div>
+          <nav className="case-crumbs" aria-label="Breadcrumb">
+            <button type="button" onClick={close}>Desktop</button>
+            <span aria-hidden="true">›</span>
+            <button type="button" onClick={toFinder}>Work</button>
+            <span aria-hidden="true">›</span>
+            <b aria-current="page">{title}</b>
+          </nav>
+          <div className="case-progress" ref={progressRef}>
+            <span className="case-progress-track" aria-hidden="true"><i /></span>
+            <span className="case-progress-label">
+              <b>{chapters[activeIndex].label}</b> · {activeIndex + 1} of {chapters.length}
+            </span>
+          </div>
+          <div className="case-pager">
+            <a href={casePath(prev.slug)} aria-label={`Previous project: ${prev.title}`} title={prev.title}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+            </a>
+            <span>{String(index + 1).padStart(2, "0")} / {String(caseStudies.length).padStart(2, "0")}</span>
+            <a href={casePath(next.slug)} aria-label={`Next project: ${next.title}`} title={next.title}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+            </a>
+          </div>
+        </header>
+        )}
+
+        <CaseStudy project={project} chapters={chapters} active={active} onChapter={scrollToId} />
+      </div>
+      </div>
+
+      <CaseShelf project={project} next={next} visited={visited} onDesktop={close} homeLabel={touch ? "Back to Home" : "Back to desktop"} />
+
+      {!touch && (
+        <div className={`case-dock${dockShown ? " is-shown" : ""}`} onPointerEnter={() => setDockShown(true)}>
+          <Dock items={dockItems} />
+        </div>
+      )}
+
+      {phone && (
+        <nav className="ios-case-bar" aria-label="Case study">
+          <a href={casePath(prev.slug)} aria-label={`Previous project: ${prev.title}`}>{icons.prev}</a>
+          <button type="button" onClick={() => setSheet(true)} aria-expanded={sheet}>{icons.list}<span>Chapters</span></button>
+          <button type="button" onClick={copyLink} aria-label={copied ? "Link copied" : "Copy link"}>{copied ? icons.check : icons.share}</button>
+          <a href={casePath(next.slug)} aria-label={`Next project: ${next.title}`}>{icons.next}</a>
+        </nav>
+      )}
+
+      {touch && sheet && (
+        <div className={`ios-sheet ios-sheet--${device}`}>
+          <div className="ios-sheet-scrim" onClick={() => setSheet(false)} aria-hidden="true" />
+          <div className="ios-sheet-panel" role="dialog" aria-label="Chapters">
+            {phone && <span className="ios-sheet-grabber" aria-hidden="true" />}
+            <header>
+              <b>Chapters</b>
+              <button type="button" onClick={() => setSheet(false)}>Done</button>
+            </header>
+            <ol>
+              {chapters.map((chapter, n) => (
+                <li key={chapter.id}>
+                  <button type="button" className={chapter.id === active ? "is-active" : ""} aria-current={chapter.id === active ? "true" : undefined} onClick={() => { setSheet(false); scrollToId(chapter.id); }}>
+                    <span>{String(n + 1).padStart(2, "0")}</span>{chapter.label}
+                    {chapter.id === active && icons.check}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// End of the page: the window ends and the desktop shows through with what to open next.
+function CaseShelf({ project, next, visited, onDesktop, homeLabel }) {
+  const nextDesk = desktopProjects[next.slug];
+  return (
+    <section className="case-shelf" aria-label="More work">
+      <a className="shelf-next" href={casePath(next.slug)}>
+        <span className="shelf-next-cover"><img src={nextDesk?.preview || next.cover} alt="" loading="lazy" /></span>
+        <span className="shelf-next-copy">
+          <small>Up next</small>
+          <strong>{next.title}</strong>
+          <span>{next.headline}</span>
+          <em>Open case study <span aria-hidden="true">→</span></em>
+        </span>
+      </a>
+
+      <div className="shelf-side">
+        <div className="shelf-folders" role="list" aria-label="All case studies">
+          {caseStudies.map((item) => {
+            const desk = desktopProjects[item.slug];
+            const current = item.slug === project.slug;
+            return (
+              <a role="listitem" key={item.slug} href={casePath(item.slug)} className={`shelf-folder${current ? " is-current" : ""}`} aria-current={current ? "page" : undefined}>
+                <span className="shelf-folder-art"><img src={desk?.sheets?.[0] || item.cover} alt="" loading="lazy" /></span>
+                <span className="shelf-folder-name">{desk?.label || item.title}</span>
+                <small>{current ? "Reading now" : visited.includes(item.slug) ? "Opened" : desk?.typeShort}</small>
+              </a>
+            );
+          })}
+        </div>
+
+        <aside className="shelf-note">
+          <p>Have a product problem worth untangling?</p>
+          <div>
+            <a href={emailHref}>Email Michael</a>
+            <a href={linkedinHref} target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </aside>
+      </div>
+
+      <footer className="shelf-foot">
+        <span>© {new Date().getFullYear()} Michael Li</span>
+        <button type="button" onClick={onDesktop}>{homeLabel}</button>
+      </footer>
+    </section>
+  );
+}

@@ -19,7 +19,7 @@ export const caseStudies = [
     title: "NIO In-Vehicle AI Agent",
     shortTitle: "NIO",
     type: "Internship project",
-    brand: { name: "NIO", label: "Internship", symbol: "NIO", tone: "nio" },
+    brand: { name: "NIO", label: "Internship", symbol: "NIO", tone: "nio", logo: "assets/michaelmli/images/logos/nio.svg" },
     tags: ["Vehicle UX", "Conversational agent", "Assistive driving", "AI agent"],
     headline: "Improving the Driver Experience With In-Route Recommendations",
     description:
@@ -234,7 +234,7 @@ export const caseStudies = [
     title: "Noteful",
     shortTitle: "Noteful",
     type: "Client project",
-    brand: { name: "Noteful", label: "Client", symbol: "N", tone: "noteful" },
+    brand: { name: "Noteful", label: "Client", symbol: "N", tone: "noteful", logo: "assets/michaelmli/images/logos/noteful.png" },
     tags: ["Gamified learning", "Music education", "Design system", "Usability testing"],
     headline: "Increase User Success Rate by 35% for Gamified Music Learning",
     description:
@@ -501,7 +501,7 @@ export const caseStudies = [
     title: "MotionMend",
     shortTitle: "MotionMend",
     type: "Academic project",
-    brand: { name: "CMU", label: "Academic", symbol: "CMU", tone: "cmu" },
+    brand: { name: "CMU", label: "Academic", symbol: "CMU", tone: "cmu", logo: "assets/michaelmli/images/logos/cmu.png" },
     tags: ["Mixed reality", "Medical", "Physical therapy", "Wearables"],
     headline: "Improve At-Home Physical Therapy With Real-Time Feedback",
     description:
@@ -722,7 +722,7 @@ export const caseStudies = [
     title: "Bumble Spots",
     shortTitle: "Bumble",
     type: "Academic project",
-    brand: { name: "Bumble", label: "Concept", symbol: "B", tone: "bumble" },
+    brand: { name: "Bumble", label: "Concept", symbol: "B", tone: "bumble", logo: "assets/michaelmli/images/logos/bumble.svg" },
     tags: ["Multi-platform product design", "Design system", "New feature", "Dating app"],
     headline: "Increase Bumble Premium Subscription Rate Through New Matching Feature",
     description:
@@ -948,11 +948,96 @@ export const about = {
     ["Systems Thinker", "Architecture training and product strategy help Michael see flows, services, and interfaces as connected systems."],
     ["Human", "Photography, exploration, music-learning work, and personal curiosity bring warmth to the portfolio."]
   ],
-  timeline: [
-    ["Now", "AI Product Manager at Noark Electric."],
-    ["NIO", "UI/UX internship focused on in-vehicle AI and assistive driving contexts."],
-    ["CMU", "HCI, information systems, and architecture background."],
-    ["Creative Range", "Architecture, photography, sketches, prototypes, and visual studies."]
+  // Experience tab, from Michael's resume source of truth (Nov 2026). Use only approved
+  // wording and numbers from that bundle; **bold** marks figures and lead verbs.
+  intro: "Product manager and designer building internal AI tools at CHINT Group, with an HCI, information systems, and architecture background from Carnegie Mellon.",
+  experience: [
+    {
+      id: "noark",
+      mark: "NK",
+      logo: "noark.svg",
+      role: "Assistant Product Manager",
+      org: "Noark Electric (CHINT Group) · AI Research Institute",
+      place: "Dallas, TX",
+      dates: "Oct 2025 – Present",
+      context: "North American arm of CHINT Group, a global power equipment manufacturer. The AI Research Institute builds internal AI tools for business units across the group. Serves as both PM and product designer, working with engineers in China.",
+      points: [
+        "**Designed** core flows for an internal AI agent platform used by **10,000+ employees**; owned the PRD for its SkillHub marketplace and negotiated phase-1 scope with engineering.",
+        "**Led** discovery, requirements, backlog, and UAT through release for **4** internal AI workflow tools serving **200+ users**, turning user interviews and feedback into prioritized improvements.",
+        "**Built** a multi-agent translation tool independently, diagnosing cross-environment failures (model mismatch, misplaced logic, OCR misconfiguration) through testing with QA and department leads.",
+        "**Triaged** post-launch requests and bugs, coordinating fixes with engineers in China across time zones; **presented** demos, design talks, and AI training to business leads and the US division.",
+      ],
+    },
+    {
+      id: "noteful",
+      mark: "N",
+      logo: "noteful.png",
+      role: "Product Manager",
+      org: "Noteful",
+      place: "Pittsburgh, PA",
+      dates: "Jan – May 2025",
+      context: "A music education startup providing gamified music theory education.",
+      points: [
+        "**Raised** user success rate to **90%** by designing core sing-back and rhythm lesson screens.",
+        "**Led** user research with **4** music educators and **9** student musicians, synthesizing **4** insights that reshaped lesson structure and product design.",
+      ],
+      caseStudy: "noteful",
+    },
+    {
+      id: "nio",
+      mark: "NIO",
+      logo: "nio.svg",
+      role: "UI/UX Designer",
+      org: "NIO Inc.",
+      place: "Shanghai, China",
+      dates: "Jun – Aug 2024",
+      context: "A Chinese EV manufacturer focused on digital services and product quality.",
+      points: [
+        "**Designed** the consumer-facing in-vehicle App Store UI to improve user experience and drive premium subscriptions.",
+        "**Contributed** components to the production design system through developer review with engineering.",
+        "**Prototyped** an in-vehicle AI assistant in Figma, informed by user and market research, recommending rest stops to improve driving efficiency.",
+      ],
+      caseStudy: "nio",
+    },
+    {
+      id: "otb",
+      mark: "OTB",
+      role: "Product Manager Intern",
+      org: "OTB English",
+      place: "Remote",
+      dates: "Feb – Jun 2024",
+      context: "An AI education startup for professional English for ESL working adults.",
+      points: [
+        "**Reduced** user drop-off on an AI-powered English learning platform by leading end-to-end UX design across **4** core flows: login, add/edit phrase, retrieve phrase, and access courses.",
+      ],
+    },
+    {
+      id: "cmu-lab",
+      mark: "CMU",
+      logo: "cmu.png",
+      role: "HCI Researcher & Research Assistant",
+      org: "CMU Interactive Structures Lab",
+      place: "Pittsburgh, PA",
+      dates: "Sep 2023 – May 2024 · Jun – Aug 2025",
+      context: "An HCI research lab that transforms robotic surfaces based on user inputs.",
+      points: [
+        "**Built** an interactive robotic wall prototype end to end (3D modeling, circuit/PCB design, and embedded firmware) with a multi-sensor fusion network (I²C/SPI) for real-time motion recognition.",
+        "**Designed and built 2 prototypes** using tactile sensors to explore gesture-based input, and implemented Grasshopper simulations to analyze user interaction with responsive surfaces.",
+      ],
+    },
+  ],
+  education: {
+    school: "Carnegie Mellon University",
+    dates: "2021 – 2025",
+    degree: "Bachelor of Humanities and Arts in Information Systems & Architecture",
+    detail: "Additional major in Human-Computer Interaction · GPA 4.0 · Phi Beta Kappa",
+  },
+  skills: [
+    ["Product", "Discovery and user interviews, PRDs and specs, user stories, backlog and prioritization, UAT and pilots, issue triage, demos and AI training"],
+    ["AI", "LLM applications and agents, multi-agent design, prompt and context engineering, RAG and knowledge-base grounding, API integration, output testing"],
+    ["Design", "UX research, usability testing, interaction design, information architecture, design systems, high-fidelity and coded prototyping"],
+    ["Technical", "Python, SQL, TypeScript, React, HTML/CSS, Java, Git, Arduino, PCB design"],
+    ["Languages", "English (fluent), Mandarin (native)"],
   ],
   visuals: [
     {
@@ -987,8 +1072,8 @@ export const playground = {
       title: "Architecture",
       text:
         "Spatial reasoning, structure, and composition. These images work best as a sequence: wide context first, then close studies of proportion, light, and material.",
-      image: assetSources.personal.architecture,
-      images: assetSources.personal.architectureGallery.slice(0, 3),
+      image: assetSources.personal.architectureGallery[3],
+      images: assetSources.personal.architectureGallery.slice(3),
       layout: "architecture"
     },
     {
@@ -1003,8 +1088,8 @@ export const playground = {
       title: "Art & Visual Studies",
       text:
         "Material studies, graphic experiments, and image-making that sit beside the product work. This is the more tactile side of the portfolio.",
-      image: assetSources.personal.architectureGallery[3],
-      images: assetSources.personal.architectureGallery.slice(3),
+      image: assetSources.personal.architecture,
+      images: assetSources.personal.architectureGallery.slice(0, 3),
       layout: "studies"
     }
   ]

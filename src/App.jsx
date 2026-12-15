@@ -1,22 +1,30 @@
-import { useEffect, useMemo, useState } from "react";
-import Header from "./components/Header.jsx";
-import Footer from "./components/Footer.jsx";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Home from "./components/Home.jsx";
-import CaseStudy from "./components/CaseStudy.jsx";
-import About from "./components/About.jsx";
-import Playground from "./components/Playground.jsx";
+import TouchHome from "./components/TouchHome.jsx";
+import { useDevice } from "./hooks/useDevice.js";
+import CaseDesk from "./components/CaseDesk.jsx";
 import IntroAnimation from "./components/IntroAnimation.jsx";
 import MotionController from "./components/MotionController.jsx";
 import Lightbox from "./components/Lightbox.jsx";
 import { caseStudies } from "./data/siteContent.js";
 import { parseRoute, routes } from "./utils/router.js";
+import { pendingOpening } from "./utils/deskTransition.js";
 
 export default function App() {
   const [route, setRoute] = useState(parseRoute);
+  // macOS on desktops, iPadOS on tablets, iOS on phones.
+  const device = useDevice();
+  const Desk = device === "desktop" ? Home : TouchHome;
+  // Touch layouts drop every hover effect (see touchSafeHover in vite.config.js).
+  useLayoutEffect(() => { document.documentElement.classList.toggle("touch-ui", device !== "desktop"); }, [device]);
+  // While a case study grows out of its folder, the desktop stays mounted behind it.
+  const [deskBehind, setDeskBehind] = useState(false);
 
   useEffect(() => {
     const onHash = () => {
-      setRoute(parseRoute());
+      const next = parseRoute();
+      setRoute(next);
+      setDeskBehind(next.page === routes.case && Boolean(pendingOpening(next.slug)));
       window.scrollTo({ top: 0, behavior: "auto" });
     };
     window.addEventListener("hashchange", onHash);
@@ -27,18 +35,24 @@ export default function App() {
     return caseStudies.find((project) => project.slug === route.slug) || caseStudies[0];
   }, [route.slug]);
 
+  const isHome = route.page === routes.home || !Object.values(routes).includes(route.page);
+  // Playground, Architecture and About open as app windows on the desktop, so the desktop stays mounted.
+  const deskApp = [routes.playground, routes.about, routes.architecture].includes(route.page) ? route.page : null;
+  const onDesk = isHome || Boolean(deskApp);
+  // Home keeps the app it last showed while it sits behind an opening case study.
+  const lastDeskApp = useRef(deskApp);
+  if (onDesk) lastDeskApp.current = deskApp;
+  const showDesk = onDesk || (deskBehind && route.page === routes.case);
+
   return (
     <>
       <IntroAnimation />
       <MotionController routeKey={`${route.page}-${route.slug || ""}`} />
-      <Header />
+      {/* Every page is part of the desktop: the desktop itself, or a case study as a document window. */}
       <main id="main">
-        {route.page === routes.case && <CaseStudy project={currentCase} />}
-        {route.page === routes.about && <About />}
-        {route.page === routes.playground && <Playground />}
-        {(route.page === routes.home || !Object.values(routes).includes(route.page)) && <Home />}
+        {route.page === routes.case && <CaseDesk key={`${currentCase.slug}-${device}`} device={device} project={currentCase} onOpened={() => setDeskBehind(false)} />}
+        {showDesk && <Desk key={device} device={device} app={onDesk ? deskApp : lastDeskApp.current} behind={!onDesk} />}
       </main>
-      <Footer />
       <Lightbox />
     </>
   );

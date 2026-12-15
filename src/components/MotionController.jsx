@@ -8,6 +8,7 @@ export default function MotionController({ routeKey }) {
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
+    const cleanups = [];
     const ctx = gsap.context(() => {
       const caseHero = document.querySelector("main .case-hero");
       const caseStudy = document.querySelector("main .case-study");
@@ -36,9 +37,8 @@ export default function MotionController({ routeKey }) {
         const cover = caseHero.querySelector(".case-cover");
         const coverImage = cover?.querySelector(".case-cover-art");
         const coverBackdrop = cover?.querySelector(".case-cover-backdrop");
-        const facts = caseHero.querySelector(".case-hero-facts");
         const scrollCue = caseHero.querySelector(".case-hero-scroll");
-        const copyParts = caseHero.querySelectorAll(".case-hero-topline, .case-hero-identity, .case-hero-statement, .case-hero-facts");
+        const copyParts = caseHero.querySelectorAll(".case-hero-topline, .case-hero-identity, .case-hero-statement");
         const slug = ["nio", "noteful", "motionmend", "bumble"].find((name) => caseStudy?.classList.contains(`case-study--${name}`));
         const heroTimeline = gsap.timeline({ defaults: { ease: "power4.out" } });
 
@@ -84,7 +84,6 @@ export default function MotionController({ routeKey }) {
           },
         })
           .to(copy, { ...exitMotion, opacity: 0.15, ease: "none" }, 0)
-          .to(facts, { yPercent: 40, opacity: 0, ease: "none" }, 0)
           .to(coverImage, { scale: 1.035, ease: "none" }, 0)
           .to(coverBackdrop, { scale: 1.12, opacity: 0.72, ease: "none" }, 0)
           .to(scrollCue, { opacity: 0, y: 12, ease: "none" }, 0);
@@ -124,32 +123,13 @@ export default function MotionController({ routeKey }) {
           revealOnScroll(".desktop-adaptation .media-figure, .watch-adaptation .media-figure", { y: 24, stagger: 0.12 }, ".system-layer--platforms");
         }
       } else {
-        const title = document.querySelector("main .about-hero h1, main .playground-hero h1");
-        if (title) gsap.from(title, { opacity: 0, y: 46, duration: 0.9, ease: "power4.out" });
-        gsap.utils.toArray("main .about-card, main .about-visual, main .timeline-row, main .play-card, main .media-figure").forEach((element) => {
-          gsap.from(element, {
-            opacity: 0,
-            y: 34,
-            duration: 0.78,
-            ease: "power3.out",
-            scrollTrigger: { trigger: element, start: "top 90%", once: true },
-          });
-        });
-      }
-
-      const footer = document.querySelector(".studio-footer");
-      if (footer) {
-        gsap.from(footer.querySelectorAll(".footer-main, .footer-directory, .footer-bottom"), {
-          opacity: 0,
-          y: 48,
-          stagger: 0.12,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: { trigger: footer, start: "top 78%", once: true },
-        });
+        gsap.utils.toArray("main .media-figure").forEach((element) => revealOnScroll(element, {}, element));
       }
     });
-    return () => ctx.revert();
+    return () => {
+      cleanups.forEach((cleanup) => cleanup());
+      ctx.revert();
+    };
   }, [routeKey]);
 
   return null;
