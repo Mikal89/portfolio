@@ -41,57 +41,44 @@ const caseStudiesEn = [
         title: "Exploration & Scheduling",
         text: "Drivers ask NOMI about a place through the voice agent and schedule a future visit while driving.",
         src: assetSources.nio.finalExplore,
-        alt: "NIO exploration and scheduling flow"
+        alt: "NIO exploration and scheduling flow",
+        driver: "Asks NOMI about a place outside the window.",
+        nomi: "Shows what it is, then saves a visit for “on the way back” or “some other time”."
       },
       {
         title: "Reminders",
         text: "After planning a future trip, the vehicle reminds the driver at an appropriate scenario.",
         src: assetSources.nio.finalReminder,
-        alt: "NIO reminder flow"
+        alt: "NIO reminder flow",
+        driver: "Drives near a place they saved earlier.",
+        nomi: "Reminds them with a quiet icon, a pop-up, or a spoken question, depending on the moment."
       },
       {
         title: "Recommendations",
         text: "Favorite and frequently visited places become commute-aware recommendations for interim stops.",
         src: assetSources.nio.finalRecommend,
-        alt: "NIO recommendation flow"
+        alt: "NIO recommendation flow",
+        driver: "Is tired after work and unsure what to do.",
+        nomi: "Suggests small stops along the route, drawn from favorite and often-visited places."
       },
       {
         title: "Task Follow-Through",
         text: "After the driver chooses a task, the vehicle turns the choice into a concrete destination update.",
         src: assetSources.nio.finalChoice,
-        alt: "NIO selected destination flow"
+        alt: "NIO selected destination flow",
+        driver: "Picks a task, like getting breakfast.",
+        nomi: "Offers somewhere new that fits the route and a place they have been before, then updates the destination."
       }
     ],
+    // NIO is told as one commute: why the car, what drivers want, the idea as three stops,
+    // the final design as a drive (CaseStudy.jsx), the rules behind it, how it got there.
     sections: [
       {
-        id: "context",
-        label: "01 Context",
-        title: "Assistive driving made vehicle-native services worth exploring.",
+        id: "why-car",
+        label: "Why the car",
+        title: "The car can do more than drive.",
         text:
-          "During Michael's NIO internship, the team was exploring how assistive driving could give drivers enough attention span for more complex in-vehicle interactions. The project focused on services that work better in the car than on a phone.",
-        cards: [
-          ["Research & Concept Exploration", "Define general strategies for in-vehicle services and explore what types of services users need while driving."],
-          ["Design and Prototyping", "Create the design for a specific scenario with detailed user flows and interactions."]
-        ]
-      },
-      {
-        id: "problem-solution",
-        label: "02 Problem & Solution",
-        title: "Commuting time becomes a chance to remember, plan, and act.",
-        text:
-          "The solution lets drivers record interesting places, receive task recommendations based on current context and saved places, and schedule reminders to visit locations of interest later.",
-        cards: [
-          ["Record Interesting Places", "Drivers keep a record of favorite or interesting places they notice while traveling."],
-          ["Recommend Simple Tasks", "The car recommends small tasks based on the driver's current location and favorite places."],
-          ["Schedule Reminder to Visit", "Drivers can ask the system to remind them about a saved location at a better moment."]
-        ]
-      },
-      {
-        id: "research",
-        label: "04 Research",
-        title: "Market trends, user needs, and vehicle capabilities shaped the opportunity.",
-        text:
-          "Michael researched competitors, EV market trends, and specific users. The important EV trends were GPT integration, personalization, and improved assistive driving.",
+          "As assistive driving improves, drivers have attention to spare. During Michael's NIO internship, the team asked which services work better in the car than on a phone.",
         cards: [
           ["GPT Integration", "Natural interactions between driver and AI agent."],
           ["Personalization", "Drivers expect vehicles to cater to specific needs."],
@@ -100,24 +87,23 @@ const caseStudiesEn = [
         media: [
           {
             title: "Primary Persona",
-            text: "The project identifies who the in-vehicle service is for before jumping into UI screens.",
+            text: "The commuter the service is designed around.",
             src: assetSources.nio.personaPrimary,
             alt: "NIO primary persona"
           },
           {
             title: "Secondary Persona",
-            text: "A second persona clarifies constraints around routines, commute needs, and leisure goals.",
+            text: "A second driver, with different routines and leisure goals.",
             src: assetSources.nio.personaSecondary,
             alt: "NIO secondary persona"
           }
         ]
       },
       {
-        id: "insights",
-        label: "Main User Insights",
-        title: "Drivers want more leisure, but planning is the friction.",
-        text:
-          "The live case frames the core user insights around balancing professional demands with leisure, wanting to explore the city, and hoping the vehicle can help remember opportunities at the right time.",
+        id: "drivers",
+        label: "What drivers want",
+        title: "More leisure, less planning.",
+        text: "Drivers notice places and small chances to unwind, but busy routines bury them. Planning is the friction.",
         cards: [
           ["Hard to Balance Work and Leisure", "Commuters struggle to act on small opportunities during busy routines."],
           ["Want to Visit and Explore", "Drivers notice places but often do not have the time or context to schedule visits."],
@@ -125,15 +111,69 @@ const caseStudiesEn = [
         ]
       },
       {
-        id: "ideation",
-        label: "05 Ideation",
-        title: "Two commute scenarios anchor the product idea.",
+        id: "concept",
+        label: "The idea",
+        title: "Commuting time becomes a chance to remember, plan, and act.",
+        text: "Three things the car does for the driver, each at a different point on the road.",
+        cards: [
+          ["Record Interesting Places", "Drivers keep a record of favorite or interesting places they notice while traveling."],
+          ["Recommend Simple Tasks", "The car recommends small tasks based on the driver's current location and favorite places."],
+          ["Schedule Reminder to Visit", "Drivers can ask the system to remind them about a saved location at a better moment."]
+        ]
+      },
+      {
+        id: "rules",
+        label: "Design rules",
+        title: "Three rules for a screen you glance at while driving.",
+        text: "Every screen in the drive follows the same three rules.",
+        cards: [
+          ["Multi-modal Interaction", "Use visuals to highlight important elements and voice for supporting detail."],
+          ["Task-Oriented Choices", "Start from what drivers want to accomplish, not only specific location names."],
+          ["Context Aware", "Adapt based on location, timing, navigation state, and whether the vehicle is parked or driving."]
+        ],
+        media: [
+          {
+            title: "Multi-modal Example 1",
+            text: "The screen shows only the essentials; NOMI says the rest.",
+            src: assetSources.nio.multimodalOne,
+            alt: "NIO multimodal design example"
+          },
+          {
+            title: "Multi-modal Example 2",
+            text: "A second multimodal state shows how the in-car interface avoids overwhelming the driver.",
+            src: assetSources.nio.multimodalTwo,
+            alt: "NIO multimodal second example"
+          },
+          {
+            title: "Task-Oriented Choices",
+            text: "Drivers choose what they want to do, then the system recommends locations that satisfy the task.",
+            src: assetSources.nio.taskChoice,
+            alt: "NIO task-oriented recommendation example"
+          },
+          {
+            title: "Context While Getting Information",
+            text: "Context changes the flow when the driver asks about locations outside the car.",
+            src: assetSources.nio.contextOne,
+            alt: "NIO context-aware information example"
+          },
+          {
+            title: "Context While Recommending Tasks",
+            text: "Context also changes how the vehicle recommends different tasks during the commute.",
+            src: assetSources.nio.contextTwo,
+            alt: "NIO context-aware task recommendation example"
+          }
+        ]
+      },
+      {
+        id: "process",
+        label: "How it got here",
+        title: "From a broad brief to one commute.",
         text:
-          "The design explores missed opportunities when a driver forgets a place and after-work fatigue when a tired commuter cannot decide what to do.",
+          "Two commute scenarios anchored the idea: a driver who forgets a place they wanted to visit, and a tired commuter who can't decide what to do after work.",
         media: [
           {
             title: "User Journey",
-            text: "The journey map turns research insights into concrete design opportunities across the commuting experience.",
+            text: "The commute mapped stage by stage, with the openings for the car marked.",
             src: assetSources.nio.journey,
             alt: "NIO user journey map"
           },
@@ -170,55 +210,10 @@ const caseStudiesEn = [
         ]
       },
       {
-        id: "breakdown",
-        label: "06 Design Breakdown",
-        title: "The final design is multimodal, task-oriented, and context aware.",
-        text:
-          "The final design uses visuals for essential information while NOMI provides detail by voice. Choices are framed around tasks rather than only place names, and the flow changes based on location, timing, navigation state, and whether the vehicle is parked or driving.",
-        cards: [
-          ["Multi-modal Interaction", "Use visuals to highlight important elements and voice for supporting detail."],
-          ["Task-Oriented Choices", "Start from what drivers want to accomplish, not only specific location names."],
-          ["Context Aware", "Adapt based on location, timing, navigation state, and whether the vehicle is parked or driving."]
-        ],
-        media: [
-          {
-            title: "Multi-modal Example 1",
-            text: "The interface keeps visual information focused while NOMI handles supporting detail verbally.",
-            src: assetSources.nio.multimodalOne,
-            alt: "NIO multimodal design example"
-          },
-          {
-            title: "Multi-modal Example 2",
-            text: "A second multimodal state shows how the in-car interface avoids overwhelming the driver.",
-            src: assetSources.nio.multimodalTwo,
-            alt: "NIO multimodal second example"
-          },
-          {
-            title: "Task-Oriented Choices",
-            text: "Drivers choose what they want to do, then the system recommends locations that satisfy the task.",
-            src: assetSources.nio.taskChoice,
-            alt: "NIO task-oriented recommendation example"
-          },
-          {
-            title: "Context While Getting Information",
-            text: "Context changes the flow when the driver asks about locations outside the car.",
-            src: assetSources.nio.contextOne,
-            alt: "NIO context-aware information example"
-          },
-          {
-            title: "Context While Recommending Tasks",
-            text: "Context also changes how the vehicle recommends different tasks during the commute.",
-            src: assetSources.nio.contextTwo,
-            alt: "NIO context-aware task recommendation example"
-          }
-        ]
-      },
-      {
         id: "reflection",
-        label: "07 Reflection",
-        title: "The project expanded Michael's vehicle-specific design judgment.",
-        text:
-          "The live reflection focuses on becoming familiar with vehicle-specific user behaviors, forming a main concept from a broad project space, understanding what makes an experience good, and communicating multimodal touch and voice interactions in a Figma prototype.",
+        label: "Lessons",
+        title: "What the driver's seat taught Michael.",
+        text: "",
         cards: [
           ["Vehicle-Specific Behavior", "Move beyond mobile and desktop assumptions into vehicle affordances and driving constraints."],
           ["Concept Formation", "Navigate ambiguity and extract a focused product concept from a broad internship brief."],
@@ -254,63 +249,38 @@ const caseStudiesEn = [
     finalMedia: [
       {
         title: "Rhythm Happy Path",
-        text: "The live case demonstrates a rhythm-tapping path where the user performs correctly.",
+        text: "The student taps the rhythm right and sees it land, beat by beat.",
         video: assetSources.noteful.rhythmHappy,
         alt: "Noteful rhythm happy path video"
       },
       {
         title: "Rhythm Error Path",
-        text: "The system handles rhythm mistakes with more visible feedback and recovery cues.",
+        text: "A missed beat gets visible feedback and a cue to recover.",
         video: assetSources.noteful.rhythmError,
         alt: "Noteful rhythm error path video"
       },
       {
         title: "Sing Back Happy Path",
-        text: "The sing-back interaction shows clearer guidance through the exercise.",
+        text: "Clearer guidance leads the student through the exercise.",
         video: assetSources.noteful.singbackHappy,
         alt: "Noteful sing-back happy path video"
       },
       {
         title: "Sing Back Error Path",
-        text: "The error path explains how users recover when the sing-back exercise goes wrong.",
+        text: "When a note goes wrong, the lesson shows how to recover.",
         video: assetSources.noteful.singbackError,
         alt: "Noteful sing-back error path video"
       }
     ],
+    // Noteful is told as a music lesson: warm-up (the problem), listen (research), practice
+    // (iterations), perform (the final lessons), review (before and after), then the tools
+    // and what comes next. The results open the page as a score (CaseStudy.jsx).
     sections: [
       {
-        id: "background",
-        label: "01 Project Background",
-        title: "A real client project focused on two learning modules.",
-        text:
-          "Michael worked with a real client, Noteful, for his HCI Capstone. The work focused on sing-back, rhythm tapping, and general usability improvements for Noteful.",
-        cards: [
-          ["Responsibilities", "Conduct user research, produce interactive Figma prototypes, and run usability testing."],
-          ["Team", "Five-person CMU team collaborating with Noteful."],
-          ["Tools", "Figma, FigJam, GarageBand, HTML/CSS/Javascript."]
-        ]
-      },
-      {
-        id: "problem",
-        label: "02 What Was The Problem?",
-        title: "Users lacked guidance, feedback, and intuitive interaction.",
-        text:
-          "The live case frames the central question as improving the effectiveness of Noteful's Sing-Back and Rhythm Tapping modules to increase engagement and learning outcomes.",
-        media: [
-          {
-            title: "Journey Map",
-            text: "The journey map identifies friction in the current learning flow before proposing solutions.",
-            src: assetSources.noteful.journey,
-            alt: "Noteful journey map"
-          }
-        ]
-      },
-      {
-        id: "solution",
-        label: "03 The Solution",
-        title: "Real-time feedback and detailed post-exercise comparison support learning.",
-        text:
-          "The redesign uses real-time feedback during exercises, detailed comparable feedback afterward, and layout, design, and icon changes to improve retention, engagement, and learning outcomes.",
+        id: "results",
+        label: "Results",
+        title: "Results",
+        text: "",
         cards: [
           ["Positive Remarks", "+38% remarks like easy, clear, intuitive, helpful, and good."],
           ["Negative Remarks", "-41% remarks like confused, unsure, difficult, error, and problem."],
@@ -320,33 +290,55 @@ const caseStudiesEn = [
         media: [
           {
             title: "Retry Missed Questions",
-            text: "The progress bar shows current lesson state and lets users retry previous missed questions.",
+            text: "The progress bar shows where the student is and lets them retry questions they missed.",
             video: assetSources.noteful.retryMissed,
             alt: "Noteful retry missed questions video"
           },
           {
             title: "Hint Flow",
-            text: "A tooltip prompts users to use hints when stuck, with lesson guidance and instruction support.",
+            text: "When a student is stuck, a tooltip points them to a hint.",
             video: assetSources.noteful.hintFlow,
             alt: "Noteful hint flow video"
           }
         ]
       },
       {
-        id: "research",
-        label: "04 Research & Findings",
-        title: "Think-aloud testing, expert interviews, and secondary research exposed the core issues.",
+        id: "problem",
+        label: "The problem",
+        kicker: "Warm-up",
+        title: "Students didn't know what went wrong, or when to start.",
         text:
-          "The research process included think-aloud testing with 9 users ages 18-21, interviews with 4 professional music educators, heuristic evaluation, competitive analysis, literature review, and affinity diagramming.",
+          "Noteful is a music theory game. Its sing-back and rhythm-tapping lessons gave students little guidance or feedback, so they got frustrated and stopped coming back.",
+        media: [
+          {
+            title: "Journey Map",
+            text: "Where the old lesson flow lost students, step by step.",
+            src: assetSources.noteful.journey,
+            alt: "Noteful journey map"
+          }
+        ]
+      },
+      {
+        id: "research",
+        label: "Research",
+        kicker: "Listen",
+        title: "Nine students and four teachers, heard out.",
+        text:
+          "Michael's five-person CMU team ran think-aloud tests with 9 students aged 18-21 and interviewed 4 professional music educators, alongside a heuristic review, competitor analysis, and a literature review.",
         quotes: [
           "Sometimes there is no explanation when you get the question wrong.",
           "I am not really sure when I am supposed to start; it is hard to visualize when I am supposed to go.",
           "You should try to encourage retries instead of just incorrect messages."
         ],
+        cards: [
+          ["Useful & Detailed Feedback", "Users need explanations about what they did correctly or incorrectly."],
+          ["Guidance & Explanation", "Users need visual and audio guidance to feel confident in performance."],
+          ["General Design & Usability", "Users need intuitive, engaging experiences to stay motivated."]
+        ],
         media: [
           {
             title: "Affinity Diagram Legend",
-            text: "The affinity artifact supports the research synthesis and insight grouping.",
+            text: "How the research notes were grouped.",
             src: assetSources.noteful.affinityLegend,
             alt: "Noteful affinity diagram legend"
           },
@@ -359,23 +351,11 @@ const caseStudiesEn = [
         ]
       },
       {
-        id: "insights",
-        label: "Main Research Insights",
-        title: "Three insights drive the redesign.",
-        text:
-          "Users need useful and detailed feedback, proper visual/audio guidance, and more intuitive gamified learning interactions.",
-        cards: [
-          ["Useful & Detailed Feedback", "Users need explanations about what they did correctly or incorrectly."],
-          ["Guidance & Explanation", "Users need visual and audio guidance to feel confident in performance."],
-          ["General Design & Usability", "Users need intuitive, engaging experiences to stay motivated."]
-        ]
-      },
-      {
         id: "ideation",
-        label: "05 Ideation & Process",
-        title: "Ideas, sketches, and two rounds of testing led to iteration.",
-        text:
-          "The live case includes idea lists, initial sketching, two rounds of prototyping and testing, and before/after comparisons for lessons and feedback.",
+        label: "Iterations",
+        kicker: "Practice",
+        title: "Sketch, test, then test again.",
+        text: "Ideas became sketches, and sketches became prototypes that went through two rounds of testing.",
         media: [
           {
             title: "Ideation",
@@ -393,10 +373,11 @@ const caseStudiesEn = [
       },
       {
         id: "before-after",
-        label: "06 Before & After Lessons",
-        title: "The redesign makes progress and feedback visible.",
+        label: "Before & after",
+        kicker: "Review",
+        title: "Drag to compare.",
         text:
-          "Before, users lacked visual feedback and explanations. After, real-time visual feedback and more detailed results helped users understand mistakes and achievements.",
+          "Before, students saw little about their progress or their mistakes. After, they see it while they play and in more detail at the end.",
         media: [
           {
             title: "Rhythm Progress Before",
@@ -450,8 +431,9 @@ const caseStudiesEn = [
       },
       {
         id: "system",
-        label: "07 Design System",
-        title: "The work extends beyond screens into reusable lesson components.",
+        label: "Components",
+        kicker: "Tools",
+        title: "Parts for the lessons that come next.",
         text:
           "Progress bars, navigation headings, sample layouts, and lesson components prepare the system for future modules.",
         media: [
@@ -483,10 +465,10 @@ const caseStudiesEn = [
       },
       {
         id: "next-steps",
-        label: "08 Next Steps",
-        title: "Implementation and expansion.",
-        text:
-          "Next steps include working with Noteful developers to deliver the designs, designing additional lessons for different skill levels, and populating the design system for lessons outside the current scope.",
+        label: "Next steps",
+        kicker: "Encore",
+        title: "Hand it off, then grow it.",
+        text: "",
         cards: [
           ["Deliver the Designs", "Work with Noteful developers to implement the updated modules."],
           ["Different Skill Levels", "Design additional lesson screens for a wider range of learners."],
@@ -544,13 +526,14 @@ const caseStudiesEn = [
         alt: "MotionMend adaptive routine video"
       }
     ],
+    // MotionMend is told as a film about one at-home session: the gap, the patients, the idea,
+    // the film itself (four scenes), how the bands feel, then the lessons as end credits.
     sections: [
       {
         id: "background",
         label: "Background",
         title: "Spatial computing and IoT applied to at-home physical therapy.",
-        text:
-          "The project aimed to design a product using spatial computing and IoT technology to solve an existing business-domain problem in the near future. The team began with HomeLife and HealthCare, then narrowed into physical therapy patients.",
+        text: "",
         cards: [
           ["50 Million", "Americans seek physical therapy every year."],
           ["18% Increase", "Expected increase in the physical therapy market over the next decade."],
@@ -558,11 +541,11 @@ const caseStudiesEn = [
         ]
       },
       {
-        id: "problem",
-        label: "The Problem",
-        title: "At-home therapy needs guidance, correction, and motivation.",
+        id: "gap",
+        label: "The gap",
+        title: "Guidance comes once a week. The exercises don't.",
         text:
-          "Patients might hurt themselves, perform exercises incorrectly, or lose motivation from repetition. MotionMend keeps patients accountable and provides immersive guidance.",
+          "Patients get real-time guidance from their therapist about once a week. The rest of the work happens at home, alone.",
         cards: [
           ["Hurt Themselves", "Patients can injure themselves without immediate guidance."],
           ["Incorrect Exercise", "Patients may perform exercises incorrectly and slow recovery."],
@@ -571,33 +554,18 @@ const caseStudiesEn = [
         media: [
           {
             title: "Problem Scene",
-            text: "The live case illustrates the at-home guidance gap before presenting the outcome.",
+            text: "A patient doing exercises at home, with no one to check their form.",
             src: assetSources.motionmend.problemScene,
             alt: "MotionMend problem scene"
           }
         ]
       },
       {
-        id: "outcome",
-        label: "The Outcome",
-        title: "The product extends real-time office guidance into the home.",
-        text:
-          "MotionMend combines visual guidance, haptic warnings, wearable sensing, and post-session questions to support safer at-home therapy.",
-        media: [
-          {
-            title: "Outcome Scene",
-            text: "The outcome concept combines visual and tactile guidance.",
-            src: assetSources.motionmend.outcomeScene,
-            alt: "MotionMend outcome scene"
-          }
-        ]
-      },
-      {
         id: "research",
-        label: "Research",
-        title: "Research maps the current PT journey and patient barriers.",
+        label: "In their words",
+        title: "Patients want their therapist in the room.",
         text:
-          "The team identified four at-home physical therapy stages and three main issues from literature and patient conversations: physiological, safety, and engagement barriers.",
+          "The team mapped the four stages of at-home therapy. Reading and patient conversations surfaced three kinds of barrier: physiological, safety, and engagement.",
         quotes: [
           "My PT can make a decision in a moment about what exercise to do next simply through observation.",
           "The main experience at the PT's office is having them correct me physically hands-on.",
@@ -606,24 +574,24 @@ const caseStudiesEn = [
         media: [
           {
             title: "Current PT Process",
-            text: "Research into physical therapy identified the stages of at-home therapy.",
+            text: "The four stages of physical therapy, from the clinic to the home.",
             src: assetSources.motionmend.ptProcess,
             alt: "MotionMend current physical therapy process"
           },
           {
             title: "Research Problem Map",
-            text: "The artifact summarizes physiological, safety, and engagement barriers.",
+            text: "Physiological, safety, and engagement barriers.",
             src: assetSources.motionmend.researchMap,
             alt: "MotionMend research problem map"
           }
         ]
       },
       {
-        id: "synthesis",
-        label: "Synthesis & Ideate",
-        title: "The concept becomes real-time guidance for at-home PT.",
+        id: "idea",
+        label: "The idea",
+        title: "Bring the therapist's eye home.",
         text:
-          "The team explored how a mixed-reality product could give physical therapy patients real-time guidance compared with the current model of receiving guidance once a week.",
+          "Mixed reality shows each exercise in 3D. Wearable bands feel the movement. Together they give real-time guidance at home, instead of once a week.",
         media: [
           {
             title: "Design Opportunity",
@@ -636,19 +604,25 @@ const caseStudiesEn = [
             text: "Visual arrows help guide patients through PT exercises correctly.",
             src: assetSources.motionmend.guidedExercise,
             alt: "MotionMend guided exercise concept"
+          },
+          {
+            title: "Outcome Scene",
+            text: "The same exercise with visual and tactile guidance.",
+            src: assetSources.motionmend.outcomeScene,
+            alt: "MotionMend outcome scene"
           }
         ]
       },
       {
         id: "walkthrough",
-        label: "Design Walkthrough",
-        title: "Haptics, sensors, and questionnaires support the therapy loop.",
+        label: "How it feels",
+        title: "A language of vibrations.",
         text:
           "Wearable bands use gyroscopes, accelerometers, micro-location sensors, and vibration actuators to detect incorrect form and provide timely intervention.",
         media: [
           {
             title: "Final User Flow",
-            text: "The final flow explains how the patient enters and completes the at-home therapy session.",
+            text: "How a patient starts, completes, and closes an at-home session.",
             src: assetSources.motionmend.userFlow,
             alt: "MotionMend final user flow"
           },
@@ -704,10 +678,10 @@ const caseStudiesEn = [
       },
       {
         id: "reflection",
-        label: "Reflection",
-        title: "Future-facing design should augment current practice.",
+        label: "Lessons",
+        title: "Augment today's therapy. Don't replace it.",
         text:
-          "Inspired by Bill Buxton's long nose concept and Nick Foster's Future Mundane, the project focused on incremental improvements rather than pure futurism. The reflection also highlights aesthetic interaction and the team's first experience prototyping with movies.",
+          "Inspired by Bill Buxton's long nose concept and Nick Foster's Future Mundane, the project focused on incremental improvements rather than pure futurism.",
         cards: [
           ["Designing for the Future", "Use advanced technology to augment current physical therapy practice rather than replace it."],
           ["Aesthetic Interaction", "Make practical guidance feel pleasing and therapist-like."],
@@ -759,13 +733,14 @@ const caseStudiesEn = [
         alt: "Bumble Spots chat invite video"
       }
     ],
+    // Bumble Spots is told as a reframe: the brief against the reframe (CaseStudy.jsx), why
+    // people leave, who it's for, the idea, SPOTS itself, the critique, then other devices.
     sections: [
       {
         id: "background",
-        label: "01 Background",
+        label: "Background",
         title: "A premium-growth concept for Bumble's location feature.",
-        text:
-          "Bumble identified the precision of its location feature as a potential lever to improve paid subscription rates. Michael reframed the prompt from location accuracy into location-based matching value.",
+        text: "",
         cards: [
           ["50M+", "Active users on Bumble."],
           ["2.73M", "Premium users."],
@@ -773,33 +748,21 @@ const caseStudiesEn = [
         ]
       },
       {
-        id: "concept",
-        label: "02 Concept",
-        title: "SPOTS turn shared places into matching context.",
-        text:
-          "Users curate places they want to visit or enjoyed visiting, then connect with other users who also show interest in those places.",
-        cards: [
-          ["Explore SPOTS", "Users navigate spots through a map and search bar."],
-          ["Match by SPOTS", "Users browse people who share the same spots."],
-          ["Date Invites", "Users can send an official invite to a specific spot in chat."]
-        ]
-      },
-      {
         id: "research",
-        label: "03 Research",
-        title: "Premium-user frustration becomes the product opportunity.",
+        label: "Why people leave",
+        title: "Paying more didn't mean meeting the right people.",
         text:
-          "Michael looked into Reddit and Quora anecdotes to understand why dating-app users cancel premium subscriptions, including pricing, perceived value, feature usefulness, and match success.",
+          "Michael read Reddit and Quora threads on why people cancel dating-app premium plans: the price, the value, features that didn't help, and matches that didn't fit.",
         cards: [
           ["Overwhelmed", "Users feel overwhelmed by the quantity of users."],
           ["Frustrated", "Users are frustrated by lack of compatible matches."],
           ["Efficient Navigation", "Users want to navigate the match pool more efficiently."],
-          ["10% Desired Matches", "The live case frames only a small slice of the pool as desirable under premium."]
+          ["10% Desired Matches", "Only a small slice of the match pool feels desirable, even with premium."]
         ],
         media: [
           {
             title: "Research Synthesis",
-            text: "Research evidence from user anecdotes supports the premium opportunity.",
+            text: "User stories behind premium cancellations, grouped into themes.",
             src: assetSources.bumble.research,
             alt: "Bumble Spots research synthesis"
           }
@@ -807,8 +770,8 @@ const caseStudiesEn = [
       },
       {
         id: "persona",
-        label: "Persona",
-        title: "Jason Knight explains why location can be a meaningful matching signal.",
+        label: "Meet Jason",
+        title: "Jason has interests, not just a location.",
         text:
           "Jason is a 33-year-old accountant in Pittsburgh. Long workdays leave little time to meet people, but his interest in local galleries and craft shops gives Bumble a more meaningful way to surface compatible matches.",
         cards: [
@@ -818,27 +781,40 @@ const caseStudiesEn = [
         media: [
           {
             title: "Persona: Jason Knight",
-            text: "Persona goals and pain points stay paired with the persona section.",
+            text: "Jason's goals and pain points.",
             src: assetSources.bumble.persona,
             alt: "Bumble Spots persona Jason Knight"
           }
         ]
       },
       {
-        id: "ideation",
-        label: "04 Ideation",
-        title: "Location is reframed from proximity into shared meaning.",
+        id: "concept",
+        label: "The idea",
+        title: "Match on the places you share.",
         text:
-          "The how-might-we narrows the pool of potential matches by using specific locations users have in common so users are more likely to match with people who share similar interests.",
+          "…narrow the pool of potential matches using specific places people have in common, so they are more likely to match with people who share their interests?",
         cards: [
           ["Naturally Foster Connections", "Specific locations create shared interests and experiences."],
           ["Within a Reasonable Distance", "Location helps ensure people are plausibly close enough to meet."],
           ["Conversation Starters", "Places give matched users something concrete to talk about."]
+        ]
+      },
+      {
+        id: "critique",
+        label: "Critique",
+        title: "A critique pointed at four things to fix.",
+        text:
+          "A mid-fi prototype went to critique. The feedback became the to-do list for the final prototype.",
+        cards: [
+          ["Privacy", "How much of where someone goes should others see?"],
+          ["Categories", "Make place categories clear at a glance."],
+          ["Map", "Make the map and its recommendations easier to read."],
+          ["Profile detail", "Show the right amount of place detail on a profile."]
         ],
         media: [
           {
             title: "Mid-Fi Prototype",
-            text: "The mid-fi prototype belongs with critique and iteration, not final design.",
+            text: "The first full pass at SPOTS, before critique.",
             src: assetSources.bumble.conceptOverview,
             alt: "Bumble Spots mid-fi prototype overview"
           },
@@ -847,16 +823,7 @@ const caseStudiesEn = [
             text: "A later critique session led to feedback around privacy, categories, map recommendations, and profile detail.",
             src: assetSources.bumble.midFi,
             alt: "Bumble Spots critique prototype"
-          }
-        ]
-      },
-      {
-        id: "prototyping",
-        label: "05 Prototyping",
-        title: "The final prototype expands the SPOTS concept into full mobile flows.",
-        text:
-          "The final prototype covers browsing shared spots, map exploration, location detail, profile integration, and chat invitations.",
-        media: [
+          },
           {
             title: "Final Prototype Overview",
             text: "Map, spot detail, profile, and match flows explain the full feature.",
@@ -885,14 +852,13 @@ const caseStudiesEn = [
       },
       {
         id: "system",
-        label: "06 Design System",
-        title: "The work becomes a system across mobile, desktop, and watch.",
-        text:
-          "The live case includes design-system components plus multi-platform adaptation for desktop and Apple Watch.",
+        label: "Across devices",
+        title: "One feature, built to travel.",
+        text: "SPOTS is a set of reusable parts, so it adapts to a desktop browser and an Apple Watch.",
         media: [
           {
             title: "Design System Components",
-            text: "Reusable feature components show the work as a system.",
+            text: "Place, map, profile, and invite parts that every screen is built from.",
             src: assetSources.bumble.designSystem,
             alt: "Bumble Spots design system components"
           },
@@ -924,10 +890,9 @@ const caseStudiesEn = [
       },
       {
         id: "reflection",
-        label: "07 Reflection",
-        title: "The strongest product move was reframing the prompt.",
-        text:
-          "The live reflection explains how Michael moved beyond a narrow prompt around location accuracy toward broader subscription value, commonality-based matching, and the difference between a design system and a simple UI kit.",
+        label: "Lessons",
+        title: "The best move was questioning the brief.",
+        text: "",
         cards: [
           ["Problem Reframing", "Move beyond location precision into a broader premium-value strategy."],
           ["User Need", "Commonalities mattered more than mere proximity."],

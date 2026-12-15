@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { caseStudies } from "../data/siteContent.js";
 import BrandLogo from "./BrandLogo.jsx";
 import MediaFigure from "./MediaFigure.jsx";
@@ -44,22 +45,15 @@ const tldrContent = {
   }
 };
 
-function SectionHeading({ section, eyebrow = section.label }) {
-  return (
-    <header className="story-heading">
-      <p className="section-index">{eyebrow}</p>
-      <h2>{section.title}</h2>
-      <p>{section.text}</p>
-    </header>
-  );
-}
+const openerLabels = { nio: t("The short version"), noteful: t("The results"), motionmend: t("The short version"), bumble: t("The reframe") };
+const finalLabels = { nio: t("The drive"), noteful: t("The lessons"), motionmend: t("The film"), bumble: "SPOTS" };
 
 // Chapters for the sidebar, toolbar and View menu. CaseDesk sorts them into page order.
 export function caseChapters(project) {
   return [
-    { id: "tldr", label: t("Summary") },
+    { id: "tldr", label: openerLabels[project.slug] || t("Summary") },
     { id: "overview", label: t("Overview") },
-    { id: "final-design", label: t("Final design") },
+    { id: "final-design", label: finalLabels[project.slug] || t("Final design") },
     ...project.sections.map((section) => ({ id: section.id, label: section.label.replace(/^[0-9]+\s*/, "") })),
   ];
 }
@@ -84,37 +78,6 @@ function DetailRail({ project, chapters, active, onChapter }) {
         ))}
       </nav>
     </aside>
-  );
-}
-
-// Key numbers as small desktop widgets: "+38% positive remarks" → a big figure over its label.
-const METRIC = /^([+\-~<>]?\$?[\d.,]+[%KMB]?\+?)\s+(.+)$/;
-function MetricStrip({ metrics, className = "" }) {
-  return (
-    <div className={`metric-strip metric-widgets ${className}`.trim()}>
-      {metrics.map((metric) => {
-        const [, figure, label] = metric.match(METRIC) || [];
-        return (
-          <span className={`metric-widget${figure ? "" : " is-text"}`} key={metric}>
-            {figure ? <><b>{figure}</b><small>{label}</small></> : <b>{metric}</b>}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
-
-function InsightCards({ cards, className = "" }) {
-  return (
-    <div className={`insight-cards ${className}`.trim()}>
-      {cards.map(([title, text], index) => (
-        <article className="insight-card" key={title}>
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </article>
-      ))}
-    </div>
   );
 }
 
@@ -150,43 +113,6 @@ function MediaSet({ items, className = "", priority = false }) {
         );
       })}
     </div>
-  );
-}
-
-// A connected, numbered 3-step "loop" — used to state a product concept as a sequence.
-function ConceptLoop({ cards, kickers }) {
-  return (
-    <ol className="concept-loop">
-      {cards.map(([title, text], index) => (
-        <li className="concept-step" key={title}>
-          <span className="concept-step-num">{String(index + 1).padStart(2, "0")}</span>
-          <span className="concept-step-kicker">{kickers[index]}</span>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-// Final-design moments as a numbered, cinematic vertical sequence.
-function FinalSequence({ items, kickers, setClassName }) {
-  return (
-    <ol className="final-sequence">
-      {items.map((item, index) => (
-        <li className="final-moment" key={item.title}>
-          <div className="final-moment-head">
-            <span className="final-moment-num">{String(index + 1).padStart(2, "0")}</span>
-            <span className="final-moment-kicker">{kickers[index]}</span>
-          </div>
-          <MediaFigure
-            item={item}
-            priority={index === 0}
-            className={getMediaRoleClasses(item, setClassName, index === 0)}
-          />
-        </li>
-      ))}
-    </ol>
   );
 }
 
@@ -226,84 +152,6 @@ function PrincipleEvidence({ cards, media, groups, setClassName }) {
           </div>
         </article>
       ))}
-    </div>
-  );
-}
-
-// Big-number scoreboard for outcome metrics — leads a results-driven story with impact.
-function StatScoreboard({ cards, values }) {
-  return (
-    <div className="stat-scoreboard">
-      {cards.map(([title, text], index) => (
-        <article className="stat-tile" key={title}>
-          <span className="stat-value">{values[index]}</span>
-          <b>{title}</b>
-          <p>{text}</p>
-        </article>
-      ))}
-    </div>
-  );
-}
-
-// Before → After transformations, each labeled by subject with the shift called out.
-function BeforeAfter({ media, groups }) {
-  return (
-    <div className="before-after">
-      {groups.map((group) => (
-        <div className="ba-pair" key={group.label}>
-          <span className="ba-subject">{group.label}</span>
-          <div className="ba-frames">
-            <div className="ba-frame">
-              <span className="ba-tag">{t("Before")}</span>
-              <MediaFigure item={media[group.before]} hideCaption />
-            </div>
-            <span className="ba-arrow" aria-hidden="true">→</span>
-            <div className="ba-frame">
-              <span className="ba-tag ba-tag--after">{t("After")}</span>
-              <MediaFigure item={media[group.after]} hideCaption />
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// Four therapy moments framed as a repeating loop: equal numbered stages that cycle back.
-function CareLoop({ items, phases }) {
-  return (
-    <div className="care-loop-cycle">
-      <ol className="care-stages">
-        {items.map((item, index) => (
-          <li className="care-stage" key={item.title}>
-            <div className="care-stage-head">
-              <span className="care-stage-num">{String(index + 1).padStart(2, "0")}</span>
-              <span className="care-stage-phase">{phases[index]}</span>
-            </div>
-            <MediaFigure item={item} priority={index === 0} className="care-loop-figure" />
-          </li>
-        ))}
-      </ol>
-      <p className="care-loop-repeat">
-        <span aria-hidden="true">↻</span> {t("Each routine adapts to the last — then the loop begins again.")}
-      </p>
-    </div>
-  );
-}
-
-// Editorial "brief → reframe" pivot — the intellectual move at the heart of the project.
-function ReframePivot({ from, to }) {
-  return (
-    <div className="reframe-pivot">
-      <div className="reframe-side reframe-from">
-        <span className="reframe-tag">{t("The brief")}</span>
-        <p>{from}</p>
-      </div>
-      <span className="reframe-arrow" aria-hidden="true">→</span>
-      <div className="reframe-side reframe-to">
-        <span className="reframe-tag">{t("The reframe")}</span>
-        <p>{to}</p>
-      </div>
     </div>
   );
 }
@@ -371,155 +219,373 @@ function GetInfo({ project, onChapter }) {
   );
 }
 
+// ——— NIO: told as one commute. A road with stops runs through the whole story: across the
+// summary, across the idea, and down the final design, where each stop is one moment of a drive.
+
+function NioHeading({ index, section, label = section.label, title = section.title, text = section.text }) {
+  return (
+    <header className="nio-heading">
+      <p className="nio-heading-label"><span>{String(index).padStart(2, "0")}</span>{label}</p>
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </header>
+  );
+}
+
+// The summary as a short trip: four stops from the problem to why it matters, facts below.
+function NioTrip({ project, onChapter }) {
+  const quick = tldrContent.nio;
+  return (
+    <section className="nio-trip" id="tldr" aria-labelledby="nio-trip-title">
+      <div className="nio-trip-head">
+        <div>
+          <p>{project.type} · {quick.label}</p>
+          <h2 id="nio-trip-title">{t("The short version")}</h2>
+        </div>
+        <button type="button" className="nio-trip-jump" onClick={() => onChapter("final-design")}>
+          {t("Jump to final design")} <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <ol className="nio-route nio-route--trip">
+        {quick.points.map(([title, text]) => (
+          <li key={title}><b>{title}</b><p>{text}</p></li>
+        ))}
+      </ol>
+      <dl className="nio-trip-facts">
+        <div><dt>{t("Role")}</dt><dd>{project.role}</dd></div>
+        <div><dt>{t("Team")}</dt><dd>{project.team}</dd></div>
+        <div><dt>{t("Timeline")}</dt><dd>{project.timeline}</dd></div>
+        <div><dt>{t("Tools")}</dt><dd>{project.tools}</dd></div>
+      </dl>
+    </section>
+  );
+}
+
 function NioStory({ project }) {
-  const context = getSection(project, "context");
-  const problem = getSection(project, "problem-solution");
-  const research = getSection(project, "research");
-  const insights = getSection(project, "insights");
-  const ideation = getSection(project, "ideation");
-  const breakdown = getSection(project, "breakdown");
-  const reflection = getSection(project, "reflection");
+  const why = getSection(project, "why-car");
+  const drivers = getSection(project, "drivers");
+  const concept = getSection(project, "concept");
+  const rules = getSection(project, "rules");
+  const process = getSection(project, "process");
+  const lessons = getSection(project, "reflection");
+  const stops = [t("Explore"), t("Remind"), t("Recommend"), t("Act")];
 
   return (
     <>
-      <section className="story-intro nio-intro" id="overview">
-        <p className="section-index">{t("Opportunity")}</p>
-        <h2>{project.summary}</h2>
-        <p>{project.description}</p>
-        <MetricStrip metrics={project.metrics} />
+      <section className="nio-chapter nio-why" id={why.id}>
+        <NioHeading index={1} section={why} />
+        <ul className="nio-dash" aria-label={t("What made in-car services worth exploring")}>
+          {why.cards.map(([title, text]) => (
+            <li key={title}><i aria-hidden="true" /><b>{title}</b><p>{text}</p></li>
+          ))}
+        </ul>
+        <p className="nio-aside">{t("Who it's for")}</p>
+        <MediaSet items={why.media} className="persona-pair nio-personas" />
       </section>
 
-      <section className="story-chapter nio-context" id={context.id}>
-        <SectionHeading section={context} />
-        <InsightCards cards={context.cards} className="nio-focus" />
+      <section className="nio-chapter nio-drivers" id={drivers.id}>
+        <NioHeading index={2} section={drivers} />
+        <blockquote className="nio-pull">{project.summary}</blockquote>
+        <ol className="nio-needs">
+          {drivers.cards.map(([title, text]) => (
+            <li key={title}><b>{title}</b><p>{text}</p></li>
+          ))}
+        </ol>
       </section>
 
-      <section className="story-chapter nio-concept" id={problem.id}>
-        <div className="story-heading">
-          <p className="section-index">{t("02 The concept")}</p>
-          <h2>{problem.title}</h2>
-          <p>{problem.text}</p>
-        </div>
-        <ConceptLoop cards={problem.cards} kickers={[t("Record"), t("Recommend"), t("Remind")]} />
+      <section className="nio-chapter nio-idea" id={concept.id}>
+        <NioHeading index={3} section={concept} />
+        <ol className="nio-route nio-route--idea">
+          {concept.cards.map(([title, text], index) => (
+            <li key={title}>
+              <span className="nio-route-kicker">{[t("Record"), t("Recommend"), t("Remind")][index]}</span>
+              <b>{title}</b>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="story-chapter nio-final" id="final-design">
-        <div className="story-heading">
-          <p className="section-index">{t("03 Final design")}</p>
-          <h2>{project.outcome}</h2>
-          <p>{t("The final concept plays out as a sequence of natural in-car moments: notice a place, save the intent, and return to it when the route and timing make sense.")}</p>
-        </div>
-        <FinalSequence items={project.finalMedia} kickers={[t("Explore"), t("Remind"), t("Recommend"), t("Act")]} setClassName="nio-final-rail" />
+      <section className="nio-chapter nio-drive" id="final-design">
+        <NioHeading
+          index={4}
+          section={{}}
+          label={t("The drive")}
+          title={t("One commute, four moments.")}
+          text={t("Notice a place, save it, and come back to it when the route and timing make sense.")}
+        />
+        <ol className="nio-road">
+          {project.finalMedia.map((item, index) => (
+            <li className="nio-stop" key={item.title}>
+              <p className="nio-stop-name"><span>{String(index + 1).padStart(2, "0")}</span>{stops[index]}<em>{item.title}</em></p>
+              <MediaFigure item={item} priority={index === 0} hideCaption className="nio-stop-screen" />
+              <div className="nio-talk">
+                <p className="nio-say nio-say--driver"><span>{t("Driver")}</span>{item.driver}</p>
+                <p className="nio-say nio-say--nomi"><span>NOMI</span>{item.nomi}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="nio-arrive"><span aria-hidden="true" />{t("Arrived: the plan the driver made in passing is now on the route.")}</p>
       </section>
 
-      <section className="story-chapter nio-research" id={research.id}>
-        <SectionHeading section={research} />
-        <InsightCards cards={research.cards} className="insight-triptych" />
-        <MediaSet items={research.media} className="persona-pair" />
-      </section>
-
-      <section className="story-chapter nio-insights" id={insights.id}>
-        <SectionHeading section={insights} />
-        <InsightCards cards={insights.cards} className="insight-triptych" />
-      </section>
-
-      <section className="story-chapter nio-ideation" id={ideation.id}>
-        <SectionHeading section={ideation} />
-        <MediaSet items={ideation.media.slice(0, 1)} className="journey-hero" />
-        <div className="flow-note"><b>{t("From broad service space to a commute-specific loop")}</b><span>{t("The journey becomes three connected service flows: explore, remember, and act.")}</span></div>
-        <FlowTriptych items={ideation.media.slice(1, 4)} labels={[t("Explore"), t("Remember"), t("Act")]} />
-        <p className="strip-label">{t("Prototype iterations before the final flow")}</p>
-        <MediaSet items={ideation.media.slice(4)} className="nio-iteration-strip" />
-      </section>
-
-      <section className="story-chapter nio-breakdown" id={breakdown.id}>
-        <SectionHeading section={breakdown} />
+      <section className="nio-chapter nio-rules" id={rules.id}>
+        <NioHeading index={5} section={rules} />
         <PrincipleEvidence
-          cards={breakdown.cards}
-          media={breakdown.media}
+          cards={rules.cards}
+          media={rules.media}
           groups={[{ card: 0, media: [0, 1] }, { card: 1, media: [2] }, { card: 2, media: [3, 4] }]}
           setClassName="nio-breakdown"
         />
       </section>
 
-      <section className="story-chapter reflection-note" id={reflection.id}>
-        <SectionHeading section={reflection} />
-        <InsightCards cards={reflection.cards} />
+      <section className="nio-chapter nio-process" id={process.id}>
+        <NioHeading index={6} section={process} />
+        <MediaSet items={process.media.slice(0, 1)} className="journey-hero" />
+        <p className="nio-aside">{t("The journey became three flows, one for each stop")}</p>
+        <FlowTriptych items={process.media.slice(1, 4)} labels={[t("Explore"), t("Remember"), t("Act")]} />
+        <details className="nio-more">
+          <summary>{t("Show prototype iterations")}</summary>
+          <MediaSet items={process.media.slice(4)} className="nio-iteration-strip" />
+        </details>
+      </section>
+
+      <section className="nio-chapter nio-lessons" id={lessons.id}>
+        <NioHeading index={7} section={lessons} />
+        <ol className="nio-lesson-list">
+          {lessons.cards.map(([title, text]) => (
+            <li key={title}><b>{title}</b><p>{text}</p></li>
+          ))}
+        </ol>
       </section>
     </>
   );
 }
 
+// A chapter heading shared by Noteful, MotionMend and Bumble. Each study styles it its own way.
+function ChapterHeading({ tone, index, kicker, section, title = section.title, text = section.text, label = section.label }) {
+  return (
+    <header className={`ch-heading ch-heading--${tone}`}>
+      <p className="ch-heading-label">
+        <span>{String(index).padStart(2, "0")}</span>
+        {kicker ? <>{kicker}<em>{label}</em></> : label}
+      </p>
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </header>
+  );
+}
+
+function FactList({ project, className }) {
+  return (
+    <dl className={className}>
+      <div><dt>{t("Role")}</dt><dd>{project.role}</dd></div>
+      <div><dt>{t("Team")}</dt><dd>{project.team}</dd></div>
+      <div><dt>{t("Timeline")}</dt><dd>{project.timeline}</dd></div>
+      <div><dt>{t("Tools")}</dt><dd>{project.tools}</dd></div>
+    </dl>
+  );
+}
+
+function NumberedList({ cards, className = "" }) {
+  return (
+    <ol className={`ch-list ${className}`.trim()}>
+      {cards.map(([title, text]) => <li key={title}><b>{title}</b><p>{text}</p></li>)}
+    </ol>
+  );
+}
+
+// ——— Noteful: told as a music lesson. The results open the page as a score; each chapter is a
+// step of a lesson (warm-up, listen, practice, perform, review), and staff lines run through it.
+
+function NotefulScore({ project, onChapter }) {
+  const quick = tldrContent.noteful;
+  const meters = [
+    { label: t("Rhythm lessons"), from: 44, to: 89 },
+    { label: t("Sing-back lessons"), from: 33, to: 89 }
+  ];
+  return (
+    <section className="nf-score" id="tldr" aria-labelledby="nf-score-title">
+      <div className="nf-score-head">
+        <div>
+          <p>{project.type} · {quick.label}</p>
+          <h2 id="nf-score-title">{t("The results")}</h2>
+        </div>
+        <button type="button" className="nf-jump" onClick={() => onChapter("final-design")}>
+          {t("Watch the lessons")} <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <div className="nf-score-body">
+        <div className="nf-meters">
+          <p className="nf-meters-title">{t("Module success rate")}</p>
+          {meters.map((meter) => (
+            <div className="nf-meter" key={meter.label}>
+              <b>{meter.label}</b>
+              <div className="nf-meter-row">
+                <span className="nf-meter-tag">{t("Before")}</span>
+                <span className="nf-meter-track"><i style={{ width: `${meter.from}%` }} /></span>
+                <span className="nf-meter-value">{meter.from}%</span>
+              </div>
+              <div className="nf-meter-row is-after">
+                <span className="nf-meter-tag">{t("After")}</span>
+                <span className="nf-meter-track"><i style={{ width: `${meter.to}%` }} /></span>
+                <span className="nf-meter-value">{meter.to}%</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="nf-remarks">
+          <p className="nf-meters-title">{t("What testers said")}</p>
+          <div className="nf-remark is-up"><b>+38%</b><span>{t("more positive remarks, like “easy”, “clear”, and “helpful”")}</span></div>
+          <div className="nf-remark is-down"><b>−41%</b><span>{t("fewer negative remarks, like “confused”, “unsure”, and “difficult”")}</span></div>
+        </div>
+      </div>
+      <div className="nf-score-story">
+        {quick.points.slice(0, 2).map(([title, text]) => (
+          <p key={title}><b>{title}</b>{text}</p>
+        ))}
+      </div>
+      <FactList project={project} className="nf-facts" />
+    </section>
+  );
+}
+
+// Drag the handle to wipe between a lesson screen before and after the redesign.
+function CompareSlider({ media, pairs }) {
+  const [pair, setPair] = useState(0);
+  const [split, setSplit] = useState(50);
+  const dragTo = (event) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    setSplit(Math.round(Math.min(100, Math.max(0, ((event.clientX - box.left) / box.width) * 100))));
+  };
+  const before = media[pairs[pair].before];
+  const after = media[pairs[pair].after];
+  return (
+    <div className="nf-compare">
+      <div className="nf-compare-tabs" role="tablist" aria-label={t("Lesson screens")}>
+        {pairs.map((item, index) => (
+          <button
+            type="button"
+            role="tab"
+            key={item.label}
+            aria-selected={index === pair}
+            className={index === pair ? "is-active" : undefined}
+            onClick={() => { setPair(index); setSplit(50); }}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <div
+        className="nf-compare-stage"
+        style={{ "--split": `${split}%` }}
+        onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); dragTo(event); }}
+        onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) dragTo(event); }}
+      >
+        <img src={after.src} alt={after.alt} loading="lazy" />
+        <img className="nf-compare-before" src={before.src} alt={before.alt} loading="lazy" />
+        <span className="nf-compare-line" aria-hidden="true"><i>⟷</i></span>
+        <span className="nf-compare-tag">{t("Before")}</span>
+        <span className="nf-compare-tag is-after">{t("After")}</span>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={split}
+          onChange={(event) => setSplit(Number(event.target.value))}
+          aria-label={t("Drag to compare before and after")}
+        />
+      </div>
+      <div className="nf-compare-notes">
+        <p><b>{t("Before")}</b>{before.text}</p>
+        <p><b>{t("After")}</b>{after.text}</p>
+      </div>
+    </div>
+  );
+}
+
 function NotefulStory({ project }) {
-  const background = getSection(project, "background");
   const problem = getSection(project, "problem");
-  const solution = getSection(project, "solution");
   const research = getSection(project, "research");
-  const insights = getSection(project, "insights");
   const ideation = getSection(project, "ideation");
   const comparison = getSection(project, "before-after");
   const system = getSection(project, "system");
   const next = getSection(project, "next-steps");
+  const helpers = getSection(project, "results").media;
+  const [rhythmRight, rhythmWrong, singRight, singWrong] = project.finalMedia;
+  const tracks = [
+    { name: t("Rhythm tapping"), takes: [rhythmRight, rhythmWrong] },
+    { name: t("Sing-back"), takes: [singRight, singWrong] }
+  ];
 
   return (
     <>
-      <section className="story-intro noteful-intro" id="overview">
-        <p className="section-index">{t("Learning experience redesign")}</p>
-        <h2>{project.summary}</h2>
-        <p>{project.description}</p>
-        <MetricStrip metrics={project.metrics} />
-      </section>
-
-      <section className="story-chapter noteful-background" id={background.id}>
-        <SectionHeading section={background} />
-        <InsightCards cards={background.cards} />
-      </section>
-
-      <section className="story-chapter noteful-problem" id={problem.id}>
-        <div className="problem-copy"><SectionHeading section={problem} /></div>
+      <section className="ch-chapter nf-chapter" id={problem.id}>
+        <ChapterHeading tone="nf" index={1} kicker={problem.kicker} section={problem} />
         <MediaSet items={problem.media} className="journey-hero" />
       </section>
 
-      <section className="story-chapter noteful-solution" id={solution.id}>
-        <SectionHeading section={solution} />
-        <StatScoreboard cards={solution.cards} values={["+38%", "−41%", "44→89%", "33→89%"]} />
-        <MediaSet items={solution.media} className="lesson-support" />
-      </section>
-
-      <section className="story-chapter lesson-theater" id="final-design">
-        <div className="story-heading">
-          <p className="section-index">{t("Final learning loops")}</p>
-          <h2>{project.outcome}</h2>
-          <p>{t("Instead of presenting static screens, the lesson experience stays in motion so the relationship between prompt, action, feedback, and recovery is visible.")}</p>
+      <section className="ch-chapter nf-chapter" id={research.id}>
+        <ChapterHeading tone="nf" index={2} kicker={research.kicker} section={research} />
+        <div className="nf-quotes">
+          {research.quotes.map((quote) => <blockquote key={quote}>{quote}</blockquote>)}
         </div>
-        <MediaSet items={project.finalMedia} className="lesson-video-grid" priority />
+        <p className="ch-aside">{t("What we heard, in three bars")}</p>
+        <ol className="nf-measures">
+          {research.cards.map(([title, text]) => <li key={title}><b>{title}</b><p>{text}</p></li>)}
+        </ol>
+        <details className="ch-more">
+          <summary>{t("Show the affinity diagram")}</summary>
+          <MediaSet items={research.media} className="affinity-stack" />
+        </details>
       </section>
 
-      <section className="story-chapter noteful-research" id={research.id}>
-        <div className="research-evidence">
-          <SectionHeading section={research} />
-          <div className="quote-list">
-            {research.quotes.map((quote) => <blockquote key={quote}>{quote}</blockquote>)}
-          </div>
-        </div>
-        <MediaSet items={research.media} className="affinity-stack" />
-      </section>
-
-      <section className="story-chapter noteful-insights" id={insights.id}>
-        <SectionHeading section={insights} />
-        <InsightCards cards={insights.cards} className="insight-triptych" />
-      </section>
-
-      <section className="story-chapter noteful-process" id={ideation.id}>
-        <SectionHeading section={ideation} />
+      <section className="ch-chapter nf-chapter" id={ideation.id}>
+        <ChapterHeading tone="nf" index={3} kicker={ideation.kicker} section={ideation} />
         <MediaSet items={ideation.media} className="process-spread" />
       </section>
 
-      <section className="story-chapter comparison-lab" id={comparison.id}>
-        <SectionHeading section={comparison} />
-        <BeforeAfter
+      <section className="ch-chapter nf-chapter nf-perform" id="final-design">
+        <ChapterHeading
+          tone="nf"
+          index={4}
+          kicker={t("Perform")}
+          section={{}}
+          label={t("The lessons")}
+          title={t("Play it right. Play it wrong. Both teach.")}
+          text={t("Each lesson is shown twice: once played right, and once with a mistake, to show how the lesson helps the student recover.")}
+        />
+        {tracks.map((track) => (
+          <div className="nf-track" key={track.name}>
+            <h3 className="nf-track-name">{track.name}</h3>
+            <div className="nf-takes">
+              {track.takes.map((item, index) => (
+                <figure className="nf-take" key={item.title}>
+                  <span className={`nf-take-tag${index ? " is-miss" : ""}`}>{index ? t("With a mistake") : t("Played right")}</span>
+                  <MediaFigure item={item} hideCaption className="nf-take-video" />
+                  <figcaption>{item.text}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p className="ch-aside">{t("Two ways back in")}</p>
+        <div className="nf-takes nf-helpers">
+          {helpers.map((item) => (
+            <figure className="nf-take" key={item.title}>
+              <span className="nf-take-tag is-help">{item.title}</span>
+              <MediaFigure item={item} hideCaption className="nf-take-video" />
+              <figcaption>{item.text}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="ch-chapter nf-chapter" id={comparison.id}>
+        <ChapterHeading tone="nf" index={5} kicker={comparison.kicker} section={comparison} />
+        <CompareSlider
           media={comparison.media}
-          groups={[
+          pairs={[
             { label: t("Rhythm · Progress"), before: 0, after: 1 },
             { label: t("Sing-back · Progress"), before: 2, after: 3 },
             { label: t("Rhythm · Feedback"), before: 4, after: 5 },
@@ -528,181 +594,304 @@ function NotefulStory({ project }) {
         />
       </section>
 
-      <section className="story-chapter noteful-system" id={system.id}>
-        <SectionHeading section={system} />
+      <section className="ch-chapter nf-chapter" id={system.id}>
+        <ChapterHeading tone="nf" index={6} kicker={system.kicker} section={system} />
         <MediaSet items={system.media} className="component-shelf" />
       </section>
 
-      <section className="story-chapter reflection-note" id={next.id}>
-        <SectionHeading section={next} />
-        <InsightCards cards={next.cards} />
+      <section className="ch-chapter nf-chapter" id={next.id}>
+        <ChapterHeading tone="nf" index={7} kicker={next.kicker} section={next} />
+        <NumberedList cards={next.cards} className="nf-list" />
       </section>
     </>
+  );
+}
+
+// ——— MotionMend: told as a short film about one at-home session. A film slate opens it, the
+// final design plays as four scenes on a film strip, and the lessons roll as end credits.
+
+function MotionSlate({ project, onChapter }) {
+  const quick = tldrContent.motionmend;
+  const stats = getSection(project, "background").cards;
+  return (
+    <section className="mm-slate" id="tldr" aria-labelledby="mm-slate-title">
+      <div className="mm-slate-stripes" aria-hidden="true" />
+      <div className="mm-slate-head">
+        <div>
+          <p>{project.type} · {quick.label}</p>
+          <h2 id="mm-slate-title">{project.title}</h2>
+        </div>
+        <button type="button" className="mm-jump" onClick={() => onChapter("final-design")}>
+          {t("Watch the film")} <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <p className="mm-logline"><span>{t("Logline")}</span>{project.summary}</p>
+      <div className="mm-slate-points">
+        {quick.points.map(([title, text]) => <p key={title}><b>{title}</b>{text}</p>)}
+      </div>
+      <div className="mm-slate-stats">
+        {stats.map(([value, text]) => <p key={value}><b>{value}</b>{text}</p>)}
+      </div>
+      <FactList project={project} className="mm-slate-facts" />
+    </section>
   );
 }
 
 function MotionMendStory({ project }) {
-  const background = getSection(project, "background");
-  const problem = getSection(project, "problem");
-  const outcome = getSection(project, "outcome");
+  const gap = getSection(project, "gap");
   const research = getSection(project, "research");
-  const synthesis = getSection(project, "synthesis");
+  const idea = getSection(project, "idea");
   const walkthrough = getSection(project, "walkthrough");
   const reflection = getSection(project, "reflection");
+  const [flow, warning, warningMotion, direction, directionMotion, question, survey, calibrate, modified] = walkthrough.media;
+  const days = [t("Mon"), t("Tue"), t("Wed"), t("Thu"), t("Fri"), t("Sat"), t("Sun")];
+  const scenes = [t("Show up"), t("Guide"), t("Correct"), t("Adapt")];
+  const signals = [
+    { name: t("Warning"), what: t("Something is wrong with your form."), still: warning, motion: warningMotion, pulse: "warn" },
+    { name: t("Direction"), what: t("Move this way to fix it."), still: direction, motion: directionMotion, pulse: "dir" }
+  ];
+  const session = [
+    [t("Before you start"), calibrate],
+    [t("Before you start"), question],
+    [t("After you finish"), survey],
+    [t("Next time"), modified]
+  ];
 
   return (
     <>
-      <section className="story-intro motion-intro" id="overview">
-        <p className="section-index">{t("At-home care loop")}</p>
-        <h2>{project.summary}</h2>
-        <p>{project.description}</p>
-        <MetricStrip metrics={project.metrics} />
-      </section>
-
-      <section className="story-chapter motion-background" id={background.id}>
-        <SectionHeading section={background} />
-        <InsightCards cards={background.cards} className="market-signal" />
-      </section>
-
-      <section className="story-chapter motion-problem" id={problem.id}>
-        <div><SectionHeading section={problem} /><InsightCards cards={problem.cards} /></div>
-        <MediaSet items={problem.media} className="scene-plate" />
-      </section>
-
-      <section className="story-chapter motion-outcome" id={outcome.id}>
-        <SectionHeading section={outcome} />
-        <MediaSet items={outcome.media} className="scene-plate" />
-      </section>
-
-      <section className="story-chapter care-loop" id="final-design">
-        <div className="story-heading">
-          <p className="section-index">{t("Product concept movie")}</p>
-          <h2>{project.outcome}</h2>
-          <p>{t("These four moments explain the full care loop, from showing up to adapting the next routine, in the language of a motion prototype.")}</p>
+      <section className="ch-chapter mm-chapter" id={gap.id}>
+        <ChapterHeading tone="mm" index={1} section={gap} />
+        <ol className="mm-week" aria-label={t("A week of physical therapy")}>
+          {days.map((day, index) => (
+            <li key={day} className={index === 0 ? "is-visit" : undefined}>
+              <b>{day}</b>
+              <span>{index === 0 ? t("PT visit, with guidance") : t("At home, alone")}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mm-risks">
+          {gap.cards.map(([title, text]) => <p key={title}><b>{title}</b>{text}</p>)}
         </div>
-        <CareLoop items={project.finalMedia} phases={[t("Show up"), t("Guide"), t("Correct"), t("Adapt")]} />
+        <MediaSet items={gap.media} className="scene-plate" />
       </section>
 
-      <section className="story-chapter motion-research" id={research.id}>
-        <div className="research-evidence"><SectionHeading section={research} /><div className="quote-list">{research.quotes.map((quote) => <blockquote key={quote}>{quote}</blockquote>)}</div></div>
+      <section className="ch-chapter mm-chapter" id={research.id}>
+        <ChapterHeading tone="mm" index={2} section={research} />
+        <div className="mm-quotes">
+          {research.quotes.map((quote) => <blockquote key={quote}>{quote}</blockquote>)}
+        </div>
         <MediaSet items={research.media} className="research-plates" />
       </section>
 
-      <section className="story-chapter motion-synthesis" id={synthesis.id}>
-        <SectionHeading section={synthesis} />
-        <MediaSet items={synthesis.media} className="concept-pair" />
+      <section className="ch-chapter mm-chapter" id={idea.id}>
+        <ChapterHeading tone="mm" index={3} section={idea} />
+        <MediaSet items={idea.media.slice(0, 2)} className="concept-pair" />
+        <p className="ch-aside">{t("The same room, with MotionMend")}</p>
+        <MediaSet items={idea.media.slice(2)} className="scene-plate" />
       </section>
 
-      <section className="story-chapter motion-walkthrough" id={walkthrough.id}>
-        <SectionHeading section={walkthrough} />
-        <MediaSet items={walkthrough.media.slice(0, 1)} className="journey-hero" />
-        <div className="flow-note"><b>{t("Detect form, guide correction, learn from the session")}</b><span>{t("The interface, wearable, and follow-up questions form one connected therapeutic interaction.")}</span></div>
-        <MediaSet items={walkthrough.media.slice(1)} className="therapy-detail-grid" />
+      <section className="ch-chapter mm-chapter mm-film" id="final-design">
+        <ChapterHeading
+          tone="mm"
+          index={4}
+          section={{}}
+          label={t("The film")}
+          title={t("One session, in four scenes.")}
+          text={t("The team prototyped MotionMend as a short film. Each scene is one moment of an at-home session.")}
+        />
+        <ol className="mm-strip">
+          {project.finalMedia.map((item, index) => (
+            <li className="mm-frame" key={item.title}>
+              <p className="mm-frame-slate"><span>{tf("Scene {n}", { n: String(index + 1).padStart(2, "0") })}</span>{scenes[index]}</p>
+              <MediaFigure item={item} priority={index === 0} hideCaption className="mm-frame-video" />
+              <p className="mm-frame-caption"><b>{item.title}</b>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mm-repeat"><span aria-hidden="true">↻</span>{t("Each routine adapts to the last — then the loop begins again.")}</p>
       </section>
 
-      <section className="story-chapter reflection-note" id={reflection.id}>
-        <SectionHeading section={reflection} />
-        <InsightCards cards={reflection.cards} />
+      <section className="ch-chapter mm-chapter" id={walkthrough.id}>
+        <ChapterHeading tone="mm" index={5} section={walkthrough} />
+        <p className="ch-aside">{t("Sensation legend")}</p>
+        <div className="mm-legend">
+          {signals.map((signal) => (
+            <article className="mm-signal" key={signal.name}>
+              <div className="mm-signal-key">
+                <span className={`mm-pulse mm-pulse--${signal.pulse}`} aria-hidden="true"><i /><i /><i /></span>
+                <b>{signal.name}</b>
+                <p>{signal.what}</p>
+                <small>{signal.still.text}</small>
+              </div>
+              <MediaFigure item={signal.still} hideCaption className="mm-signal-still" />
+              <MediaFigure item={signal.motion} hideCaption className="mm-signal-motion" />
+            </article>
+          ))}
+        </div>
+        <p className="ch-aside">{t("Around the exercise")}</p>
+        <MediaSet items={[flow]} className="journey-hero" />
+        <ol className="mm-session">
+          {session.map(([when, item], index) => (
+            <li key={item.title}>
+              <span>{String(index + 1).padStart(2, "0")} · {when}</span>
+              <MediaFigure item={item} hideCaption className="mm-session-video" />
+              <b>{item.title}</b>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="ch-chapter mm-chapter mm-credits" id={reflection.id}>
+        <ChapterHeading tone="mm" index={6} section={reflection} />
+        <ol className="mm-credit-list">
+          {reflection.cards.map(([title, text]) => <li key={title}><b>{title}</b><p>{text}</p></li>)}
+        </ol>
+        <p className="mm-credit-end">{tf("A film by {team}, made in {time}.", { team: project.team, time: project.timeline })}</p>
       </section>
     </>
   );
 }
 
+// ——— Bumble Spots: told as a reframe. The brief is crossed out and rewritten at the top, research
+// is pinned up as notes, Jason appears as a profile, and SPOTS plays on three phones.
+
+function BumbleReframe({ project, onChapter }) {
+  const quick = tldrContent.bumble;
+  const stats = getSection(project, "background").cards;
+  return (
+    <section className="bb-reframe" id="tldr" aria-labelledby="bb-reframe-title">
+      <div className="bb-reframe-head">
+        <div>
+          <p>{project.type} · {quick.label}</p>
+          <h2 id="bb-reframe-title">{t("The reframe")}</h2>
+        </div>
+        <button type="button" className="bb-jump" onClick={() => onChapter("final-design")}>
+          {t("See SPOTS")} <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <div className="bb-pivot">
+        <div className="bb-pivot-from">
+          <span>{t("The brief")}</span>
+          <p><s>{t("Sharpen the precision of Bumble's location feature to lift premium subscriptions.")}</s></p>
+        </div>
+        <span className="bb-pivot-arrow" aria-hidden="true">→</span>
+        <div className="bb-pivot-to">
+          <span>{t("The reframe")}</span>
+          <p>{t("Reframe location from raw distance into shared meaning — a real reason for the right people to match.")}</p>
+        </div>
+      </div>
+      <div className="bb-stats">
+        {stats.map(([value, text]) => <p key={value}><b>{value}</b>{text}</p>)}
+      </div>
+      <FactList project={project} className="bb-facts" />
+    </section>
+  );
+}
+
 function BumbleStory({ project }) {
-  const background = getSection(project, "background");
-  const concept = getSection(project, "concept");
   const research = getSection(project, "research");
   const persona = getSection(project, "persona");
-  const ideation = getSection(project, "ideation");
-  const prototyping = getSection(project, "prototyping");
+  const concept = getSection(project, "concept");
+  const critique = getSection(project, "critique");
   const system = getSection(project, "system");
   const reflection = getSection(project, "reflection");
 
   return (
     <>
-      <section className="story-intro bumble-intro" id="overview">
-        <p className="section-index">{t("Premium-value concept")}</p>
-        <h2>{project.summary}</h2>
-        <p>{project.description}</p>
-        <MetricStrip metrics={project.metrics} />
+      <section className="ch-chapter bb-chapter" id={research.id}>
+        <ChapterHeading tone="bb" index={1} section={research} />
+        <div className="bb-board">
+          <ul className="bb-notes">
+            {research.cards.map(([title, text]) => <li key={title}><b>{title}</b><p>{text}</p></li>)}
+          </ul>
+          <MediaSet items={research.media} className="research-board" />
+        </div>
       </section>
 
-      <section className="story-chapter bumble-background" id={background.id}>
-        <SectionHeading section={background} />
-        <InsightCards cards={background.cards} className="market-signal" />
-        <ReframePivot
-          from={t("Sharpen the precision of Bumble's location feature to lift premium subscriptions.")}
-          to={t("Reframe location from raw distance into shared meaning — a real reason for the right people to match.")}
+      <section className="ch-chapter bb-chapter" id={persona.id}>
+        <ChapterHeading tone="bb" index={2} section={persona} />
+        <article className="bb-profile" aria-label={t("Jason as a dating profile")}>
+          <div className="bb-profile-photo">
+            <img src={persona.media[0].src} alt={persona.media[0].alt} loading="lazy" />
+            <div className="bb-profile-name">
+              <h3>{t("Jason Knight")}, 33</h3>
+              <p>{t("Accountant")} · {t("Pittsburgh")}</p>
+            </div>
+          </div>
+          <div className="bb-profile-body">
+            <div className="bb-profile-chips">
+              <span>{t("Local galleries")}</span>
+              <span>{t("Craft shops")}</span>
+              <span>{t("Wants something serious")}</span>
+            </div>
+            {persona.cards.map(([title, text]) => (
+              <div className="bb-prompt" key={title}><span>{title}</span><p>{text}</p></div>
+            ))}
+          </div>
+        </article>
+      </section>
+
+      <section className="ch-chapter bb-chapter" id={concept.id}>
+        <ChapterHeading tone="bb" index={3} section={concept} text="" />
+        <blockquote className="bb-hmw"><span>{t("How might we")}</span>{concept.text}</blockquote>
+        <p className="ch-aside">{t("Why places work")}</p>
+        <ul className="bb-pins">
+          {concept.cards.map(([title, text]) => <li key={title}><b>{title}</b><p>{text}</p></li>)}
+        </ul>
+      </section>
+
+      <section className="ch-chapter bb-chapter bb-stage" id="final-design">
+        <ChapterHeading
+          tone="bb"
+          index={4}
+          section={{}}
+          label="SPOTS"
+          title={t("Find a spot. Match through it. Meet there.")}
+          text={t("Three short flows: discover a place, find someone through it, then turn it into an invite.")}
         />
-      </section>
-
-      <section className="story-chapter bumble-concept" id={concept.id}>
-        <SectionHeading section={concept} />
-        <InsightCards cards={concept.cards} className="spot-sequence" />
-      </section>
-
-      <section className="story-chapter spots-theater" id="final-design">
-        <div className="story-heading">
-          <p className="section-index">{t("SPOTS in motion")}</p>
-          <h2>{project.outcome}</h2>
-          <p>{t("The concept is told as a three-part product story: discover a location, find a compatible person through it, then turn shared context into an invite.")}</p>
-        </div>
         <SpotsActs items={project.finalMedia} acts={[t("Discover a spot"), t("Match through it"), t("Invite to it")]} />
-      </section>
-
-      <section className="story-chapter bumble-research" id={research.id}>
-        <div className="bumble-research-copy"><SectionHeading section={research} /><InsightCards cards={research.cards} /></div>
-        <MediaSet items={research.media} className="research-board" />
-      </section>
-
-      <section className="story-chapter persona-focus" id={persona.id}>
-        <div className="persona-copy"><SectionHeading section={persona} /><InsightCards cards={persona.cards} /></div>
-        <MediaSet items={persona.media} className="persona-plate" />
-      </section>
-
-      <section className="story-chapter bumble-ideation" id={ideation.id}>
-        <SectionHeading section={ideation} />
-        <InsightCards cards={ideation.cards} className="idea-criteria" />
-        <div className="ideation-phases">
-          <div className="ideation-phase">
-            <div className="phase-heading"><span>{t("Phase 01")}</span><h3>{t("Translate the insight into a mid-fi concept")}</h3><p>{t("Define how people discover shared places and use them as a new matching signal.")}</p></div>
-            <MediaSet items={ideation.media.slice(0, 1)} className="ideation-phase-media" />
-          </div>
-          <div className="ideation-phase">
-            <div className="phase-heading"><span>{t("Phase 02")}</span><h3>{t("Critique, test, and refine the interaction")}</h3><p>{t("Address privacy, map legibility, category clarity, and the amount of place detail shown in profiles.")}</p></div>
-            <MediaSet items={ideation.media.slice(1)} className="ideation-phase-media" />
-          </div>
+        <div className="bb-act-notes">
+          {project.finalMedia.map((item) => <p key={item.title}><b>{item.title}</b>{item.text}</p>)}
         </div>
       </section>
 
-      <section className="story-chapter bumble-prototype" id={prototyping.id}>
-        <SectionHeading section={prototyping} />
-        <MediaSet items={prototyping.media.slice(0, 1)} className="prototype-overview" />
-        <div className="prototype-flow-heading"><h3>{t("Three connected parts of the experience")}</h3><p>{t("Each set of screens resolves a specific step in the SPOTS journey.")}</p></div>
-        <MediaSet items={prototyping.media.slice(1)} className="prototype-flow-gallery" />
+      <section className="ch-chapter bb-chapter" id={critique.id}>
+        <ChapterHeading tone="bb" index={5} section={critique} />
+        <MediaSet items={critique.media.slice(0, 2)} className="bb-critique-pair" />
+        <ul className="bb-notes bb-notes--critique">
+          {critique.cards.map(([title, text]) => <li key={title}><b>{title}</b><p>{text}</p></li>)}
+        </ul>
+        <p className="ch-aside">{t("The final prototype")}</p>
+        <MediaSet items={critique.media.slice(2, 3)} className="prototype-overview" />
+        <details className="ch-more">
+          <summary>{t("Show every final screen")}</summary>
+          <MediaSet items={critique.media.slice(3)} className="prototype-flow-gallery" />
+        </details>
       </section>
 
-      <section className="story-chapter bumble-system" id={system.id}>
-        <SectionHeading section={system} />
-        <div className="system-layer">
-          <div className="system-layer-copy"><span>{t("Core system")}</span><h3>{t("Reusable SPOTS components")}</h3><p>{t("The mobile feature is built from repeatable place, map, profile, and invitation patterns—not isolated screens.")}</p></div>
-          <MediaSet items={system.media.slice(0, 1)} className="system-components" />
-        </div>
-        <div className="system-layer system-layer--platforms">
-          <div className="system-layer-copy"><span>{t("Platform adaptation")}</span><h3>{t("One concept, adapted to context")}</h3><p>{t("Desktop supports deeper browsing; the watch keeps nearby places and lightweight actions glanceable.")}</p></div>
-          <h4 className="platform-label">{t("Desktop")}</h4>
-          <MediaSet items={system.media.slice(1, 4)} className="desktop-adaptation" />
-          <h4 className="platform-label">Apple Watch</h4>
-          <MediaSet items={system.media.slice(4)} className="watch-adaptation" />
-        </div>
+      <section className="ch-chapter bb-chapter" id={system.id}>
+        <ChapterHeading tone="bb" index={6} section={system} />
+        <MediaSet items={system.media.slice(0, 1)} className="system-components" />
+        <p className="ch-aside">{t("Desktop")}</p>
+        <MediaSet items={system.media.slice(1, 4)} className="desktop-adaptation" />
+        <p className="ch-aside">Apple Watch</p>
+        <MediaSet items={system.media.slice(4)} className="watch-adaptation" />
       </section>
 
-      <section className="story-chapter reflection-note" id={reflection.id}>
-        <SectionHeading section={reflection} />
-        <InsightCards cards={reflection.cards} />
+      <section className="ch-chapter bb-chapter" id={reflection.id}>
+        <ChapterHeading tone="bb" index={7} section={reflection} />
+        <NumberedList cards={reflection.cards} className="bb-list" />
       </section>
     </>
   );
+}
+
+// Each study opens its own way: a trip, a score, a film slate, a crossed-out brief.
+function Opener({ project, onChapter }) {
+  const openers = { nio: NioTrip, noteful: NotefulScore, motionmend: MotionSlate, bumble: BumbleReframe };
+  const Open = openers[project.slug] || GetInfo;
+  return <Open project={project} onChapter={onChapter} />;
 }
 
 function ProjectNarrative({ project }) {
@@ -746,7 +935,7 @@ export default function CaseStudy({ project, chapters, active, onChapter }) {
         <div className="case-hero-scroll" aria-hidden="true"><span>{t("Continue to case study")}</span><i /></div>
       </section>
 
-      <GetInfo project={project} onChapter={onChapter} />
+      <Opener project={project} onChapter={onChapter} />
 
       <div className="case-layout">
         <DetailRail project={project} chapters={chapters} active={active} onChapter={onChapter} />
