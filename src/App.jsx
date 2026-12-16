@@ -9,6 +9,8 @@ import Lightbox from "./components/Lightbox.jsx";
 import { caseStudies } from "./data/siteContent.js";
 import { parseRoute, routes } from "./utils/router.js";
 import { pendingOpening } from "./utils/deskTransition.js";
+import SplitView from "./components/touch/SplitView.jsx";
+import { embedded, tellParent } from "./utils/embed.js";
 
 export default function App() {
   const [route, setRoute] = useState(parseRoute);
@@ -35,6 +37,11 @@ export default function App() {
     return caseStudies.find((project) => project.slug === route.slug) || caseStudies[0];
   }, [route.slug]);
 
+  // Inside a Split View pane only case studies show; anything else opens in the page around it.
+  useEffect(() => {
+    if (embedded && route.page !== routes.case) tellParent({ type: "navigate", hash: window.location.hash || "#/home" });
+  }, [route.page]);
+
   const isHome = route.page === routes.home || !Object.values(routes).includes(route.page);
   // Playground, Architecture and About open as app windows on the desktop, so the desktop stays mounted.
   const deskApp = [routes.playground, routes.about, routes.architecture].includes(route.page) ? route.page : null;
@@ -46,12 +53,13 @@ export default function App() {
 
   return (
     <>
-      <IntroAnimation />
+      {!embedded && <IntroAnimation />}
       <MotionController routeKey={`${route.page}-${route.slug || ""}`} />
       {/* Every page is part of the desktop: the desktop itself, or a case study as a document window. */}
       <main id="main">
         {route.page === routes.case && <CaseDesk key={`${currentCase.slug}-${device}`} device={device} project={currentCase} onOpened={() => setDeskBehind(false)} />}
-        {showDesk && <Desk key={device} device={device} app={onDesk ? deskApp : lastDeskApp.current} behind={!onDesk} />}
+        {route.page === routes.split && !embedded && <SplitView key={`${route.slug}-${route.extra}`} device={device} left={route.slug} right={route.extra} />}
+        {showDesk && !embedded && <Desk key={device} device={device} app={onDesk ? deskApp : lastDeskApp.current} behind={!onDesk} />}
       </main>
       <Lightbox />
     </>

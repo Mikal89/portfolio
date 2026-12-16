@@ -3,6 +3,7 @@ import { useFreeDrag } from "../../hooks/useFreeDrag.js";
 import { widgets } from "../../data/desktop.js";
 import { aboutPath, casePath } from "../../utils/router.js";
 import { t } from "../../i18n/index.js";
+import { useMovable } from "../touch/gestures.js";
 
 // The intro collage in the middle of the desktop: a notebook page that says hello, with
 // stickers of where Michael works and studied, and the how-to sticky note. Every piece can be dragged, and clicking one
@@ -67,26 +68,44 @@ function anchorFor(base, width, height, iconIds) {
 }
 
 
-// iPhone and iPad: the notebook page and its stickers as one card that scrolls with the home
-// screen. Nothing on it drags (a touch should scroll); the page and stickers are links.
+// iPhone and iPad: the notebook page and its stickers as one card on the home screen. The page
+// is a link to About; the stickers can be peeled off and dropped anywhere on the screen (a tap
+// still opens Experience), and stay where they were left.
 export function IntroCard() {
   return (
     <div className="intro-card">
-      {collagePieces.filter((piece) => piece.kind !== "note").map((piece) => {
-        const Tag = piece.href ? "a" : "div";
-        return (
-          <Tag
+      {collagePieces.filter((piece) => piece.kind !== "note").map((piece) => (
+        piece.kind === "sticker" ? <MovableSticker key={piece.id} piece={piece} /> : (
+          <a
             key={piece.id}
-            className={`intro-card-piece collage-${piece.kind}${piece.shape ? ` collage-sticker--${piece.shape}` : ""} intro-card-piece--${piece.id}`}
+            className={`intro-card-piece collage-${piece.kind} intro-card-piece--${piece.id}`}
             href={piece.href}
-            aria-label={piece.href ? piece.label : undefined}
+            aria-label={piece.label}
             style={{ width: piece.w, height: piece.h, "--r": `${piece.r || 0}deg` }}
           >
             <span className="collage-body">{pieceContent(piece)}</span>
-          </Tag>
-        );
-      })}
+          </a>
+        )
+      ))}
     </div>
+  );
+}
+
+function MovableSticker({ piece }) {
+  const { ref, dragging, style, props } = useMovable(piece.id);
+  return (
+    <a
+      ref={ref}
+      className={`intro-card-piece intro-card-sticker collage-${piece.kind} collage-sticker--${piece.shape} intro-card-piece--${piece.id}${dragging ? " is-dragging" : ""}`}
+      href={piece.href}
+      aria-label={piece.label}
+      draggable="false"
+      data-no-page=""
+      style={{ width: piece.w, height: piece.h, "--r": `${piece.r || 0}deg`, ...style }}
+      {...props}
+    >
+      <span className="collage-body">{pieceContent(piece)}</span>
+    </a>
   );
 }
 

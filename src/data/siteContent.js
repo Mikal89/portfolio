@@ -26,7 +26,7 @@ const caseStudiesEn = [
     description:
       "Product design for NIO drivers to better plan their days, where the in-car AI assistant can memorize and recommend possible short detours during a commute.",
     cover: assetSources.nio.cover,
-    role: "Designer, Researcher",
+    role: "UI/UX Designer (design and research)",
     team: "Me, 2 designer mentors",
     timeline: "7 weeks",
     tools: "Figma",
@@ -232,13 +232,13 @@ const caseStudiesEn = [
     type: "Client project",
     brand: { name: "Noteful", label: "Client", symbol: "N", tone: "noteful", logo: "assets/michaelmli/images/logos/noteful.png" },
     tags: ["Gamified learning", "Music education", "Design system", "Usability testing"],
-    headline: "Increase User Success Rate by 35% for Gamified Music Learning",
+    headline: "Lifting Lesson Success From 44% and 33% to 89% in Gamified Music Learning",
     description:
       "Noteful is a music theory education game. This project redesigns lesson screens for sing-back and rhythm tapping lessons within Noteful's application.",
     cover: assetSources.noteful.cover,
-    role: "Project Manager, Designer, Researcher",
+    role: "Product Manager, Designer, Researcher",
     team: "Me, Megan Yim, Yuki Chen, Jonathan Lindstrom, Sisley Yang",
-    timeline: "HCI Capstone",
+    timeline: "HCI capstone · 16 weeks",
     tools: "Figma, FigJam, GarageBand, HTML/CSS/Javascript",
     outcome:
       "Real-time feedback, comparable post-exercise feedback, and layout/icon improvements increased retention, engagement, and learning outcomes.",
@@ -945,7 +945,7 @@ const aboutEn = {
       dates: "Jan – May 2025",
       context: "A music education startup providing gamified music theory education.",
       points: [
-        "**Raised** user success rate to **90%** by designing core sing-back and rhythm lesson screens.",
+        "**Raised** user success rate from **44%** and **33%** to **89%** by designing core sing-back and rhythm lesson screens.",
         "**Led** user research with **4** music educators and **9** student musicians, synthesizing **4** insights that reshaped lesson structure and product design.",
       ],
       caseStudy: "noteful",

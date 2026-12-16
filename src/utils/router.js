@@ -3,16 +3,19 @@ export const routes = {
   about: "about",
   playground: "playground",
   architecture: "architecture",
-  case: "case"
+  case: "case",
+  split: "split"
 };
 
 export function parseRoute(hash = window.location.hash) {
   const normalized = hash.replace(/^#\/?/, "");
-  const [page = routes.home, slug] = normalized.split("/");
+  const [page = routes.home, slug, extra] = normalized.split("/");
 
   return {
     page: page || routes.home,
-    slug
+    slug,
+    // The second case study of an iPad split view (#/split/left/right).
+    extra
   };
 }
 

@@ -13,6 +13,12 @@ import { WorkApp } from "./desktop/FinderWindow.jsx";
 import { AppArt, FolderArt, PhotoArt } from "./desktop/DesktopIcon.jsx";
 import { IntroCard } from "./desktop/IntroCollage.jsx";
 import { lang, setLanguage, t, tf } from "../i18n/index.js";
+import QuickLook from "./desktop/QuickLook.jsx";
+import TouchPeek from "./touch/TouchPeek.jsx";
+import ControlCenter from "./touch/ControlCenter.jsx";
+import SmartStack from "./touch/SmartStack.jsx";
+import { splitPath } from "./touch/SplitView.jsx";
+import { resetMoved, useAnyMoved, useLongPress, useMovable } from "./touch/gestures.js";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const storedWallpaper = () => {
@@ -26,7 +32,7 @@ const storedWallpaper = () => {
 // blocks (intro card, rows of widgets, rows of icons, the sticky note) fill a page from the
 // top in columns (one on iPhone, two or three on iPad); whatever doesn't fit starts the next
 // page, and pages are swiped sideways, one at a time, with dots above the dock.
-const WIDGET_SIZE = { profile: "medium", photos: "medium", now: "medium", resume: "small", clock: "small", calendar: "small" };
+const WIDGET_SIZE = { profile: "medium", photos: "medium", now: "medium", stack: "medium", resume: "small", clock: "small", calendar: "small" };
 const PAGE_KEY = "ios-home-page";
 // Space kept free between the last row and the dock: the swipe label and page dots live here.
 const DOCK_CLEARANCE = 84;
@@ -80,7 +86,20 @@ const glyphs = {
 export default function TouchHome({ device, app = null, behind = false }) {
   const root = useRef(null);
   const launch = useRef(null);
-  const [wallpaper] = useState(storedWallpaper);
+  const [wallpaper, setWallpaperState] = useState(storedWallpaper);
+  const setWallpaper = useCallback((id) => {
+    setWallpaperState(id);
+    try { localStorage.setItem("desk-wallpaper", JSON.stringify(id)); } catch { /* storage unavailable */ }
+  }, []);
+  // Press-and-hold peek, Control Center, a case study being dragged to the screen edge (iPad),
+  // and, on an iPad with a trackpad or mouse, the folder under the pointer.
+  const [peek, setPeek] = useState(null);
+  const [controls, setControls] = useState(false);
+  const [lift, setLift] = useState(null);
+  const [hover, setHover] = useState(null);
+  const [pointer, setPointer] = useState(false);
+  const moved = useAnyMoved();
+  const grab = useRef(null);
   const [work, setWork] = useState(false);
   const [photosView, setPhotosView] = useState("grid");
   const [aboutTab, setAboutTab] = useAboutTab();
@@ -89,6 +108,7 @@ export default function TouchHome({ device, app = null, behind = false }) {
   const [query, setQuery] = useState("");
   const tone = wallpapers.find((w) => w.id === wallpaper)?.tone || "light";
   const phone = device === "phone";
+  const tablet = device === "tablet";
   const appOpen = Boolean(app || work);
   const pager = useRef(null);
   const track = useRef(null);
@@ -135,11 +155,19 @@ export default function TouchHome({ device, app = null, behind = false }) {
     let col = 0;
     let y = top;
     let inColumn = []; // blocks placed in this column so far
+    const bottoms = []; // bottoms[page][column]: where the last block there ends
     box.querySelectorAll(":scope > .ios-block").forEach((el) => {
       const h = el.offsetHeight;
       // A block that leads the next one (the language pill) never sits alone at a column's foot.
       const leadOnly = inColumn.length > 0 && inColumn.every((item) => item.dataset.lead);
-      if (y > top && y + h > limit && !leadOnly) {
+      // A block marked as a page start (iPhone groups: work, contact, about, more) begins a
+      // fresh page even if there is room left on this one.
+      if (el.dataset.pageStart && (y > top || col > 0)) {
+        inColumn = [];
+        y = top;
+        col = 0;
+        at += 1;
+      } else if (y > top && y + h > limit && !leadOnly) {
         inColumn = [];
         y = top;
         col += 1;
@@ -148,9 +176,26 @@ export default function TouchHome({ device, app = null, behind = false }) {
       el.style.left = `${at * pageW + geom.side + col * (geom.colW + geom.gap)}px`;
       el.style.top = `${y}px`;
       inColumn.push(el);
+      (bottoms[at] ||= [])[col] = y + h;
       y += h + (el.dataset.gap ? Number(el.dataset.gap) : gapY);
     });
     const count = at + 1;
+    // Sticky notes go on the page of the block they belong with, in the emptiest column, below
+    // what is there and clear of the page dots. They can be dragged anywhere from there.
+    box.querySelectorAll(":scope > .ios-sticky").forEach((note) => {
+      const block = box.querySelector(note.dataset.anchor)?.closest(".ios-block");
+      const onPage = block ? Math.floor(parseFloat(block.style.left) / pageW) : count - 1;
+      const cols = (bottoms[onPage] ||= []);
+      let best = 0;
+      for (let c = 0; c < geom.cols; c += 1) if ((cols[c] ?? top) < (cols[best] ?? top)) best = c;
+      const w = note.offsetWidth;
+      const h = note.offsetHeight;
+      const floor = limit + DOCK_CLEARANCE - 46 - h;
+      const noteTop = Math.max(top, Math.min((cols[best] ?? top - 18) + 18, floor));
+      note.style.left = `${onPage * pageW + geom.side + best * (geom.colW + geom.gap) + Number(note.dataset.x || 0) * Math.max(0, geom.colW - w)}px`;
+      note.style.top = `${noteTop}px`;
+      cols[best] = noteTop + h;
+    });
     box.style.width = `${count * pageW}px`;
     // One snap point per page (kept out of React so they exist the moment the pages do).
     const marks = snaps.current;
@@ -241,10 +286,14 @@ export default function TouchHome({ device, app = null, behind = false }) {
     const current = () => Math.round(scroller.scrollLeft / scroller.clientWidth);
     const onDown = (event) => {
       if (event.pointerType !== "mouse" || event.button !== 0) return;
+      // Stickers, notes and the Smart Stack handle their own drags.
+      if (event.target.closest("[data-no-page], [data-vgesture]")) return;
       drag = { x: event.clientX, left: scroller.scrollLeft, time: performance.now(), moved: false, id: event.pointerId };
     };
     const onMove = (event) => {
       if (!drag || event.pointerId !== drag.id) return;
+      // A case study lifted off the home screen (iPad) moves on its own.
+      if (scroller.dataset.lifting) { drag = null; return; }
       const dx = event.clientX - drag.x;
       if (!drag.moved && Math.abs(dx) < 6) return;
       if (!drag.moved) { drag.moved = true; scroller.classList.add("is-dragging"); scroller.setPointerCapture(drag.id); }
@@ -288,6 +337,104 @@ export default function TouchHome({ device, app = null, behind = false }) {
       scroller.removeEventListener("wheel", onWheel);
     };
   }, [goTo]);
+
+  // Swipe down: from the top right corner opens Control Center, anywhere else opens search,
+  // as on iOS. Sideways swipes stay page turns (the home screen only pans sideways).
+  useEffect(() => {
+    const scroller = pager.current;
+    let g = null;
+    const onDown = (event) => {
+      if (event.pointerType === "mouse" || event.target.closest("[data-no-page], [data-vgesture]")) return;
+      const box = scroller.getBoundingClientRect();
+      g = { id: event.pointerId, x: event.clientX, y: event.clientY, corner: event.clientY - box.top < 64 && event.clientX - box.left > box.width * 0.62 };
+    };
+    const onMove = (event) => {
+      if (!g || event.pointerId !== g.id || scroller.dataset.lifting) return;
+      const dx = event.clientX - g.x;
+      const dy = event.clientY - g.y;
+      if (Math.abs(dx) > 22 && Math.abs(dx) > dy) { g = null; return; }
+      if (dy > (g.corner ? 34 : 64) && dy > Math.abs(dx) * 1.6) {
+        const corner = g.corner;
+        g = null;
+        if (corner) setControls(true);
+        else { setQuery(""); setSearching(true); }
+      }
+    };
+    const onEnd = () => { g = null; };
+    scroller.addEventListener("pointerdown", onDown);
+    scroller.addEventListener("pointermove", onMove);
+    scroller.addEventListener("pointerup", onEnd);
+    scroller.addEventListener("pointercancel", onEnd);
+    return () => {
+      scroller.removeEventListener("pointerdown", onDown);
+      scroller.removeEventListener("pointermove", onMove);
+      scroller.removeEventListener("pointerup", onEnd);
+      scroller.removeEventListener("pointercancel", onEnd);
+    };
+  }, []);
+
+  // iPad with a trackpad or mouse: hovering works as on the Mac (folders fan out and show a
+  // Quick Look card, the dock magnifies). A touch switches back to the touch behaviour.
+  useEffect(() => {
+    if (!tablet) return undefined;
+    const el = root.current;
+    const onMove = (event) => { if (event.pointerType === "mouse") setPointer(true); };
+    const onDown = (event) => { if (event.pointerType === "touch") { setPointer(false); setHover(null); } };
+    el.addEventListener("pointermove", onMove, { passive: true });
+    el.addEventListener("pointerdown", onDown, { passive: true });
+    return () => { el.removeEventListener("pointermove", onMove); el.removeEventListener("pointerdown", onDown); };
+  }, [tablet]);
+
+  // While a case study is lifted (iPad), the finger moves it instead of panning the pages.
+  useEffect(() => {
+    if (!tablet) return undefined;
+    const scroller = pager.current;
+    const hold = (event) => { if (scroller.dataset.lifting) event.preventDefault(); };
+    scroller.addEventListener("touchmove", hold, { passive: false });
+    return () => scroller.removeEventListener("touchmove", hold);
+  }, [tablet]);
+
+  // Press and hold a case study: peek. On iPad, keep holding and drag it to the left or right
+  // edge of the screen to open it in Split View, next to a second study you pick.
+  const holdProject = useCallback((item, el, info) => {
+    setHover(null);
+    setPeek(item);
+    if (!tablet || info.pointerType === "contextmenu") return;
+    const scroller = pager.current;
+    scroller.dataset.lifting = "1";
+    let lifted = false;
+    const sideAt = (x) => (x < window.innerWidth * 0.16 ? "left" : x > window.innerWidth * 0.84 ? "right" : null);
+    const move = (event) => {
+      if (event.pointerId !== info.pointerId) return;
+      if (!lifted && Math.hypot(event.clientX - info.clientX, event.clientY - info.clientY) > 14) { lifted = true; setPeek(null); }
+      if (lifted) setLift({ item, x: event.clientX, y: event.clientY, side: sideAt(event.clientX) });
+    };
+    const end = (event) => {
+      if (event.pointerId !== info.pointerId) return;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+      delete scroller.dataset.lifting;
+      if (!lifted) return;
+      setLift(null);
+      const side = event.type === "pointerup" ? sideAt(event.clientX) : null;
+      if (side) window.location.hash = side === "left" ? splitPath(item.id, null) : splitPath(null, item.id);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+  }, [tablet]);
+
+  // Dock magnification for a trackpad or mouse on iPad, as on the Mac.
+  const magnify = (event) => {
+    if (!tablet || event.pointerType !== "mouse") return;
+    event.currentTarget.querySelectorAll(".ios-icon-art").forEach((art) => {
+      const box = art.getBoundingClientRect();
+      const distance = Math.abs(event.clientX - (box.left + box.width / 2));
+      art.style.setProperty("--mag", (1 + 0.34 * Math.max(0, 1 - distance / 150)).toFixed(3));
+    });
+  };
+  const unmagnify = (event) => event.currentTarget.querySelectorAll(".ios-icon-art").forEach((art) => art.style.removeProperty("--mag"));
 
   // The first page always says there is more to the right, with a label above the dots.
   // Until someone has swiped, it also slides aside a little to give a glimpse of the next page.
@@ -341,26 +488,29 @@ export default function TouchHome({ device, app = null, behind = false }) {
   const folderRows = [];
   for (let i = 0; i < deskIcons.length; i += geom.perRow) folderRows.push(deskIcons.slice(i, i + geom.perRow));
   const widgetRow = (ids) => (
-    <div key={`w-${ids.join("-")}`} className="ios-block ios-widgets">{ids.map((id) => widget(id))}</div>
+    <div key={`w-${ids.join("-")}`} className="ios-block ios-widgets">{ids.map((id) => (id === "stack" ? <SmartStack key="stack" /> : widget(id)))}</div>
   );
-  const widgetIds = phone ? [["profile", "resume", "calendar"], ["clock", "now"]] : [["profile", "resume", "clock", "calendar", "now", "photos"], []];
+  const widgetIds = phone ? [["profile", "resume", "calendar"], ["clock", "stack"]] : [["profile", "resume", "clock", "calendar", "stack", "photos"], []];
   const dock = [
     <HomeIcon key="work" id="work" label={t("Work")} kind="glyph glyph--work" onOpen={(el) => launchApp("work", el)}>{glyphs.work}</HomeIcon>,
     <HomeIcon key="linkedin" id="linkedin" label="LinkedIn" kind="glyph glyph--linkedin" href={linkedinHref} external>{glyphs.linkedin}</HomeIcon>,
     <HomeIcon key="mail" id="mail" label={t("Mail")} kind="glyph glyph--mail" href={emailHref}>{glyphs.mail}</HomeIcon>,
     <HomeIcon key="search" id="search" label={t("Search")} kind="glyph glyph--search" onOpen={() => { setQuery(""); setSearching(true); }}>{glyphs.search}</HomeIcon>,
   ];
+  const extraIcon = (id) => deskIcons.find((item) => item.id === id);
   const widget = (id) => {
     const Widget = widgetComponents[id];
     return <Widget key={id} id={id} position={[0, 0]} />;
   };
-  const note = (
-    <div key="note" className="ios-block ios-block--note">
-      <p className="desk-note ios-note">
-        {t("Tap a folder to open it. Press and hold to peek inside.")}
-      </p>
-    </div>
-  );
+  // Sticky notes with the hidden gestures, on the page of the block named by anchor.
+  const notes = [
+    <StickyNote key="note-peek" id="note-peek" tone="yellow" x={0.08} anchor={phone ? ".widget--resume" : '[data-desk-id="about"]'}>
+      {t("Press and hold a project to peek inside. Stickers and notes peel off, too.")}
+    </StickyNote>,
+    <StickyNote key="note-swipe" id="note-swipe" tone="green" x={0.9} anchor={phone ? '[data-desk-id="architecture"]' : '[data-desk-id="about"]'}>
+      {t("Swipe down from the top right for Control Center, or anywhere else to search.")}
+    </StickyNote>,
+  ];
   // Two languages, so one tap switches: the button names the language it switches to.
   const languageButton = (
     <button type="button" className="ios-lang" onClick={() => setLanguage(lang === "zh" ? "en" : "zh")}
@@ -373,7 +523,7 @@ export default function TouchHome({ device, app = null, behind = false }) {
   return (
     <div
       ref={root}
-      className={`ios ios--${device} mac--${wallpaper}${appOpen ? " has-app" : ""}${behind ? " is-behind" : ""}`}
+      className={`ios ios--${device} mac--${wallpaper}${appOpen ? " has-app" : ""}${behind ? " is-behind" : ""}${pointer ? " has-pointer" : ""}`}
       data-tone={tone}
       aria-hidden={behind || undefined}
     >
@@ -393,20 +543,47 @@ export default function TouchHome({ device, app = null, behind = false }) {
             ? <div className="ios-block ios-topbar" data-gap="10" data-lead="1">{languageButton}</div>
             : <div className="ios-topbar ios-topbar--float" style={{ left: geom.width - geom.side }}>{languageButton}</div>}
           <div className="ios-block ios-block--intro" data-gap={phone ? "12" : undefined}><IntroCard /></div>
-          {/* On iPhone the work comes straight after the intro, so it is on the first page
-              without a swipe; contact widgets follow. iPad has room for widgets first. */}
-          {phone && <WorkWidget items={deskProjects} onOpen={open} onAll={(el) => launchApp("work", el)} />}
-          {!phone && widgetRows(widgetIds[0]).map(widgetRow)}
-          {folderRows.map((row) => (
-            <div key={`f-${row[0].id}`} className="ios-block ios-folders" style={{ gridTemplateColumns: `repeat(${geom.perRow}, minmax(0, 1fr))` }}>
-              {row.map((item) => <TouchFolder key={item.id} item={item} onOpen={open} />)}
-            </div>
-          ))}
-          {phone && widgetRows(widgetIds[0]).map(widgetRow)}
-          {widgetRows(widgetIds[1]).map(widgetRow)}
-          {note}
+          {phone ? (
+            // iPhone pages, one purpose each (a block with data-page-start opens a new page):
+            // 1 who I am + the work · 2 get in touch · 3 about me · 4 beyond the case studies
+            // (Playground photos, then the Playground and Architecture apps).
+            // The case studies live in the widget and the Work app, so they get no folders here.
+            <>
+              <WorkWidget items={deskProjects} onOpen={open} onHold={holdProject} onAll={(el) => launchApp("work", el)} />
+              <div className="ios-block ios-widgets" data-page-start="1">{widget("profile")}</div>
+              <div className="ios-block ios-widgets">{widget("resume")}{widget("calendar")}</div>
+              <div className="ios-block ios-widgets" data-page-start="1"><SmartStack /></div>
+              <div className="ios-block ios-folders ios-folders--mixed">
+                {extraIcon("about") && <TouchFolder item={extraIcon("about")} onOpen={open} />}
+                <div className="ios-folder-widget">{widget("clock")}</div>
+              </div>
+              <div className="ios-block ios-widgets" data-page-start="1">{widget("photos")}</div>
+              <div className="ios-block ios-folders">
+                {["playground", "architecture"].map(extraIcon).filter(Boolean).map((item) => <TouchFolder key={item.id} item={item} onOpen={open} />)}
+              </div>
+            </>
+          ) : (
+            <>
+              {widgetRows(widgetIds[0]).map(widgetRow)}
+              {folderRows.map((row) => (
+                <div key={`f-${row[0].id}`} className="ios-block ios-folders" style={{ gridTemplateColumns: `repeat(${geom.perRow}, minmax(0, 1fr))` }}>
+                  {row.map((item) => <TouchFolder key={item.id} item={item} onOpen={open} onHold={holdProject} onHover={pointer ? setHover : null} />)}
+                </div>
+              ))}
+              {widgetRows(widgetIds[1]).map(widgetRow)}
+            </>
+          )}
+          {notes}
         </div>
       </main>
+
+      {/* Control Center's handle, top right, as on iOS: pull it down or tap it. */}
+      <button type="button" className="ios-cc-grabber" onClick={() => setControls(true)} aria-label={t("Control Center")} inert={appOpen ? "" : undefined}
+        onPointerDown={(event) => { grab.current = event.clientY; }}
+        onPointerMove={(event) => { if (grab.current !== null && event.clientY - grab.current > 14) { grab.current = null; setControls(true); } }}
+        onPointerUp={() => { grab.current = null; }}>
+        <span aria-hidden="true" />
+      </button>
 
       {hinting && (
         <button type="button" className="ios-swipe-hint" onClick={() => goTo(1)}>
@@ -423,7 +600,7 @@ export default function TouchHome({ device, app = null, behind = false }) {
         </nav>
       )}
 
-      <nav className="ios-dock" aria-label={t("Dock")} inert={appOpen ? "" : undefined}>
+      <nav className="ios-dock" aria-label={t("Dock")} inert={appOpen ? "" : undefined} onPointerMove={pointer ? magnify : undefined} onPointerLeave={unmagnify}>
         {dock}
       </nav>
 
@@ -476,6 +653,29 @@ export default function TouchHome({ device, app = null, behind = false }) {
         />
       )}
 
+      {pointer && !peek && <QuickLook peek={hover} />}
+      {peek && (
+        <TouchPeek item={peek} device={device} onClose={() => setPeek(null)} onOpen={open} onSplit={(slug) => { window.location.hash = splitPath(slug, null); }} />
+      )}
+      {lift && (
+        <div className="ios-lift" aria-hidden="true">
+          <span className={`ios-lift-edge ios-lift-edge--left${lift.side === "left" ? " is-on" : ""}`}><b>{t("Open in Split View")}</b></span>
+          <span className={`ios-lift-edge ios-lift-edge--right${lift.side === "right" ? " is-on" : ""}`}><b>{t("Open in Split View")}</b></span>
+          <img className="ios-lift-ghost" src={lift.item.tile || lift.item.preview} alt="" style={{ left: lift.x, top: lift.y }} />
+        </div>
+      )}
+      {controls && (
+        <ControlCenter
+          device={device}
+          wallpaper={wallpaper}
+          onWallpaper={setWallpaper}
+          onApp={(id) => launchApp(id)}
+          onTidy={resetMoved}
+          canTidy={moved}
+          onClose={() => setControls(false)}
+        />
+      )}
+
       {searching && (
         <div className="ios-spotlight">
           <div className="spotlight-scrim" onClick={() => setSearching(false)} aria-hidden="true" />
@@ -519,7 +719,7 @@ function HomeIcon({ id, label, kind = "", image, accent, href, external, onOpen,
 // iPhone only: the four case studies as a large 2 × 2 widget right under the intro, so the work
 // is on the first page without a swipe (recruiters often open the site from the LinkedIn app).
 // Each tile is the project's cover with its logo, name, and what kind of project it was.
-function WorkWidget({ items, onOpen, onAll }) {
+function WorkWidget({ items, onOpen, onHold, onAll }) {
   return (
     <div className="ios-block ios-picks-block">
       <section className="widget ios-picks" aria-labelledby="ios-picks-title">
@@ -528,45 +728,65 @@ function WorkWidget({ items, onOpen, onAll }) {
           <button type="button" onClick={(event) => onAll(event.currentTarget)}>{t("All work")}<span aria-hidden="true"> ›</span></button>
         </header>
         <ul>
-          {items.map((item) => (
-            <li key={item.id} data-desk-id={item.id}>
-              <a
-                className="ios-picks-tile"
-                href={item.href}
-                aria-label={`${item.title}: ${item.headline}`}
-                draggable="false"
-                onClick={(event) => {
-                  if (event.metaKey || event.ctrlKey) return;
-                  event.preventDefault();
-                  onOpen(item, event.currentTarget.querySelector(".ios-picks-cover"));
-                }}
-              >
-                <img className="ios-picks-cover" src={item.tile || item.preview} alt="" draggable="false" />
-                {item.brand?.logo && <img className={`ios-picks-logo ios-picks-logo--${item.id}`} src={item.brand.logo} alt="" draggable="false" />}
-                <span className="ios-picks-label">
-                  <b>{item.title}</b>
-                  <small>{item.meta}</small>
-                </span>
-              </a>
-            </li>
-          ))}
+          {items.map((item) => <PickTile key={item.id} item={item} onOpen={onOpen} onHold={onHold} />)}
         </ul>
       </section>
     </div>
   );
 }
 
+function PickTile({ item, onOpen, onHold }) {
+  const press = useLongPress((el, info) => onHold(item, el, info));
+  return (
+    <li data-desk-id={item.id}>
+      <a
+        className="ios-picks-tile"
+        href={item.href}
+        aria-label={`${item.title}: ${item.headline}`}
+        draggable="false"
+        {...press.props}
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey) return;
+          event.preventDefault();
+          if (press.held()) return;
+          onOpen(item, event.currentTarget.querySelector(".ios-picks-cover"));
+        }}
+      >
+        <img className="ios-picks-cover" src={item.tile || item.preview} alt="" draggable="false" />
+        {item.brand?.logo && <img className={`ios-picks-logo ios-picks-logo--${item.id}`} src={item.brand.logo} alt="" draggable="false" />}
+        <span className="ios-picks-label">
+          <b>{item.title}</b>
+          <small>{item.meta}</small>
+        </span>
+      </a>
+    </li>
+  );
+}
+
+// A sticky note on the home screen. Drag it anywhere; it stays there (Control Center puts it back).
+function StickyNote({ id, tone, x = 0, anchor, children }) {
+  const { ref, dragging, style, props } = useMovable(id);
+  return (
+    <div ref={ref} className={`ios-sticky ios-sticky--${tone}${dragging ? " is-dragging" : ""}`} data-anchor={anchor} data-x={x} data-no-page="" style={style} {...props}>
+      <p>{children}</p>
+    </div>
+  );
+}
+
 // A desktop folder (or the about-me polaroid) on the touch home screen. Tap opens it;
 // press and hold fans its sheets out, the touch version of hovering to peek on the Mac.
-function TouchFolder({ item, onOpen }) {
+function TouchFolder({ item, onOpen, onHold, onHover }) {
   const ref = useRef(null);
-  const hold = useRef({ timer: 0, held: false });
+  const project = item.kind === "project";
   const [peeking, setPeeking] = useState(false);
-  const release = () => {
-    clearTimeout(hold.current.timer);
-    if (hold.current.held) setPeeking(false);
-  };
-  useEffect(() => () => clearTimeout(hold.current.timer), []);
+  const hoverTimer = useRef(0);
+  // Case studies get the peek card and menu; the other folders fan their sheets while held.
+  const press = useLongPress((el, info) => {
+    if (project && onHold) onHold(item, el, info);
+    else setPeeking(true);
+  });
+  const release = () => { if (!onHover) setPeeking(false); };
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
   return (
     <a
       ref={ref}
@@ -575,26 +795,31 @@ function TouchFolder({ item, onOpen }) {
       data-desk-id={item.id}
       aria-label={item.headline ? `${item.title}: ${item.headline}` : item.title}
       draggable="false"
-      onPointerDown={(event) => {
-        hold.current.start = [event.clientX, event.clientY];
-        hold.current.held = false;
-        clearTimeout(hold.current.timer);
-        hold.current.timer = setTimeout(() => { hold.current.held = true; setPeeking(true); }, 380);
+      {...press.props}
+      onPointerUp={(event) => { press.props.onPointerUp(event); release(); }}
+      onPointerCancel={(event) => { press.props.onPointerCancel(event); release(); }}
+      onPointerEnter={(event) => {
+        if (!onHover || event.pointerType !== "mouse") return;
+        setPeeking(true);
+        clearTimeout(hoverTimer.current);
+        if (project) hoverTimer.current = setTimeout(() => onHover({ el: ref.current, item }), 260);
       }}
-      onPointerMove={(event) => {
-        // Moving is a swipe between pages, not a press and hold.
-        const start = hold.current.start;
-        if (start && Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 8) clearTimeout(hold.current.timer);
+      onPointerLeave={(event) => {
+        press.props.onPointerLeave(event);
+        clearTimeout(hoverTimer.current);
+        setPeeking(false);
+        if (onHover && project) onHover(null);
       }}
-      onPointerUp={release}
-      onPointerLeave={release}
-      onPointerCancel={release}
-      onContextMenu={(event) => event.preventDefault()}
+      onContextMenu={(event) => {
+        event.preventDefault();
+        // A secondary click (trackpad or mouse on iPad) opens the same menu as a long press.
+        if (project && onHold && event.button === 2) onHold(item, ref.current, { pointerType: "contextmenu" });
+      }}
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey) return;
         event.preventDefault();
         // A long press was a peek, not an open.
-        if (hold.current.held) { hold.current.held = false; return; }
+        if (press.held()) { setPeeking(false); return; }
         onOpen(item, ref.current.querySelector("[data-zoom-source]"));
       }}
     >

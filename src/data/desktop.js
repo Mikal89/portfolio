@@ -19,7 +19,7 @@ const desktopProjectsEn = {
   },
   noteful: {
     label: "Noteful",
-    typeShort: "Client · Capstone",
+    typeShort: "Client · 16 weeks",
     tile: img("6806c389f66ad37470236eb6-noteful-coverpage-p-500-aHR0cHM6.png"),
     preview: img("6806c389f66ad37470236eb6-noteful-coverpage-p-800-aHR0cHM6.png"),
     sheets: [

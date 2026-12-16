@@ -11,6 +11,9 @@ import { contactEmail, emailHref, linkedinHref } from "../data/navigation.js";
 import { casePath } from "../utils/router.js";
 import { finishOpening, leaveToDesk, pendingOpening, visitedProjects } from "../utils/deskTransition.js";
 import { t, tf } from "../i18n/index.js";
+import { embedded, tellParent } from "../utils/embed.js";
+import { caseUrl, JUMP_KEY } from "./touch/TouchPeek.jsx";
+import { splitPath } from "./touch/SplitView.jsx";
 
 // A case study is a full scrolling page, framed as a document window on the desktop:
 // the desktop menu bar on top, a window toolbar that stays put while reading, the wallpaper
@@ -31,6 +34,7 @@ const icons = {
   folder: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5A1.5 1.5 0 0 1 4 4h4l1.6 1.8H16a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15Z" /></svg>,
   share: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6.5 6 10 2.5 13.5 6" /><path d="M6 9H5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 5 17h10a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 15 9h-1" /></svg>,
   check: <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>,
+  split: <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2" /><path d="M10 4v12" /></svg>,
 };
 const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
 
@@ -72,7 +76,8 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
     const framed = windowRef.current.classList.contains("is-framed");
     return { left: rect.left, top, width: rect.width, height: Math.max(80, Math.min(rect.bottom, window.innerHeight) - top), radius: touch ? (phone ? 44 : 18) : framed ? 13 : 0 };
   };
-  const close = () => leaveToDesk(project.slug, { fromRect: visibleRect(), title });
+  // In a Split View pane, Home leaves the split for the home screen.
+  const close = () => (embedded ? tellParent({ type: "navigate", hash: "#/home" }) : leaveToDesk(project.slug, { fromRect: visibleRect(), title }));
   const toFinder = () => leaveToDesk(project.slug, { finder: true, fromRect: visibleRect(), title });
 
   // Scroll: widen the framed window, track reading progress and the current chapter.
@@ -179,9 +184,33 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
     };
   }, []);
 
+  // Tell the Split View around this pane which study it shows now.
+  useEffect(() => { tellParent({ type: "slug", slug: project.slug }); }, [project.slug]);
+
+  // Opened with "Jump to final design" from a press-and-hold peek: go straight there, and once
+  // more after images above have loaded and pushed it down.
+  useEffect(() => {
+    let target = null;
+    try { target = sessionStorage.getItem(JUMP_KEY); sessionStorage.removeItem(JUMP_KEY); } catch { /* storage unavailable */ }
+    if (!target) return undefined;
+    let touched = false;
+    const stop = () => { touched = true; };
+    const go = () => { if (!touched) document.getElementById(target)?.scrollIntoView({ block: "start" }); };
+    const frame = requestAnimationFrame(() => requestAnimationFrame(go));
+    const later = [setTimeout(go, 450), setTimeout(go, 1200)];
+    window.addEventListener("touchstart", stop, { passive: true, once: true });
+    window.addEventListener("wheel", stop, { passive: true, once: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      later.forEach(clearTimeout);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("wheel", stop);
+    };
+  }, []);
+
   const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(caseUrl(project.slug));
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch { /* clipboard unavailable */ }
@@ -277,7 +306,11 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
                   <button type="button" onClick={() => setSheet((value) => !value)} aria-label={t("Chapters")} aria-expanded={sheet}>{icons.list}</button>
                 </>
               )}
-              <button type="button" onClick={toFinder} aria-label={t("All work")}>{icons.folder}</button>
+              {/* iPad: open another case study beside this one. */}
+              {!phone && !embedded && (
+                <a href={splitPath(project.slug, null)} aria-label={t("Open in Split View")} title={t("Open in Split View")}>{icons.split}</a>
+              )}
+              {!embedded && <button type="button" onClick={toFinder} aria-label={t("All work")}>{icons.folder}</button>}
             </div>
             <span className="ios-case-progress" ref={progressRef} aria-hidden="true"><i /></span>
           </header>

@@ -964,4 +964,11 @@ export default {
   "Independent student project, not affiliated with Bumble.": "独立学生项目，与 Bumble 官方无关。",
   "Concept film · 6 weeks": "概念影片 · 6 周",
   "Class concept · 5 weeks": "课程概念 · 5 周",
+  // Settled numbers and titles (Dec 2026): measured Noteful results, résumé job titles.
+  "Lifting Lesson Success From 44% and 33% to 89% in Gamified Music Learning": "将游戏化音乐课程的成功率从 44% 和 33% 提升到 89%",
+  "Product Manager, Designer, Researcher": "产品经理、设计师、研究员",
+  "HCI capstone · 16 weeks": "HCI 毕业设计 · 16 周",
+  "**Raised** user success rate from **44%** and **33%** to **89%** by designing core sing-back and rhythm lesson screens.": "通过设计核心的跟唱和节奏课程界面，将用户成功率从 **44%** 和 **33%** **提升**至 **89%**。",
+  "UI/UX Designer (design and research)": "UI/UX 设计师（设计与研究）",
+  "Client · 16 weeks": "客户 · 16 周",
 };
