@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { about } from "../../data/siteContent.js";
 import { assetSources } from "../../data/assets.js";
-import { contactEmail, emailHref, linkedinHref } from "../../data/navigation.js";
+import { contactEmail, emailHref, linkedinHref, resumePdf } from "../../data/navigation.js";
 import { aboutPath, casePath, parseRoute } from "../../utils/router.js";
 import CopyEmail from "../shared/CopyEmail.jsx";
 import AppWindow from "./AppWindow.jsx";
@@ -114,6 +114,7 @@ export default function AboutApp({ tab, onTab, ...windowProps }) {
               <div className="about-actions">
                 <a className="mac-button mac-button--primary" href={emailHref}>{t("Email")}</a>
                 <a className="mac-button" href={linkedinHref} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                <a className="mac-button" href={resumePdf} download>{t("Résumé PDF")}</a>
                 <button className="mac-button" type="button" onClick={() => onTab("experience")}>{t("More info…")}</button>
               </div>
             </div>
@@ -125,6 +126,7 @@ export default function AboutApp({ tab, onTab, ...windowProps }) {
             <p className="about-lead">{about.intro}</p>
             <div className="about-actions about-actions--resume">
               <CopyEmail className="mac-button mac-button--primary" />
+              <a className="mac-button" href={resumePdf} download>{t("Download PDF")}</a>
               <a className="mac-button" href={linkedinHref} target="_blank" rel="noreferrer">LinkedIn ↗</a>
             </div>
             <ol className="about-roles">
@@ -193,7 +195,7 @@ export default function AboutApp({ tab, onTab, ...windowProps }) {
               <div><dt>{t("based in")}</dt><dd>{t("Dallas, TX")}</dd></div>
             </dl>
             <div className="about-actions">
-              <a className="mac-button mac-button--primary" href={emailHref}>{t("Email Michael")}</a>
+              <a className="mac-button mac-button--primary" href={emailHref}>{t("Email me")}</a>
               <CopyEmail className="mac-button" />
               <a className="mac-button" href={vcardHref} download="Michael-Li.vcf">{t("Add to Contacts")}</a>
             </div>

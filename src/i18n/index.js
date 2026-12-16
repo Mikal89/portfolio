@@ -2,7 +2,8 @@ import zhUi from "./zh-ui.js";
 import zhContent from "./zh-content.js";
 
 // The site speaks English or Simplified Chinese. The choice is read once, before anything
-// renders: a ?lang= link wins, then what the visitor picked before, then their browser.
+// renders: a ?lang= link wins, then what the visitor picked before, else English. The browser's
+// language is not used: recruiters with a Chinese system language should still land in English.
 // Text stays written in English in the code and data; Chinese comes from the dictionaries
 // below, keyed by the English text itself, so anything without a translation stays English.
 const STORE = "site-lang";
@@ -21,8 +22,7 @@ function readLanguage() {
     const stored = localStorage.getItem(STORE);
     if (stored === "en" || stored === "zh") return stored;
   } catch { /* storage unavailable */ }
-  const preferred = (navigator.languages || [navigator.language || "en"]).map((entry) => entry.toLowerCase());
-  return preferred[0]?.startsWith("zh") ? "zh" : "en";
+  return "en";
 }
 
 export const lang = typeof window === "undefined" ? "en" : readLanguage();
@@ -34,7 +34,7 @@ const dictionary = isZh ? { ...zhContent, ...zhUi } : {};
 
 if (typeof document !== "undefined") {
   document.documentElement.lang = isZh ? "zh-CN" : "en";
-  if (isZh) document.title = "Michael Li 作品集";
+  if (isZh) document.title = "Michael Li · 产品设计师 · AI 产品经理";
 }
 
 // t("Close window") → "关闭窗口" in Chinese, the English otherwise.
@@ -57,7 +57,7 @@ export function tf(text, values) {
 }
 
 // Keys whose values are identifiers or addresses, never words on screen.
-const KEEP = new Set(["id", "slug", "href", "src", "image", "cover", "preview", "logo", "video", "poster", "sourceUrl", "tone", "kind", "size", "layout", "folder", "symbol", "mark", "shape", "url", "key"]);
+const KEEP = new Set(["id", "slug", "href", "src", "image", "cover", "preview", "tile", "logo", "video", "poster", "sourceUrl", "tone", "kind", "size", "layout", "folder", "symbol", "mark", "shape", "url", "key"]);
 
 // A copy of content data with every string that has a translation swapped for it.
 export function localize(value, key) {

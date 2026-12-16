@@ -251,12 +251,7 @@ function NioTrip({ project, onChapter }) {
           <li key={title}><b>{title}</b><p>{text}</p></li>
         ))}
       </ol>
-      <dl className="nio-trip-facts">
-        <div><dt>{t("Role")}</dt><dd>{project.role}</dd></div>
-        <div><dt>{t("Team")}</dt><dd>{project.team}</dd></div>
-        <div><dt>{t("Timeline")}</dt><dd>{project.timeline}</dd></div>
-        <div><dt>{t("Tools")}</dt><dd>{project.tools}</dd></div>
-      </dl>
+      <FactList project={project} className="nio-trip-facts" />
     </section>
   );
 }
@@ -376,13 +371,16 @@ function ChapterHeading({ tone, index, kicker, section, title = section.title, t
   );
 }
 
+// Role, team, timeline and tools, led by what Michael did himself, in his own voice ("What I did") (a recruiter's first question).
 function FactList({ project, className }) {
   return (
     <dl className={className}>
+      <div className="fact-wide"><dt>{t("What I did")}</dt><dd>{project.ownership}</dd></div>
       <div><dt>{t("Role")}</dt><dd>{project.role}</dd></div>
       <div><dt>{t("Team")}</dt><dd>{project.team}</dd></div>
       <div><dt>{t("Timeline")}</dt><dd>{project.timeline}</dd></div>
       <div><dt>{t("Tools")}</dt><dd>{project.tools}</dd></div>
+      {project.disclaimer && <p className="fact-note">{project.disclaimer}</p>}
     </dl>
   );
 }

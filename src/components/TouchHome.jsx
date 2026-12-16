@@ -392,13 +392,17 @@ export default function TouchHome({ device, app = null, behind = false }) {
           {phone
             ? <div className="ios-block ios-topbar" data-gap="10" data-lead="1">{languageButton}</div>
             : <div className="ios-topbar ios-topbar--float" style={{ left: geom.width - geom.side }}>{languageButton}</div>}
-          <div className="ios-block ios-block--intro"><IntroCard /></div>
-          {widgetRows(widgetIds[0]).map(widgetRow)}
+          <div className="ios-block ios-block--intro" data-gap={phone ? "12" : undefined}><IntroCard /></div>
+          {/* On iPhone the work comes straight after the intro, so it is on the first page
+              without a swipe; contact widgets follow. iPad has room for widgets first. */}
+          {phone && <WorkWidget items={deskProjects} onOpen={open} onAll={(el) => launchApp("work", el)} />}
+          {!phone && widgetRows(widgetIds[0]).map(widgetRow)}
           {folderRows.map((row) => (
             <div key={`f-${row[0].id}`} className="ios-block ios-folders" style={{ gridTemplateColumns: `repeat(${geom.perRow}, minmax(0, 1fr))` }}>
               {row.map((item) => <TouchFolder key={item.id} item={item} onOpen={open} />)}
             </div>
           ))}
+          {phone && widgetRows(widgetIds[0]).map(widgetRow)}
           {widgetRows(widgetIds[1]).map(widgetRow)}
           {note}
         </div>
@@ -509,6 +513,46 @@ function HomeIcon({ id, label, kind = "", image, accent, href, external, onOpen,
       </span>
       <span className="ios-icon-label">{label}</span>
     </Tag>
+  );
+}
+
+// iPhone only: the four case studies as a large 2 × 2 widget right under the intro, so the work
+// is on the first page without a swipe (recruiters often open the site from the LinkedIn app).
+// Each tile is the project's cover with its logo, name, and what kind of project it was.
+function WorkWidget({ items, onOpen, onAll }) {
+  return (
+    <div className="ios-block ios-picks-block">
+      <section className="widget ios-picks" aria-labelledby="ios-picks-title">
+        <header className="ios-picks-head">
+          <h2 id="ios-picks-title">{t("Selected work")}</h2>
+          <button type="button" onClick={(event) => onAll(event.currentTarget)}>{t("All work")}<span aria-hidden="true"> ›</span></button>
+        </header>
+        <ul>
+          {items.map((item) => (
+            <li key={item.id} data-desk-id={item.id}>
+              <a
+                className="ios-picks-tile"
+                href={item.href}
+                aria-label={`${item.title}: ${item.headline}`}
+                draggable="false"
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey) return;
+                  event.preventDefault();
+                  onOpen(item, event.currentTarget.querySelector(".ios-picks-cover"));
+                }}
+              >
+                <img className="ios-picks-cover" src={item.tile || item.preview} alt="" draggable="false" />
+                {item.brand?.logo && <img className={`ios-picks-logo ios-picks-logo--${item.id}`} src={item.brand.logo} alt="" draggable="false" />}
+                <span className="ios-picks-label">
+                  <b>{item.title}</b>
+                  <small>{item.meta}</small>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }
 

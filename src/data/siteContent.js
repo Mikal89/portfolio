@@ -27,7 +27,7 @@ const caseStudiesEn = [
       "Product design for NIO drivers to better plan their days, where the in-car AI assistant can memorize and recommend possible short detours during a commute.",
     cover: assetSources.nio.cover,
     role: "Designer, Researcher",
-    team: "Michael Li, 2 designer mentors",
+    team: "Me, 2 designer mentors",
     timeline: "7 weeks",
     tools: "Figma",
     outcome:
@@ -78,7 +78,7 @@ const caseStudiesEn = [
         label: "Why the car",
         title: "The car can do more than drive.",
         text:
-          "As assistive driving improves, drivers have attention to spare. During Michael's NIO internship, the team asked which services work better in the car than on a phone.",
+          "As assistive driving improves, drivers have attention to spare. During my NIO internship, the team asked which services work better in the car than on a phone.",
         cards: [
           ["GPT Integration", "Natural interactions between driver and AI agent."],
           ["Personalization", "Drivers expect vehicles to cater to specific needs."],
@@ -212,7 +212,7 @@ const caseStudiesEn = [
       {
         id: "reflection",
         label: "Lessons",
-        title: "What the driver's seat taught Michael.",
+        title: "What the driver's seat taught me.",
         text: "",
         cards: [
           ["Vehicle-Specific Behavior", "Move beyond mobile and desktop assumptions into vehicle affordances and driving constraints."],
@@ -237,7 +237,7 @@ const caseStudiesEn = [
       "Noteful is a music theory education game. This project redesigns lesson screens for sing-back and rhythm tapping lessons within Noteful's application.",
     cover: assetSources.noteful.cover,
     role: "Project Manager, Designer, Researcher",
-    team: "Michael Li, Megan Yim, Yuki Chen, Jonathan Lindstrom, Sisley Yang",
+    team: "Me, Megan Yim, Yuki Chen, Jonathan Lindstrom, Sisley Yang",
     timeline: "HCI Capstone",
     tools: "Figma, FigJam, GarageBand, HTML/CSS/Javascript",
     outcome:
@@ -324,7 +324,7 @@ const caseStudiesEn = [
         kicker: "Listen",
         title: "Nine students and four teachers, heard out.",
         text:
-          "Michael's five-person CMU team ran think-aloud tests with 9 students aged 18-21 and interviewed 4 professional music educators, alongside a heuristic review, competitor analysis, and a literature review.",
+          "My five-person CMU team ran think-aloud tests with 9 students aged 18-21 and interviewed 4 professional music educators, alongside a heuristic review, competitor analysis, and a literature review.",
         quotes: [
           "Sometimes there is no explanation when you get the question wrong.",
           "I am not really sure when I am supposed to start; it is hard to visualize when I am supposed to go.",
@@ -483,10 +483,10 @@ const caseStudiesEn = [
     sourceUrl: "https://www.michaelmli.com/project/motionmend",
     title: "MotionMend",
     shortTitle: "MotionMend",
-    type: "Academic project",
+    type: "Class project · concept film",
     brand: { name: "CMU", label: "Academic", symbol: "CMU", tone: "cmu", logo: "assets/michaelmli/images/logos/cmu.png" },
     tags: ["Mixed reality", "Medical", "Physical therapy", "Wearables"],
-    headline: "Improve At-Home Physical Therapy With Real-Time Feedback",
+    headline: "Designing Real-Time Feedback for At-Home Physical Therapy",
     description:
       "MotionMend is a mixed reality medical product for physical therapy patients, improving at-home therapy through visual and tactile multi-sensory interactions.",
     cover: assetSources.motionmend.cover,
@@ -696,10 +696,11 @@ const caseStudiesEn = [
     sourceUrl: "https://www.michaelmli.com/project/bumble-spots",
     title: "Bumble Spots",
     shortTitle: "Bumble",
-    type: "Academic project",
+    type: "Class project · concept",
+    disclaimer: "Independent student project, not affiliated with Bumble.",
     brand: { name: "Bumble", label: "Concept", symbol: "B", tone: "bumble", logo: "assets/michaelmli/images/logos/bumble.svg" },
     tags: ["Multi-platform product design", "Design system", "New feature", "Dating app"],
-    headline: "Increase Bumble Premium Subscription Rate Through New Matching Feature",
+    headline: "Designing a Matching Feature to Grow Bumble Premium",
     description:
       "A feature that allows users to save specific locations to their profiles and match with other users based on shared locations.",
     cover: assetSources.bumble.cover,
@@ -752,7 +753,7 @@ const caseStudiesEn = [
         label: "Why people leave",
         title: "Paying more didn't mean meeting the right people.",
         text:
-          "Michael read Reddit and Quora threads on why people cancel dating-app premium plans: the price, the value, features that didn't help, and matches that didn't fit.",
+          "I read Reddit and Quora threads on why people cancel dating-app premium plans: the price, the value, features that didn't help, and matches that didn't fit.",
         cards: [
           ["Overwhelmed", "Users feel overwhelmed by the quantity of users."],
           ["Frustrated", "Users are frustrated by lack of compatible matches."],
@@ -907,11 +908,11 @@ const caseStudiesEn = [
 const aboutEn = {
   title: "Designer, builder, systems thinker, human.",
   lead:
-    "Michael is a product designer and AI product manager with a business lens, technical coding skills, and a visual background shaped by HCI, information systems, architecture, photography, and product work.",
+    "I'm a product designer and AI product manager with a business lens, technical coding skills, and a visual background shaped by HCI, information systems, architecture, photography, and product work.",
   sections: [
     ["Designer", "Interaction craft, user research, prototyping, and product storytelling for recruiters who need to understand the work quickly."],
     ["Builder", "Comfortable with front-end code, interactive prototypes, and product constraints beyond the Figma file."],
-    ["Systems Thinker", "Architecture training and product strategy help Michael see flows, services, and interfaces as connected systems."],
+    ["Systems Thinker", "Architecture training and product strategy help me see flows, services, and interfaces as connected systems."],
     ["Human", "Photography, exploration, music-learning work, and personal curiosity bring warmth to the portfolio."]
   ],
   // Experience tab, from Michael's resume source of truth (Nov 2026). Use only approved
@@ -1008,7 +1009,7 @@ const aboutEn = {
   visuals: [
     {
       title: "Spatial work",
-      text: "Architecture training shows up in how Michael thinks about systems, structure, and hierarchy.",
+      text: "Architecture training shows up in how I think about systems, structure, and hierarchy.",
       image: assetSources.personal.architectureGallery[1]
     },
     {

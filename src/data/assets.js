@@ -95,7 +95,7 @@ export const assetSources = {
     chatVideo: video("65ef85d57119bc615e83c4b4-66aca2b89aa1a6794349c381-chat-transcode-aHR0cHM6.mp4")
   },
   personal: {
-    portrait: img("67cf7327afb515b1e954a784-profile3-aHR0cHM6.png"),
+    portrait: img("67cf7327afb515b1e954a784-profile3-p-800-aHR0cHM6.png"),
     architecture: img("680941265e2ae1b25cb82b78-img-3918-aHR0cHM6.jpg"),
     photography: img("67cf78c3e0e1425f9291ae43-img-8982-aHR0cHM6.jpg"),
     architectureGallery: [

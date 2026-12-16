@@ -190,7 +190,7 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
   const menus = [
     { id: "mark", mark: true, items: [
       { label: t("About Michael Li"), href: "#/about" },
-      { label: t("Email Michael"), href: emailHref },
+      { label: t("Email me"), href: emailHref },
       { label: "LinkedIn", href: linkedinHref, external: true },
     ] },
     { id: "app", label: title, bold: true, items: [
@@ -204,7 +204,7 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
       { label: `Previous: ${prev.title}`, href: casePath(prev.slug) },
       "separator",
       { label: copied ? t("Link copied") : t("Copy link"), onSelect: copyLink },
-      { label: t("Email Michael"), href: emailHref },
+      { label: t("Email me"), href: emailHref },
       "separator",
       { label: t("Close window"), onSelect: close },
     ] },
@@ -393,7 +393,7 @@ function CaseShelf({ project, next, visited, onDesktop, homeLabel }) {
         <aside className="shelf-note">
           <p>{t("Have a product problem worth untangling?")}</p>
           <div>
-            <a href={emailHref}>{t("Email Michael")}</a>
+            <a href={emailHref}>{t("Email me")}</a>
             <a href={linkedinHref} target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </aside>

@@ -45,6 +45,7 @@ const icons = [
       tags: project.tags,
       cover: project.cover,
       preview: desk.preview,
+      tile: desk.tile,
       sheets: desk.sheets,
     };
   }),
@@ -353,7 +354,7 @@ export default function Home({ app = null, behind = false }) {
   const menus = [
     { id: "mark", mark: true, items: [
       { label: t("About Michael Li"), href: "#/about" },
-      { label: t("Email Michael"), href: emailHref },
+      { label: t("Email me"), href: emailHref },
       { label: "LinkedIn", href: linkedinHref, external: true },
       "separator",
       { label: t("Reset desktop"), onSelect: resetDesktop },
@@ -372,11 +373,11 @@ export default function Home({ app = null, behind = false }) {
       "separator",
       { label: t("Close window"), shortcut: "esc", onSelect: () => closeApp("about") },
     ] } : focus === "finder" ? { id: "app", label: t("Finder"), bold: true, items: [
-      { label: t("About this desktop"), onSelect: () => notify(t("Michael’s desktop"), t("Hover a folder to peek inside, click to open it. Drag anything anywhere, and right-click the desktop for more.")) },
+      { label: t("About this desktop"), onSelect: () => notify(t("My desktop"), t("Hover a folder to peek inside, click to open it. Drag anything anywhere, and right-click the desktop for more.")) },
       "separator",
       { label: t("Close window"), onSelect: () => { setFinder(false); setFocus(null); } },
     ] } : { id: "app", label: "Michael Li", bold: true, items: [
-      { label: t("About this desktop"), onSelect: () => notify(t("Michael’s desktop"), t("Hover a folder to peek inside, click to open it. Drag anything anywhere, and right-click the desktop for more.")) },
+      { label: t("About this desktop"), onSelect: () => notify(t("My desktop"), t("Hover a folder to peek inside, click to open it. Drag anything anywhere, and right-click the desktop for more.")) },
       { label: t("Show work in Finder"), onSelect: openFinder },
       "separator",
       { label: t("Contact…"), href: emailHref },

@@ -78,7 +78,7 @@ function ClockWidget(props) {
   const { h, m, s } = zonedParts(now, HOME_ZONE);
   const time = new Intl.DateTimeFormat(locale, { timeZone: HOME_ZONE, hour: "numeric", minute: "2-digit" }).format(now);
   return (
-    <Widget {...props} size="small" label={tf("Michael's local time in Dallas: {time}", { time })}>
+    <Widget {...props} size="small" label={tf("My local time in Dallas: {time}", { time })}>
       <svg className="clock-face" viewBox="0 0 100 100" aria-hidden="true">
         <circle cx="50" cy="50" r="47" className="clock-dial" />
         {Array.from({ length: 12 }, (_, i) => (
@@ -98,7 +98,7 @@ function CalendarWidget(props) {
   const now = useNow(60000);
   const weekday = new Intl.DateTimeFormat(locale, { weekday: "long" }).format(now);
   return (
-    <Widget {...props} size="small" href={contactHref} external label={t("Book a coffee chat with Michael on LinkedIn")}>
+    <Widget {...props} size="small" href={contactHref} external label={t("Book a coffee chat with me on LinkedIn")}>
       <span className="cal-weekday">{weekday}</span>
       <span className="cal-day">{now.getDate()}</span>
       <span className="cal-event">
@@ -130,7 +130,7 @@ function PhotosWidget(props) {
 
 function NowWidget(props) {
   return (
-    <Widget {...props} size="medium" href={aboutPath("experience")} label={t("Michael's experience")}>
+    <Widget {...props} size="medium" href={aboutPath("experience")} label={t("My experience")}>
       <span className="widget-heading">{t("Now")}</span>
       <ul className="now-list">
         {nowItems.map((item) => (
@@ -147,7 +147,7 @@ function NowWidget(props) {
 // A page of the résumé, like a document widget. Opens the Experience tab (the web résumé).
 function ResumeWidget(props) {
   return (
-    <Widget {...props} size="small" href={aboutPath("experience")} label={t("Michael's résumé")}>
+    <Widget {...props} size="small" href={aboutPath("experience")} label={t("My résumé")}>
       <span className="widget-heading resume-heading"><mark>{t("Résumé")}</mark><span aria-hidden="true">↗</span></span>
       <span className="resume-sheet" aria-hidden="true">
         <b>Michael M. Li</b>

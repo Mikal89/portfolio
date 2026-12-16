@@ -8,6 +8,8 @@ const desktopProjectsEn = {
   nio: {
     label: "NIO Agent",
     typeShort: "Internship · 7 weeks",
+    // Cover crop for the iPhone "Selected work" widget tile.
+    tile: img("66dfd48593e153ce8575cfd1-nio-title-p-500-aHR0cHM6.png"),
     preview: img("66dfd48593e153ce8575cfd1-nio-title-p-800-aHR0cHM6.png"),
     sheets: [
       img("66e3a82a12b80c68769ef640-group-2090051287-p-500-aHR0cHM6.png"),
@@ -18,6 +20,7 @@ const desktopProjectsEn = {
   noteful: {
     label: "Noteful",
     typeShort: "Client · Capstone",
+    tile: img("6806c389f66ad37470236eb6-noteful-coverpage-p-500-aHR0cHM6.png"),
     preview: img("6806c389f66ad37470236eb6-noteful-coverpage-p-800-aHR0cHM6.png"),
     sheets: [
       img("680820007e6753f330dc6d72-iphone-16-pro-max-625-p-500-aHR0cHM6.png"),
@@ -27,7 +30,8 @@ const desktopProjectsEn = {
   },
   motionmend: {
     label: "MotionMend",
-    typeShort: "Academic · 6 weeks",
+    typeShort: "Concept film · 6 weeks",
+    tile: img("68049c88eed6c111d8a1dd75-start-session-2-p-500-aHR0cHM6.png"),
     preview: img("68049c88eed6c111d8a1dd75-start-session-2-p-800-aHR0cHM6.png"),
     sheets: [
       img("66d93f70fd0706dbee188d71-img-4471-min-p-500-aHR0cHM6.png"),
@@ -37,7 +41,8 @@ const desktopProjectsEn = {
   },
   bumble: {
     label: "Bumble Spots",
-    typeShort: "Concept · 5 weeks",
+    typeShort: "Class concept · 5 weeks",
+    tile: img("66ccd2d2768b6f25bb7ebdf0-slide-16-9-5-p-500-aHR0cHM6.png"),
     preview: img("66ccd2d2768b6f25bb7ebdf0-slide-16-9-5-p-800-aHR0cHM6.png"),
     sheets: [
       img("bumble-desktop-explore.png"),
@@ -80,7 +85,7 @@ const desktopExtrasEn = [
     href: "#/about",
     tags: ["About", "HCI", "Product management", "Resume"],
     caption: "hi, I’m Michael",
-    image: img("67cf7327afb515b1e954a784-profile3-aHR0cHM6.png"),
+    image: img("67cf7327afb515b1e954a784-profile3-p-800-aHR0cHM6.png"),
   },
 ];
 
