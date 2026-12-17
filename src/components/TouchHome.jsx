@@ -8,7 +8,7 @@ import Spotlight from "./desktop/Spotlight.jsx";
 import { widgetComponents } from "./desktop/Widgets.jsx";
 import PhotosApp from "./desktop/PhotosApp.jsx";
 import AboutApp, { useAboutTab } from "./desktop/AboutApp.jsx";
-import ArchitectureApp, { useArchitectureProject } from "./desktop/ArchitectureApp.jsx";
+import ArchitectureApp from "./desktop/ArchitectureApp.jsx";
 import { WorkApp } from "./desktop/FinderWindow.jsx";
 import { AppArt, FolderArt, PhotoArt } from "./desktop/DesktopIcon.jsx";
 import { IntroCard } from "./desktop/IntroCollage.jsx";
@@ -103,7 +103,6 @@ export default function TouchHome({ device, app = null, behind = false }) {
   const [work, setWork] = useState(false);
   const [photosView, setPhotosView] = useState("grid");
   const [aboutTab, setAboutTab] = useAboutTab();
-  const [archProject, setArchProject] = useArchitectureProject();
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
   const tone = wallpapers.find((w) => w.id === wallpaper)?.tone || "light";
@@ -632,8 +631,6 @@ export default function TouchHome({ device, app = null, behind = false }) {
         <ArchitectureApp
           key="architecture"
           device={device}
-          project={archProject}
-          onProject={setArchProject}
           z={61}
           onClose={closeApp}
           launchFrom={launch.current?.id === "architecture" ? launch.current.rect : null}

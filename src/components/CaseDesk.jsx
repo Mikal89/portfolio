@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CaseStudy, { caseChapters } from "./CaseStudy.jsx";
+import ArchCaseStudy, { archChapters } from "./ArchCase.jsx";
+import { architectureProjects, archImage } from "../data/architecture.js";
 import MenuBar from "./desktop/MenuBar.jsx";
 import { deviceNow } from "../hooks/useDevice.js";
 import Dock from "./desktop/Dock.jsx";
@@ -38,11 +40,25 @@ const icons = {
 };
 const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
 
+// What the shelf, pager and menus show for a project: product case studies come from the
+// desktop's folders, architecture projects from their own data.
+function shelfInfo(item) {
+  if (item.kind === "architecture") {
+    const cover = archImage(`${item.folder}/${item.cover}`).sm;
+    return { cover, sheet: cover, label: item.short, meta: item.tab, headline: item.lede };
+  }
+  const desk = desktopProjects[item.slug];
+  return { cover: desk?.preview || item.cover, sheet: desk?.sheets?.[0] || item.cover, label: desk?.label || item.title, meta: desk?.typeShort, headline: item.headline };
+}
+
 // On iPhone and iPad the same page is dressed as an iOS app: a navigation bar with
 // a Home back button, chapters in a sheet (iPhone) or popover (iPad), and on iPhone a bottom toolbar.
 export default function CaseDesk({ project, onOpened, device = "desktop" }) {
   const touch = device !== "desktop";
   const phone = device === "phone";
+  // Architecture projects use the same window; they page among themselves and close to their folder.
+  const arch = project.kind === "architecture";
+  const list = arch ? architectureProjects : caseStudies;
   const [sheet, setSheet] = useState(false);
   const windowRef = useRef(null);
   const stageRef = useRef(null);
@@ -56,17 +72,17 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
   const [copied, setCopied] = useState(false);
 
   // Chapters in reading order: sorted by where each one sits on the page once it renders.
-  const [chapters, setChapters] = useState(() => caseChapters(project));
+  const [chapters, setChapters] = useState(() => (arch ? archChapters(project) : caseChapters(project)));
   useEffect(() => {
     const at = (chapter) => document.getElementById(chapter.id);
     setChapters((list) => [...list].filter(at).sort((a, b) => (at(a).compareDocumentPosition(at(b)) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)));
   }, []);
   const chaptersRef = useRef(chapters);
   chaptersRef.current = chapters;
-  const index = caseStudies.findIndex((item) => item.slug === project.slug);
-  const prev = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length];
-  const next = caseStudies.find((item) => item.slug === project.next) || caseStudies[(index + 1) % caseStudies.length];
-  const title = desktopProjects[project.slug]?.label || project.title;
+  const index = list.findIndex((item) => item.slug === project.slug);
+  const prev = list[(index - 1 + list.length) % list.length];
+  const next = (!arch && list.find((item) => item.slug === project.next)) || list[(index + 1) % list.length];
+  const title = (!arch && desktopProjects[project.slug]?.label) || project.title;
   const activeIndex = Math.max(0, chapters.findIndex((chapter) => chapter.id === active));
 
   // The window shrinks back into its folder from wherever it is on screen right now.
@@ -77,8 +93,8 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
     return { left: rect.left, top, width: rect.width, height: Math.max(80, Math.min(rect.bottom, window.innerHeight) - top), radius: touch ? (phone ? 44 : 18) : framed ? 13 : 0 };
   };
   // In a Split View pane, Home leaves the split for the home screen.
-  const close = () => (embedded ? tellParent({ type: "navigate", hash: "#/home" }) : leaveToDesk(project.slug, { fromRect: visibleRect(), title }));
-  const toFinder = () => leaveToDesk(project.slug, { finder: true, fromRect: visibleRect(), title });
+  const close = () => (embedded ? tellParent({ type: "navigate", hash: "#/home" }) : leaveToDesk(project.slug, { fromRect: visibleRect(), title, hash: arch ? "#/architecture" : "#/home", crumb: arch ? t("Architecture") : t("Work") }));
+  const toFinder = () => (arch ? close() : leaveToDesk(project.slug, { finder: true, fromRect: visibleRect(), title }));
 
   // Scroll: widen the framed window, track reading progress and the current chapter.
   // Before paint, so the window is already framed where the opening zoom lands.
@@ -244,9 +260,9 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
     ] },
     { id: "go", label: t("Go"), items: [
       { label: t("Desktop"), onSelect: close },
-      { label: t("All work in Finder"), onSelect: toFinder },
+      { label: arch ? t("All architecture projects") : t("All work in Finder"), onSelect: toFinder },
       "separator",
-      ...caseStudies.map((item) => ({ label: item.title, checked: item.slug === project.slug, href: casePath(item.slug) })),
+      ...list.map((item) => ({ label: item.title, checked: item.slug === project.slug, href: casePath(item.slug) })),
       "separator",
       { label: t("Playground"), href: "#/playground" },
       { label: t("About"), href: "#/about" },
@@ -292,7 +308,7 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
           <header className="case-toolbar ios-case-nav">
             <button type="button" className="ios-back" onClick={close}>
               <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" /></svg>
-              {t("Home")}
+              {arch ? t("Projects") : t("Home")}
             </button>
             <span className="ios-case-title">
               <b>{title}</b>
@@ -307,10 +323,10 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
                 </>
               )}
               {/* iPad: open another case study beside this one. */}
-              {!phone && !embedded && (
+              {!phone && !embedded && !arch && (
                 <a href={splitPath(project.slug, null)} aria-label={t("Open in Split View")} title={t("Open in Split View")}>{icons.split}</a>
               )}
-              {!embedded && <button type="button" onClick={toFinder} aria-label={t("All work")}>{icons.folder}</button>}
+              {!embedded && <button type="button" onClick={toFinder} aria-label={arch ? t("All architecture projects") : t("All work")}>{icons.folder}</button>}
             </div>
             <span className="ios-case-progress" ref={progressRef} aria-hidden="true"><i /></span>
           </header>
@@ -324,7 +340,7 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
           <nav className="case-crumbs" aria-label={t("Breadcrumb")}>
             <button type="button" onClick={close}>{t("Desktop")}</button>
             <span aria-hidden="true">›</span>
-            <button type="button" onClick={toFinder}>{t("Work")}</button>
+            <button type="button" onClick={toFinder}>{arch ? t("Architecture") : t("Work")}</button>
             <span aria-hidden="true">›</span>
             <b aria-current="page">{title}</b>
           </nav>
@@ -338,7 +354,7 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
             <a href={casePath(prev.slug)} aria-label={tf("Previous project: {name}", { name: prev.title })} title={prev.title}>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
             </a>
-            <span>{String(index + 1).padStart(2, "0")} / {String(caseStudies.length).padStart(2, "0")}</span>
+            <span>{String(index + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}</span>
             <a href={casePath(next.slug)} aria-label={tf("Next project: {name}", { name: next.title })} title={next.title}>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
             </a>
@@ -346,11 +362,13 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
         </header>
         )}
 
-        <CaseStudy project={project} chapters={chapters} active={active} onChapter={scrollToId} />
+        {arch
+          ? <ArchCaseStudy project={project} chapters={chapters} active={active} onChapter={scrollToId} />
+          : <CaseStudy project={project} chapters={chapters} active={active} onChapter={scrollToId} />}
       </div>
       </div>
 
-      <CaseShelf project={project} next={next} visited={visited} onDesktop={close} homeLabel={touch ? t("Back to Home") : t("Back to desktop")} />
+      <CaseShelf project={project} list={list} next={next} visited={visited} onDesktop={close} homeLabel={arch ? t("Back to Architecture") : touch ? t("Back to Home") : t("Back to desktop")} />
 
       {!touch && (
         <div className={`case-dock${dockShown ? " is-shown" : ""}`} onPointerEnter={() => setDockShown(true)}>
@@ -394,30 +412,31 @@ export default function CaseDesk({ project, onOpened, device = "desktop" }) {
 }
 
 // End of the page: the window ends and the desktop shows through with what to open next.
-function CaseShelf({ project, next, visited, onDesktop, homeLabel }) {
-  const nextDesk = desktopProjects[next.slug];
+function CaseShelf({ project, list, next, visited, onDesktop, homeLabel }) {
+  const nextInfo = shelfInfo(next);
+  const arch = project.kind === "architecture";
   return (
     <section className="case-shelf" aria-label={t("More work")}>
       <a className="shelf-next" href={casePath(next.slug)}>
-        <span className="shelf-next-cover"><img src={nextDesk?.preview || next.cover} alt="" loading="lazy" /></span>
+        <span className="shelf-next-cover"><img src={nextInfo.cover} alt="" loading="lazy" /></span>
         <span className="shelf-next-copy">
           <small>{t("Up next")}</small>
           <strong>{next.title}</strong>
-          <span>{next.headline}</span>
-          <em>{t("Open case study")} <span aria-hidden="true">→</span></em>
+          <span>{nextInfo.headline}</span>
+          <em>{arch ? t("Open project") : t("Open case study")} <span aria-hidden="true">→</span></em>
         </span>
       </a>
 
       <div className="shelf-side">
-        <div className="shelf-folders" role="list" aria-label={t("All case studies")}>
-          {caseStudies.map((item) => {
-            const desk = desktopProjects[item.slug];
+        <div className={`shelf-folders${arch ? " shelf-folders--3" : ""}`} role="list" aria-label={arch ? t("All architecture projects") : t("All case studies")}>
+          {list.map((item) => {
+            const info = shelfInfo(item);
             const current = item.slug === project.slug;
             return (
               <a role="listitem" key={item.slug} href={casePath(item.slug)} className={`shelf-folder${current ? " is-current" : ""}`} aria-current={current ? "page" : undefined}>
-                <span className="shelf-folder-art"><img src={desk?.sheets?.[0] || item.cover} alt="" loading="lazy" /></span>
-                <span className="shelf-folder-name">{desk?.label || item.title}</span>
-                <small>{current ? t("Reading now") : visited.includes(item.slug) ? t("Opened") : desk?.typeShort}</small>
+                <span className="shelf-folder-art"><img src={info.sheet} alt="" loading="lazy" /></span>
+                <span className="shelf-folder-name">{info.label}</span>
+                <small>{current ? t("Reading now") : visited.includes(item.slug) ? t("Opened") : info.meta}</small>
               </a>
             );
           })}

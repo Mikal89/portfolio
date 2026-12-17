@@ -16,7 +16,7 @@ import ContextMenu from "./desktop/ContextMenu.jsx";
 import { widgetComponents } from "./desktop/Widgets.jsx";
 import PhotosApp, { photoViews } from "./desktop/PhotosApp.jsx";
 import AboutApp, { aboutTabs, useAboutTab } from "./desktop/AboutApp.jsx";
-import ArchitectureApp, { useArchitectureProject } from "./desktop/ArchitectureApp.jsx";
+import ArchitectureApp from "./desktop/ArchitectureApp.jsx";
 import { architectureProjects } from "../data/architecture.js";
 import IntroCollage from "./desktop/IntroCollage.jsx";
 import { t } from "../i18n/index.js";
@@ -89,7 +89,6 @@ export default function Home({ app = null, behind = false }) {
   const [ghost, setGhost] = useState(null);
   const [photosView, setPhotosView] = useState("grid");
   const [aboutTab, setAboutTab] = useAboutTab();
-  const [archProject, setArchProject] = useArchitectureProject();
   const [slideshowToken, setSlideshowToken] = useState(0);
   const launch = useRef(null);
   const [z, setZ] = useState(() => Object.fromEntries(restored.order.map((id, index) => [windowKey(id), 11 + index])));
@@ -298,7 +297,8 @@ export default function Home({ app = null, behind = false }) {
     const returning = returnToDesk((slug) => {
       const el = root.current?.querySelector(`[data-desk-id="${slug}"] [data-zoom-source]`);
       const item = icons.find((entry) => entry.id === slug);
-      return el && el.getClientRects().length ? { el, image: item.cover, title: item.title } : null;
+      const project = item || architectureProjects.find((entry) => entry.slug === slug);
+      return el && el.getClientRects().length && project ? { el, title: project.title } : null;
     });
     if (returning || reducedMotion()) return undefined;
     const ctx = gsap.context(() => {
@@ -365,7 +365,7 @@ export default function Home({ app = null, behind = false }) {
       "separator",
       { label: t("Close window"), shortcut: "esc", onSelect: () => closeApp("playground") },
     ] } : focus === "architecture" ? { id: "app", label: t("Architecture Projects"), bold: true, items: [
-      ...architectureProjects.map((entry) => ({ label: entry.title, checked: archProject === entry.slug, onSelect: () => setArchProject(entry.slug) })),
+      ...architectureProjects.map((entry) => ({ label: entry.title, onSelect: () => openFromDesk({ slug: entry.slug, href: casePath(entry.slug), fromEl: root.current?.querySelector(`[data-desk-id="${entry.slug}"] [data-zoom-source]`) }) })),
       "separator",
       { label: t("Close window"), shortcut: "esc", onSelect: () => closeApp("architecture") },
     ] } : focus === "about" ? { id: "app", label: t("About Michael"), bold: true, items: [
@@ -501,8 +501,6 @@ export default function Home({ app = null, behind = false }) {
             )}
             {openApps.includes("architecture") && (
               <ArchitectureApp
-                project={archProject}
-                onProject={setArchProject}
                 position={layout["architecture-window"]}
                 z={z["architecture-window"]}
                 deskRef={desk}

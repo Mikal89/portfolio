@@ -59,11 +59,11 @@ export function caseChapters(project) {
 }
 
 // A Finder-style sidebar: the chapter you are reading stays highlighted.
-function DetailRail({ project, chapters, active, onChapter }) {
+export function DetailRail({ project, chapters, active, onChapter, title = t("Chapters") }) {
   return (
     <aside className="case-rail" aria-label={tf("{name} chapters", { name: project.title })}>
-      <BrandLogo brand={project.brand} />
-      <p className="case-rail-title">{t("Chapters")}</p>
+      {project.brand && <BrandLogo brand={project.brand} />}
+      <p className="case-rail-title">{title}</p>
       <nav className="case-nav" aria-label={t("Project chapters")}>
         {chapters.map((chapter) => (
           <button
@@ -358,7 +358,7 @@ function NioStory({ project }) {
 }
 
 // A chapter heading shared by Noteful, MotionMend and Bumble. Each study styles it its own way.
-function ChapterHeading({ tone, index, kicker, section, title = section.title, text = section.text, label = section.label }) {
+export function ChapterHeading({ tone, index, kicker, section, title = section.title, text = section.text, label = section.label }) {
   return (
     <header className={`ch-heading ch-heading--${tone}`}>
       <p className="ch-heading-label">
@@ -385,7 +385,7 @@ function FactList({ project, className }) {
   );
 }
 
-function NumberedList({ cards, className = "" }) {
+export function NumberedList({ cards, className = "" }) {
   return (
     <ol className={`ch-list ${className}`.trim()}>
       {cards.map(([title, text]) => <li key={title}><b>{title}</b><p>{text}</p></li>)}

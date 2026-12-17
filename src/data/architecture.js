@@ -21,6 +21,17 @@ const architectureProjectsEn = [
     tab: "Shelter",
     kicker: "Community shelter · Nepal",
     cover: "final-model",
+    opener: {
+      kind: "turntable",
+      label: "Turn the model",
+      hint: "Drag across the model to walk around it",
+      frames: [["model-front", "Front"], ["model-front-perspective", "Front perspective"], ["model-front-lifted", "Front, lifted"], ["model-back-perspective", "Back perspective"], ["model-back", "Back"]],
+    },
+    turns: [
+      ["Weaving won", "Five idea models tried thatch, leaves, curved weaves, layers and clay. Layering and weaving worked best, so they carried into the second round."],
+      ["One idea, three ways", "Instead of three new ideas, I made three versions of the same idea at 3/4″ scale, to see how people and other species would move through it."],
+      ["What the test model asked for", "A better roof structure, a better weaving technique for the floor, and structure on the outside for rhythm."],
+    ],
     lede: "A shelter woven from local bamboo and typha that shields people from a harsh climate and gives them a place to rest, talk and gather.",
     intro: [
       "The shelter is built in the Koshi Tappu Wildlife Reserve in Nepal, a tropical and subtropical savanna grassland and wetland: hot and humid, with strong sun and a monsoon season that can flood the land.",
@@ -43,8 +54,7 @@ const architectureProjectsEn = [
           "The structure is bamboo, with walls and floors woven from typha. The roof is bamboo too, held by wire reinforcements tied back to the exterior poles.",
         ],
         blocks: [
-          { layout: "pair", items: [["model-front", "Final model, front"], ["cover-roof", "The roof structure"]] },
-          { layout: "quad", items: [["model-back", "Back"], ["model-back-perspective", "Back perspective"], ["model-front-lifted", "Front, lifted"], ["model-front-perspective", "Front perspective"]] },
+          { layout: "pair", items: [["final-model", "Final model"], ["cover-roof", "The roof structure"]] },
         ],
       },
       {
@@ -100,6 +110,12 @@ const architectureProjectsEn = [
         id: "ideas",
         group: "Process",
         title: "Five idea models",
+        funnel: [
+          ["5 idea models", ["idea-1a", "idea-1b", "idea-1c", "idea-1d", "idea-1e"]],
+          ["3 sketch models", ["sketch-2a", "sketch-2b", "sketch-2c"]],
+          ["1 test model", ["test-model"]],
+          ["Final model", ["final-model"]],
+        ],
         text: [
           "I made five idea models from natural materials found in Schenley Park and materials that resemble them. Each one takes something from the savanna grassland and wetland biome, so the space adapts to the climate and uses local elements. Weaving runs through most of them, after the Tharu house; clay and leaves stand in for materials found on site.",
         ],
@@ -150,6 +166,18 @@ const architectureProjectsEn = [
     tab: "Theatre",
     kicker: "Theatre · Pittsburgh",
     cover: "hero-night",
+    opener: {
+      kind: "floors",
+      label: "Walk the floors",
+      hint: "Pick a level",
+      frames: [["plan-roof", "Roof"], ["plan-second", "Floor 2"], ["plan-first", "Floor 1"], ["site-plan", "Site"]],
+      start: 2,
+    },
+    turns: [
+      ["Two streets, mapped first", "Before designing, I mapped Forbes and Craig: frontages, transit, how busy each block is, what the buildings around it are used for, and how sunlight crosses the site."],
+      ["The house, tested in variations", "Studies of the theatre’s shell, acoustic liner and seating ended with one selected variation, checked against its sight lines."],
+      ["Two routes, tied together", "Theatregoers and students get one route, staff and actors another, joined by vertical circulation."],
+    ],
     lede: "A theatre whose folded face compresses and extrudes to open views of the stage inside, making the building a beacon on a busy corner.",
     intro: [
       "The architecture creates movement across its face by compressing and extruding the form, opening views into the interior and the theatre itself.",
@@ -176,11 +204,10 @@ const architectureProjectsEn = [
       {
         id: "drawings",
         group: "Design",
-        title: "Plans and section",
+        title: "The long section",
         text: [],
         blocks: [
-          { layout: "quad", items: [["site-plan", "Site plan, Forbes and Craig"], ["plan-roof", "Roof plan"], ["plan-first", "First floor plan"], ["plan-second", "Second floor plan"]] },
-          { layout: "full", items: [["long-section", "Long section"]] },
+          { layout: "pan", items: [["long-section", "Long section"]] },
         ],
       },
       {
@@ -249,6 +276,17 @@ const architectureProjectsEn = [
     tab: "Culinary school",
     kicker: "Culinary school · Pittsburgh",
     cover: "aerial",
+    opener: {
+      kind: "evolution",
+      label: "Watch the form grow",
+      hint: "Drag to step from the first drawing to the final model",
+      frames: [["field-drawing", "Field drawing"], ["field-model", "Field model"], ["massing-1", "Test massing"], ["topo-1", "On the site"], ["parti-2", "The roof drops"], ["model-1", "Final model"], ["aerial", "In the park"]],
+    },
+    turns: [
+      ["Massing that didn’t engage", "Test massings placed program blocks in the field model’s voids with the mesh over them, but the two barely engaged, which pushed us to further iterations."],
+      ["Let the roof drop", "The second parti brings the roof down, cascading into the forest so the city and the park blend together."],
+      ["Public above, private below", "The program becomes more private the further down it goes, and the second level’s interior walls stay flexible for classes."],
+    ],
     lede: "A culinary school at the edge of Frick Park, under a timber canopy that cascades down into the trees until city and forest blur together.",
     intro: [
       "We set out to bridge the urban conditions of the site with the natural environment of Frick Park, blending the two until they disappear into each other.",
@@ -287,7 +325,7 @@ const architectureProjectsEn = [
         ],
         blocks: [
           { layout: "full", items: [["long-section", "Sectional perspectives"]] },
-          { layout: "trio", tall: true, items: [["plan-first", "Floor 1"], ["plan-lower-1", "Floor −1"], ["plan-lower-2", "Floor −2"]] },
+          { layout: "stepper", items: [["plan-first", "Floor 1"], ["plan-lower-1", "Floor −1"], ["plan-lower-2", "Floor −2"]] },
           { layout: "pair", tall: true, items: [["circulation", "Circulation: public and student, private and service"], ["program", "Program by level"]] },
         ],
       },
@@ -357,7 +395,9 @@ const architectureProjectsEn = [
   },
 ];
 
-export const architecturePath = (slug) => (slug ? `#/architecture/${slug}` : "#/architecture");
+// The Architecture window lists the projects; each project opens as its own case-study page.
+export const architecturePath = (slug) => (slug ? `#/case/${slug}` : "#/architecture");
+export const isArchitectureSlug = (slug) => architectureProjectsEn.some((project) => project.slug === slug);
 
 // Shown in the visitor's language (src/i18n).
-export const architectureProjects = localize(architectureProjectsEn);
+export const architectureProjects = localize(architectureProjectsEn).map((project) => ({ ...project, kind: "architecture" }));

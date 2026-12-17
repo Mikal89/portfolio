@@ -7,24 +7,44 @@ import IntroAnimation from "./components/IntroAnimation.jsx";
 import MotionController from "./components/MotionController.jsx";
 import Lightbox from "./components/Lightbox.jsx";
 import { caseStudies } from "./data/siteContent.js";
-import { parseRoute, routes } from "./utils/router.js";
+import { architectureProjects, isArchitectureSlug } from "./data/architecture.js";
+import { casePath, parseRoute, routes } from "./utils/router.js";
 import { pendingOpening } from "./utils/deskTransition.js";
 import SplitView from "./components/touch/SplitView.jsx";
 import { embedded, tellParent } from "./utils/embed.js";
 
+// Older links opened a project inside the Architecture window (#/architecture/<slug>); those
+// projects are case-study pages now. Rewritten before anything renders, without a history entry.
+function readRoute() {
+  const route = parseRoute();
+  if (route.page !== routes.architecture || !isArchitectureSlug(route.slug)) return route;
+  window.history.replaceState(window.history.state, "", casePath(route.slug));
+  return parseRoute();
+}
+
 export default function App() {
-  const [route, setRoute] = useState(parseRoute);
+  const [route, setRoute] = useState(readRoute);
   // macOS on desktops, iPadOS on tablets, iOS on phones.
   const device = useDevice();
   const Desk = device === "desktop" ? Home : TouchHome;
   // Touch layouts drop every hover effect (see touchSafeHover in vite.config.js).
   useLayoutEffect(() => { document.documentElement.classList.toggle("touch-ui", device !== "desktop"); }, [device]);
+  // An iPad with a trackpad or mouse gets the hover effects back while the pointer is in use;
+  // the next touch takes them away again, so nothing sticks in a hover state under a finger.
+  useEffect(() => {
+    const root = document.documentElement;
+    const onMove = (event) => { if (event.pointerType === "mouse") root.classList.add("has-pointer"); };
+    const onDown = (event) => { if (event.pointerType === "touch") root.classList.remove("has-pointer"); };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true, capture: true });
+    return () => { window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerdown", onDown, { capture: true }); };
+  }, []);
   // While a case study grows out of its folder, the desktop stays mounted behind it.
   const [deskBehind, setDeskBehind] = useState(false);
 
   useEffect(() => {
     const onHash = () => {
-      const next = parseRoute();
+      const next = readRoute();
       setRoute(next);
       setDeskBehind(next.page === routes.case && Boolean(pendingOpening(next.slug)));
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -33,8 +53,9 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
+  // Case studies and architecture projects share the case-study page (#/case/<slug>).
   const currentCase = useMemo(() => {
-    return caseStudies.find((project) => project.slug === route.slug) || caseStudies[0];
+    return caseStudies.find((project) => project.slug === route.slug) || architectureProjects.find((project) => project.slug === route.slug) || caseStudies[0];
   }, [route.slug]);
 
   // Inside a Split View pane only case studies show; anything else opens in the page around it.

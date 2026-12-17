@@ -1,5 +1,6 @@
 import gsap from "gsap";
 import { deviceNow } from "../hooks/useDevice.js";
+import { t } from "../i18n/index.js";
 
 // Folder ⇄ case study transitions. A case study is a document window framed by the wallpaper
 // (see CaseDesk). Opening grows that real window out of the folder (CaseDesk does it, see
@@ -13,7 +14,8 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 const MENU_BAR = 30;
 const FRAME_SCALE = 0.94;
 
-function overlay({ title, rect, scale = 1 }) {
+// crumb: the folder the window closes into (Work, or Architecture).
+function overlay({ title, rect, scale = 1, crumb = t("Work") }) {
   const el = document.createElement("div");
   // iPhone and iPad: an app screen with a Home back button instead of a macOS window.
   el.className = `desk-zoom desk-zoom--window${deviceNow() === "desktop" ? "" : " desk-zoom--touch"}`;
@@ -26,7 +28,7 @@ function overlay({ title, rect, scale = 1 }) {
   lights.append(...["close", "min", "zoom"].map((kind) => Object.assign(document.createElement("i"), { className: `is-${kind}` })));
   const crumbs = document.createElement("span");
   crumbs.className = "desk-zoom-crumbs";
-  crumbs.append(deviceNow() === "desktop" ? "Desktop  ›  Work  ›  " : "‹ Home     ", Object.assign(document.createElement("b"), { textContent: title || "" }));
+  crumbs.append(deviceNow() === "desktop" ? `${t("Desktop")}  ›  ${crumb}  ›  ` : `‹ ${t("Home")}     `, Object.assign(document.createElement("b"), { textContent: title || "" }));
   bar.append(lights, crumbs);
   el.append(bar);
   Object.assign(el.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, borderRadius: `${rect.radius ?? 8}px` });
@@ -60,13 +62,14 @@ export function finishOpening() { opening = null; }
 // With finder: true the desktop opens its Finder window on arrival.
 const OPEN_FINDER = "desk-open-finder";
 // fromRect is the visible part of the case window, so the window shrinks from where it is.
-export function leaveToDesk(slug, { finder = false, fromRect = null, title = "" } = {}) {
+// hash: where to land (#/home, or #/architecture for an architecture project).
+export function leaveToDesk(slug, { finder = false, fromRect = null, title = "", hash = "#/home", crumb } = {}) {
   try {
     if (slug) sessionStorage.setItem(LAST_OPENED, slug);
-    sessionStorage.setItem(RETURN_FROM, JSON.stringify(fromRect ? { ...fromRect, title } : { title }));
+    sessionStorage.setItem(RETURN_FROM, JSON.stringify(fromRect ? { ...fromRect, title, crumb } : { title, crumb }));
     if (finder) sessionStorage.setItem(OPEN_FINDER, "1");
   } catch { /* storage unavailable */ }
-  window.location.hash = "#/home";
+  window.location.hash = hash;
 }
 export function takeFinderRequest() {
   try {
@@ -102,7 +105,7 @@ export function returnToDesk(findTarget) {
   // Browser Back has no recorded rect: the window was full width under the menu bar.
   const top = deviceNow() === "desktop" ? MENU_BAR : 0;
   const start = from?.width ? from : { left: 0, top, width: window.innerWidth, height: window.innerHeight - top, radius: 0 };
-  const el = overlay({ title: from?.title || title, rect: start, scale: start.width < window.innerWidth ? FRAME_SCALE : 1 });
+  const el = overlay({ title: from?.title || title, rect: start, scale: start.width < window.innerWidth ? FRAME_SCALE : 1, crumb: from?.crumb || undefined });
   // The opening motion played backwards: the window scales down into the folder as it fades.
   gsap.to(el, {
     x: rect.left + rect.width / 2 - (start.left + start.width / 2),
