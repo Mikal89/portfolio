@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { useFreeDrag } from "../../hooks/useFreeDrag.js";
 import { nowItems } from "../../data/desktop.js";
-import { playground } from "../../data/siteContent.js";
-import { aboutPath } from "../../utils/router.js";
+import { caseStudies, playground } from "../../data/siteContent.js";
+import { desktopProjects } from "../../data/desktop.js";
+import { aboutPath, casePath } from "../../utils/router.js";
+import { openFromDesk } from "../../utils/deskTransition.js";
+import { Film, chapterName } from "../Film.jsx";
 import { contactHref, linkedinHref } from "../../data/navigation.js";
 import { assetSources } from "../../data/assets.js";
 import CopyEmail from "../shared/CopyEmail.jsx";
@@ -73,42 +76,132 @@ function ProfileWidget(props) {
   );
 }
 
-function ClockWidget(props) {
+// Dallas time and date in one: the day and date beside a clock face, and the standing
+// "coffee chat" event under them, which books one on LinkedIn.
+function TimeWidget(props) {
   const now = useNow(1000);
   const { h, m, s } = zonedParts(now, HOME_ZONE);
   const time = new Intl.DateTimeFormat(locale, { timeZone: HOME_ZONE, hour: "numeric", minute: "2-digit" }).format(now);
+  const weekday = new Intl.DateTimeFormat(locale, { timeZone: HOME_ZONE, weekday: "short" }).format(now);
+  const day = new Intl.DateTimeFormat(locale, { timeZone: HOME_ZONE, day: "numeric" }).format(now).replace(/\D/g, "");
   return (
     <Widget {...props} size="small" label={tf("My local time in Dallas: {time}", { time })}>
-      <svg className="clock-face" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="47" className="clock-dial" />
-        {Array.from({ length: 12 }, (_, i) => (
-          <line key={i} x1="50" y1="8" x2="50" y2={i % 3 ? 12 : 15} className="clock-tick" transform={`rotate(${i * 30} 50 50)`} />
-        ))}
-        <line x1="50" y1="50" x2="50" y2="27" className="clock-hour" transform={`rotate(${(h % 12) * 30 + m / 2} 50 50)`} />
-        <line x1="50" y1="50" x2="50" y2="16" className="clock-minute" transform={`rotate(${m * 6 + s / 10} 50 50)`} />
-        <line x1="50" y1="58" x2="50" y2="14" className="clock-second" transform={`rotate(${s * 6} 50 50)`} />
-        <circle cx="50" cy="50" r="2.4" className="clock-pin" />
-      </svg>
-      <span className="widget-caption">{t("Dallas")} · {time}</span>
+      <span className="time-top">
+        <span className="time-date">
+          <span className="cal-weekday">{weekday}</span>
+          <span className="cal-day">{day}</span>
+        </span>
+        <svg className="clock-face" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="47" className="clock-dial" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <line key={i} x1="50" y1="8" x2="50" y2={i % 3 ? 12 : 16} className="clock-tick" transform={`rotate(${i * 30} 50 50)`} />
+          ))}
+          <line x1="50" y1="50" x2="50" y2="27" className="clock-hour" transform={`rotate(${(h % 12) * 30 + m / 2} 50 50)`} />
+          <line x1="50" y1="50" x2="50" y2="16" className="clock-minute" transform={`rotate(${m * 6 + s / 10} 50 50)`} />
+          <line x1="50" y1="58" x2="50" y2="14" className="clock-second" transform={`rotate(${s * 6} 50 50)`} />
+          <circle cx="50" cy="50" r="3" className="clock-pin" />
+        </svg>
+      </span>
+      <a className="cal-event" href={contactHref} target="_blank" rel="noreferrer" draggable="false" aria-label={t("Book a coffee chat with me on LinkedIn")}>
+        <i aria-hidden="true" />
+        <span><b>{t("Coffee chat")}</b><small>{t("Any time · LinkedIn")}</small></span>
+      </a>
+      <span className="widget-caption time-caption">{t("Dallas")} · {time}</span>
     </Widget>
   );
 }
 
-function CalendarWidget(props) {
-  const now = useNow(60000);
-  const weekday = new Intl.DateTimeFormat(locale, { weekday: "long" }).format(now);
+// Selected work like a photo library's single-image view: one case study fills the widget at a
+// time and plays its launch film (Film.jsx), then the view moves on to the next. A filmstrip of
+// all four runs along the bottom; the current frame is outlined and its bar follows the film.
+// Pointing at the widget or focusing it pauses; with reduced motion each film stays on its
+// poster. Clicking a case opens it, growing out of its film like a folder does.
+const work = caseStudies.filter((project) => desktopProjects[project.slug]);
+
+function LightTableWidget(props) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [still] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [[time, length], setClock] = useState([0, 0]);
+  // A film loads the first time its slide comes up, and keeps its last frame as it slides away.
+  const [seen, setSeen] = useState(() => new Set([0]));
+  const pick = (n) => {
+    setIndex(n);
+    setSeen((value) => new Set(value).add(n));
+    if (n !== index) setClock([0, 0]);
+  };
+  const open = (event, slug) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    openFromDesk({ slug, href: casePath(slug), fromEl: event.currentTarget.querySelector(".film") });
+  };
   return (
-    <Widget {...props} size="small" href={contactHref} external label={t("Book a coffee chat with me on LinkedIn")}>
-      <span className="cal-weekday">{weekday}</span>
-      <span className="cal-day">{now.getDate()}</span>
-      <span className="cal-event">
-        <i aria-hidden="true" />
-        <span><b>{t("Coffee chat")}</b><small>{t("Any time · LinkedIn")}</small></span>
+    <Widget {...props} size="large" label={t("Selected work")}>
+      <span
+        className={`lt-view${paused || still ? " is-paused" : ""}`}
+        onPointerEnter={() => setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        <span className="lt-bar">
+          <b>{t("Selected work")}</b>
+          <small aria-live="polite">{index + 1} / {work.length}</small>
+        </span>
+        <span className="lt-track" style={{ "--at": index }}>
+          {work.map((project, n) => {
+            const desk = desktopProjects[project.slug];
+            const current = n === index;
+            return (
+              <a
+                key={project.slug}
+                className={`lt-slide lt-slide--${project.slug}`}
+                href={casePath(project.slug)}
+                draggable="false"
+                tabIndex={current ? 0 : -1}
+                aria-hidden={current ? undefined : true}
+                onClick={(event) => open(event, project.slug)}
+              >
+                <span className="lt-frame">
+                  <Film
+                    slug={project.slug}
+                    small
+                    load={seen.has(n) && !still}
+                    playing={current && !paused && !still}
+                    onTime={current ? (now, total) => setClock([now, total]) : undefined}
+                    onEnded={() => pick((index + 1) % work.length)}
+                  />
+                </span>
+                <span className="lt-meta">
+                  <span className="lt-name"><b>{desk.label}</b><i className="lt-label" aria-hidden="true" /></span>
+                  <small>{desk.typeShort}</small>
+                  <span className="lt-stage">{still ? "" : chapterName(project.slug, current ? time : 0)}</span>
+                </span>
+              </a>
+            );
+          })}
+        </span>
+        <span className="lt-strip" role="group" aria-label={t("Selected work")}>
+          {work.map((project, n) => (
+            <button
+              key={project.slug}
+              type="button"
+              className={`lt-thumb lt-thumb--${project.slug}${n === index ? " is-on" : ""}`}
+              aria-label={desktopProjects[project.slug].label}
+              aria-pressed={n === index}
+              onClick={(event) => { event.preventDefault(); pick(n); }}
+            >
+              <img src={desktopProjects[project.slug].preview} alt="" draggable="false" loading="lazy" decoding="async" />
+              {n === index && <i className="lt-progress" style={{ transform: `scaleX(${still ? 1 : length ? time / length : 0})` }} aria-hidden="true" />}
+            </button>
+          ))}
+        </span>
       </span>
     </Widget>
   );
 }
 
+// Playground photos, cross-fading: the iPhone's last page (the desktop shows Selected work instead).
 const photoSet = playground.groups.flatMap((group) => (group.images || [group.image]).slice(0, 2).map((src) => ({ src: src.replace("-p-2000-", "-p-800-"), group: group.title })));
 
 function PhotosWidget(props) {
@@ -161,4 +254,4 @@ function ResumeWidget(props) {
   );
 }
 
-export const widgetComponents = { profile: ProfileWidget, clock: ClockWidget, calendar: CalendarWidget, photos: PhotosWidget, now: NowWidget, resume: ResumeWidget };
+export const widgetComponents = { profile: ProfileWidget, time: TimeWidget, photos: PhotosWidget, lighttable: LightTableWidget, now: NowWidget, resume: ResumeWidget };

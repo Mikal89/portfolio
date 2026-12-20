@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-films",
+  "private": true,
+  "type": "module",
+  "description": "Launch films for the case studies, rendered with Remotion. Output goes to ../public/assets/films.",
+  "scripts": {
+    "pages": "bash pages.sh",
+    "prep": "bash prep.sh",
+    "studio": "remotion studio src/index.jsx",
+    "render": "node render.mjs nio-en nio-zh noteful-en noteful-zh motionmend-en motionmend-zh bumble-en bumble-zh",
+    "encode": "bash encode.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550"
+  }
+}

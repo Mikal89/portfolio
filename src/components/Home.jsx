@@ -21,7 +21,8 @@ import { architectureProjects } from "../data/architecture.js";
 import IntroCollage from "./desktop/IntroCollage.jsx";
 import { t } from "../i18n/index.js";
 
-const LAYOUT_KEY = "desk-layout-v3";
+// v4: the Playground widget became the large light-table widget, so older layouts start fresh.
+const LAYOUT_KEY = "desk-layout-v4";
 const WALLPAPER_KEY = "desk-wallpaper";
 const store = {
   get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },

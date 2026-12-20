@@ -1,0 +1,127 @@
+import { useEffect, useRef, useState } from "react";
+import { lang, t, tf } from "../i18n/index.js";
+
+// Launch films for the four case studies: how each product came together, cut from its own
+// sketches, screens and prototype recordings. They are made in /films (Remotion) and shipped
+// as video in both languages: `small` is the light version for the desktop widget.
+
+// [starts at (seconds), name, what it shows]
+const FILMS = {
+  nio: () => [
+    [0, t("Map one commute"), t("Two commute scenarios turned a broad brief into one drive.")],
+    [3.5, t("Save a place"), t("The driver asks NOMI about a place outside the window and saves a visit for the way back.")],
+    [7.35, t("Remind at the right moment"), t("Near a saved place, the car reminds the driver in a way that suits the moment.")],
+    [9.9, t("Suggest a stop"), t("The driver picks a task, NOMI offers a stop that fits the route, and the destination updates.")]
+  ],
+  noteful: () => [
+    [0, t("Sketch and test"), t("Guidance and feedback ideas became prototypes, tested in two rounds.")],
+    [3.1, t("Mark every beat"), t("Notes turn blue as they land, and red where they slip.")],
+    [10.7, t("Sing it back"), t("The voice is drawn on the staff, next to the notes.")],
+    [13.7, t("The new lesson"), t("Feedback on every beat lifted rhythm-lesson success from 44% to 89%.")]
+  ],
+  motionmend: () => [
+    [0, t("Hear patients"), t("Patients want their therapist in the room.")],
+    [3.5, t("Bring the therapist's eye home"), t("Mixed reality shows each exercise in 3D, and wearable bands feel the movement.")],
+    [9.1, t("Warn, then guide"), t("A vibration flags wrong form, then directional haptics guide the arm back.")],
+    [14.4, t("Keep going"), t("A clear finish to each exercise leads into the next one.")]
+  ],
+  bumble: () => [
+    [0, t("The reframe"), t("Reframe location from raw distance into shared meaning — a real reason for the right people to match.")],
+    [3.1, t("Find your spots"), t("The map opens on places, and each one can be added to a profile.")],
+    [6.9, t("Match through a spot"), t("People who share spots surface first, and their spots can be added to your own list.")],
+    [12.2, t("Invite to it"), t("In chat, a shared spot becomes an official invite.")]
+  ]
+};
+
+const file = (slug, end) => `assets/films/${slug}-${lang === "zh" ? "zh" : "en"}${end}`;
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const chapterAt = (chapters, time) => Math.max(0, chapters.findLastIndex(([start]) => time >= start - 0.05));
+
+// One film. `playing` drives it; `onTime` reports (seconds, length) about four times a second.
+export function Film({ slug, playing, small = false, load = true, loop = false, onTime, onEnded, onBlocked, videoRef, label }) {
+  const own = useRef(null);
+  const ref = videoRef || own;
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || !load) return;
+    if (playing) video.play().catch((error) => { if (error.name === "NotAllowedError") onBlocked?.(); });
+    else video.pause();
+  }, [playing, load, ref]);
+  return (
+    <span className="film">
+      <video
+        ref={ref}
+        src={load ? file(slug, small ? "-small.mp4" : ".mp4") : undefined}
+        poster={file(slug, small ? "-small.jpg" : ".jpg")}
+        aria-label={label}
+        aria-hidden={label ? undefined : true}
+        muted
+        playsInline
+        loop={loop}
+        preload={playing ? "auto" : "none"}
+        onTimeUpdate={(event) => onTime?.(event.currentTarget.currentTime, event.currentTarget.duration || 0)}
+        onEnded={onEnded}
+      />
+    </span>
+  );
+}
+
+// The name of the part that is playing, for the widget.
+export function chapterName(slug, time) {
+  const chapters = FILMS[slug]?.() || [];
+  return chapters[chapterAt(chapters, time)]?.[1] || "";
+}
+
+// On a case page: the film at full width with its four parts below. It plays while on screen,
+// can be paused, and any part can be picked. With reduced motion it waits for Play.
+export function FilmBlock({ project }) {
+  const make = FILMS[project.slug];
+  const section = useRef(null);
+  const video = useRef(null);
+  const [paused, setPaused] = useState(reducedMotion);
+  const [near, setNear] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const [clock, setClock] = useState([0, 0]);
+  useEffect(() => {
+    if (!section.current) return undefined;
+    const close = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setNear(true); close.disconnect(); } }, { rootMargin: "600px 0px" });
+    const view = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.35 });
+    close.observe(section.current);
+    view.observe(section.current);
+    return () => { close.disconnect(); view.disconnect(); };
+  }, []);
+  if (!make) return null;
+  const chapters = make();
+  const [time, length] = clock;
+  const current = chapterAt(chapters, time);
+  const pick = (start) => {
+    if (!video.current) return;
+    video.current.currentTime = start;
+    setClock([start, length]);
+    if (!reducedMotion()) setPaused(false);
+  };
+  return (
+    <section className="filmed" ref={section} aria-labelledby={`film-${project.slug}`}>
+      <div className="filmed-head">
+        <h2 id={`film-${project.slug}`}>{t("How it grew")}</h2>
+        <button type="button" onClick={() => setPaused((value) => !value)}>{paused ? t("Play") : t("Pause")}</button>
+      </div>
+      <Film slug={project.slug} videoRef={video} load={near} playing={seen && !paused} loop onBlocked={() => setPaused(true)} onTime={(now, total) => setClock([now, total])} label={tf("{name}: a short film of how the project grew", { name: project.title })} />
+      <ol className="filmed-parts">
+        {chapters.map(([start, name, text], i) => {
+          const end = chapters[i + 1]?.[0] ?? length;
+          const done = i < current ? 1 : i > current || !end ? 0 : Math.min(1, Math.max(0, (time - start) / (end - start)));
+          return (
+            <li key={name}>
+              <button type="button" className={i === current ? "is-on" : ""} aria-current={i === current ? "step" : undefined} onClick={() => pick(start)}>
+                <i aria-hidden="true"><i style={{ transform: `scaleX(${done})` }} /></i>
+                <b>{name}</b>
+                <span>{text}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}

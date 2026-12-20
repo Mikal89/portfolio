@@ -3,6 +3,7 @@ import { caseStudies } from "../data/siteContent.js";
 import BrandLogo from "./BrandLogo.jsx";
 import MediaFigure from "./MediaFigure.jsx";
 import { original, t, tf } from "../i18n/index.js";
+import { FilmBlock } from "./Film.jsx";
 
 const getSection = (project, id) => project.sections.find((section) => section.id === id);
 
@@ -934,6 +935,7 @@ export default function CaseStudy({ project, chapters, active, onChapter }) {
       </section>
 
       <Opener project={project} onChapter={onChapter} />
+      <FilmBlock project={project} />
 
       <div className="case-layout">
         <DetailRail project={project} chapters={chapters} active={active} onChapter={onChapter} />

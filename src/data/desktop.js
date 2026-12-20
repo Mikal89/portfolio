@@ -96,16 +96,15 @@ const wallpapersEn = [
   { id: "graphite", name: "Graphite", tone: "dark" },
 ];
 
-// Widgets on the left of the desktop. size: "small" (1×1) or "medium" (2×1).
+// Widgets on the left of the desktop. size: "small" (1×1), "medium" (2×1) or "large" (2×2).
 // The profile card comes first so it keeps the top-left slot when saved layouts are refitted.
 // Two columns wide on most desks, leaving the middle for the intro collage. (The "Now" widget
 // is iPhone and iPad only: on the desktop the profile card and collage say the same thing.)
 export const widgets = [
   { id: "profile", size: "medium", slot: [0, 0] },
   { id: "resume", size: "small", slot: [0, 1] },
-  { id: "clock", size: "small", slot: [1, 1] },
-  { id: "photos", size: "medium", slot: [0, 2] },
-  { id: "calendar", size: "small", slot: [0, 3] },
+  { id: "time", size: "small", slot: [1, 1] },
+  { id: "lighttable", size: "large", slot: [0, 2] },
 ];
 
 const nowItemsEn = [
@@ -118,10 +117,14 @@ const nowItemsEn = [
 const ICON = { width: 170, height: 176 };
 const TOP = 18;
 
-// Widgets live on a grid, like macOS desktop widgets: small = 1 cell, medium = 2 cells wide.
+// Widgets live on a grid, like macOS desktop widgets: small = 1 cell, medium = 2 cells wide,
+// large = 2 cells wide and 2 tall.
 export const WIDGET_GRID = { left: 24, top: TOP, cell: 164, gap: 16, bottomClear: 84 };
 const STEP = WIDGET_GRID.cell + WIDGET_GRID.gap;
-const widgetSpan = (id) => (widgets.find((w) => w.id === id)?.size === "medium" ? 2 : 1);
+const SPANS = { small: [1, 1], medium: [2, 1], large: [2, 2] };
+// [columns, rows] a widget covers.
+const widgetSpan = (id) => SPANS[widgets.find((w) => w.id === id)?.size] || SPANS.small;
+const cellsOf = ([col, row], [cols, rows]) => Array.from({ length: cols * rows }, (_, i) => `${col + (i % cols)},${row + Math.floor(i / cols)}`);
 export const isWidget = (id) => widgets.some((w) => w.id === id);
 
 const gridSize = (width, height) => ({
@@ -139,19 +142,16 @@ export function snapWidget(layout, id, width, height, maxCols = Infinity) {
   const taken = new Set();
   widgets.forEach((w) => {
     if (w.id === id || !layout[w.id]) return;
-    const [c, r] = cellOf(layout[w.id], width, height).map(Math.round);
-    for (let i = 0; i < widgetSpan(w.id); i += 1) taken.add(`${c + i},${r}`);
+    cellsOf(cellOf(layout[w.id], width, height).map(Math.round), widgetSpan(w.id)).forEach((cell) => taken.add(cell));
   });
   const span = widgetSpan(id);
   const [wantCol, wantRow] = cellOf(layout[id], width, height);
   let best = null;
-  const areas = [[Math.max(span, Math.min(size.cols, maxCols)), size.rows], [size.cols, size.rows], [size.cols, size.rows + 4]];
+  const areas = [[Math.max(span[0], Math.min(size.cols, maxCols)), size.rows], [size.cols, size.rows], [size.cols, size.rows + 4]];
   for (const [cols, rows] of areas) {
-    for (let row = 0; row < rows; row += 1) {
-      for (let col = 0; col <= cols - span; col += 1) {
-        let free = true;
-        for (let i = 0; i < span; i += 1) if (taken.has(`${col + i},${row}`)) free = false;
-        if (!free) continue;
+    for (let row = 0; row <= rows - span[1]; row += 1) {
+      for (let col = 0; col <= cols - span[0]; col += 1) {
+        if (cellsOf([col, row], span).some((cell) => taken.has(cell))) continue;
         const distance = Math.hypot(col - wantCol, row - wantRow);
         if (!best || distance < best.distance) best = { col, row, distance };
       }
@@ -159,7 +159,7 @@ export function snapWidget(layout, id, width, height, maxCols = Infinity) {
     if (best) break;
   }
   const slot = best ? [best.col, best.row] : [Math.max(0, Math.round(wantCol)), Math.max(0, Math.round(wantRow))];
-  return { position: cellPosition(slot, width, height), box: { left: WIDGET_GRID.left + slot[0] * STEP, top: TOP + slot[1] * STEP, width: span * STEP - WIDGET_GRID.gap, height: WIDGET_GRID.cell } };
+  return { position: cellPosition(slot, width, height), box: { left: WIDGET_GRID.left + slot[0] * STEP, top: TOP + slot[1] * STEP, width: span[0] * STEP - WIDGET_GRID.gap, height: span[1] * STEP - WIDGET_GRID.gap } };
 }
 
 // Snap every widget onto the grid in order, so stored free positions become tidy slots.
@@ -261,19 +261,15 @@ export function defaultLayout(width, height, iconIds, { only, tidy = false } = {
     const { rows: gridRows } = gridSize(width, height);
     const maxCols = Math.max(1, Math.floor((iconsLeft - WIDGET_GRID.left + WIDGET_GRID.gap) / STEP));
     const taken = new Set();
-    const fits = ([col, row], span) => {
-      if (col + span > maxCols || row >= gridRows) return false;
-      for (let i = 0; i < span; i += 1) if (taken.has(`${col + i},${row}`)) return false;
-      return true;
-    };
+    const fits = ([col, row], span) => col + span[0] <= maxCols && row + span[1] <= gridRows && !cellsOf([col, row], span).some((cell) => taken.has(cell));
     widgets.forEach(({ id, slot }) => {
       const span = widgetSpan(id);
       let place = fits(slot, span) ? slot : null;
-      for (let row = 0; !place && row < gridRows; row += 1) {
-        for (let col = 0; !place && col <= maxCols - span; col += 1) if (fits([col, row], span)) place = [col, row];
+      for (let row = 0; !place && row <= gridRows - span[1]; row += 1) {
+        for (let col = 0; !place && col <= maxCols - span[0]; col += 1) if (fits([col, row], span)) place = [col, row];
       }
       place = place || slot;
-      for (let i = 0; i < span; i += 1) taken.add(`${place[0] + i},${place[1]}`);
+      cellsOf(place, span).forEach((cell) => taken.add(cell));
       layout[id] = cellPosition(place, width, height);
     });
     layout.note = [0.47, 0.58];

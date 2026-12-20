@@ -489,7 +489,7 @@ export default function TouchHome({ device, app = null, behind = false }) {
   const widgetRow = (ids) => (
     <div key={`w-${ids.join("-")}`} className="ios-block ios-widgets">{ids.map((id) => (id === "stack" ? <SmartStack key="stack" /> : widget(id)))}</div>
   );
-  const widgetIds = phone ? [["profile", "resume", "calendar"], ["clock", "stack"]] : [["profile", "resume", "clock", "calendar", "stack", "photos"], []];
+  const widgetIds = phone ? [["profile", "resume", "time"], ["stack"]] : [["profile", "resume", "time", "stack", "lighttable"], []];
   const dock = [
     <HomeIcon key="work" id="work" label={t("Work")} kind="glyph glyph--work" onOpen={(el) => launchApp("work", el)}>{glyphs.work}</HomeIcon>,
     <HomeIcon key="linkedin" id="linkedin" label="LinkedIn" kind="glyph glyph--linkedin" href={linkedinHref} external>{glyphs.linkedin}</HomeIcon>,
@@ -550,11 +550,10 @@ export default function TouchHome({ device, app = null, behind = false }) {
             <>
               <WorkWidget items={deskProjects} onOpen={open} onHold={holdProject} onAll={(el) => launchApp("work", el)} />
               <div className="ios-block ios-widgets" data-page-start="1">{widget("profile")}</div>
-              <div className="ios-block ios-widgets">{widget("resume")}{widget("calendar")}</div>
+              <div className="ios-block ios-widgets">{widget("resume")}{widget("time")}</div>
               <div className="ios-block ios-widgets" data-page-start="1"><SmartStack /></div>
-              <div className="ios-block ios-folders ios-folders--mixed">
+              <div className="ios-block ios-folders">
                 {extraIcon("about") && <TouchFolder item={extraIcon("about")} onOpen={open} />}
-                <div className="ios-folder-widget">{widget("clock")}</div>
               </div>
               <div className="ios-block ios-widgets" data-page-start="1">{widget("photos")}</div>
               <div className="ios-block ios-folders">
