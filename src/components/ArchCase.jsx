@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { architectureProjects, archImage } from "../data/architecture.js";
 import { DetailRail } from "./CaseStudy.jsx";
+import { FilmBlock } from "./Film.jsx";
 import { Viewer } from "./desktop/PhotosApp.jsx";
 import { t, tf } from "../i18n/index.js";
 
@@ -126,6 +127,8 @@ export default function ArchCaseStudy({ project, chapters, active, onChapter }) 
           </div>
         </div>
       </section>
+
+      <FilmBlock project={project} />
 
       <div className="case-layout">
         <DetailRail project={project} chapters={chapters} active={active} onChapter={onChapter} title={t("Sheet index")} />

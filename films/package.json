@@ -7,7 +7,8 @@
     "pages": "bash pages.sh",
     "prep": "bash prep.sh",
     "studio": "remotion studio src/index.jsx",
-    "render": "node render.mjs nio-en nio-zh noteful-en noteful-zh motionmend-en motionmend-zh bumble-en bumble-zh",
+    "render": "node render.mjs nio-en nio-zh noteful-en noteful-zh motionmend-en motionmend-zh bumble-en bumble-zh koshi-tappu-en koshi-tappu-zh folding-light-en folding-light-zh cascading-canopy-en cascading-canopy-zh",
+    "arch": "bash arch.sh",
     "encode": "bash encode.sh"
   },
   "dependencies": {
@@ -17,7 +18,8 @@
     "@remotion/renderer": "^4.0.550",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.550"
+    "remotion": "^4.0.550",
+    "three": "^0.180.0"
   },
   "overrides": {
     "semver": "^7.8.6"
